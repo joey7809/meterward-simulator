@@ -1,0 +1,2052 @@
+/**
+ * MeterWard FinOps Guard — Interactive Live Web Simulator (v2.0)
+ * Vanilla ES6 • Zero external dependencies • Strict CSP (connect-src 'none')
+ * Calibrated to Salesforce 2026 Official Flex Credits Rate Card:
+ *   USD 500 per 100,000 Flex Credits = USD 0.005 / credit
+ *   Standard Action: 20 credits (USD 0.10) | Voice: 30 credits (USD 0.15)
+ *   Sandbox: 16 credits (USD 0.08)         | 10x Trap: USD 0.01 (2 cr) -> USD 0.10 (20 cr)
+ */
+
+(function () {
+  'use strict';
+
+  /* ==========================================================================
+     OFFICIAL RATE CARD CONSTANTS (SALESFORCE 2026)
+     ========================================================================== */
+  const RATE = Object.freeze({
+    USD_PER_CREDIT: 0.005,        // USD 500 / 100,000 Flex Credits
+    CREDITS_STANDARD: 20,         // USD 0.10 / action
+    CREDITS_VOICE: 30,            // USD 0.15 / spoken turn
+    CREDITS_SANDBOX: 16,          // USD 0.08 / sandbox test action
+    CREDITS_SIMPLE_PROMPT: 2,     // USD 0.01 / legacy or basic prompt step
+    MULESOFT_MONTHLY_USD: 2000,   // USD 2,000/mo baseline Agent Fabric
+    C29_STARTER_ANNUAL_USD: 5090, // USD 499/mo billed annually
+    C29_PRO_ANNUAL_USD: 15000     // USD 1,250/mo billed annually
+  });
+
+  /* ==========================================================================
+     BILINGUAL I18N DICTIONARY (ES / EN)
+     ========================================================================== */
+  const I18N = {
+    es: {
+      trustBadge: '100% On-Platform Salesforce 2GP • 0 Bytes Leave Your Org • Sin SOC 2 Blocker',
+      rateCardLabel: 'Rate Card 2026:',
+      rateCardDetails: 'USD 500 / 100k cr (USD 0.005) • 20 cr = USD 0.10 • Voz 30 cr = USD 0.15 • Sandbox 16 cr',
+      brandSubtitle: 'Independent Agentforce & Data 360 FinOps Firewall, Pre-Deploy CI/CD Gate & Billing Auditor',
+      ctaScannerBtn: '60s Credit Leak Scanner (MIT)',
+      tab1Title: 'Bill-Shock & Runaway Loop',
+      tab2Title: '3-Layer Circuit-Breaker Lab',
+      tab3Title: 'CI/CD Credit-Diff & Sandbox',
+      tab4Title: 'CFO Chargeback & Dispute Pack',
+      liveTag: 'EN VIVO',
+
+      simHeading: 'Bill-Shock & Runaway Loop Simulator (En Vivo)',
+      simSubheading: 'Compara en tiempo real cómo Salesforce Digital Wallet factura overages en mora sin freno duro vs. el Circuit-Breaker 2GP de C29 deteniendo la fuga automáticamente.',
+      presetsLabel: 'Escenarios reales:',
+      presetCxi: 'Incidente Real r/salesforce CXI (6.2M cr)',
+      presetPrompt: 'Bucle Nocturno Prompt Builder',
+      presetMidmarket: 'Flota Mid-Market (6 Agentes)',
+      btnPlay: 'Play Simulación',
+      btnPause: 'Pausar',
+      btnTriggerLoop: 'Trigger Runaway Loop',
+      btnReset: 'Reset',
+      simWindow: 'Ventana Operativa (72h):',
+      loopIdle: 'Tráfico Normal',
+      loopActive: 'RUNAWAY LOOP ACTIVO',
+      simParamsTitle: 'Parámetros de la Org Salesforce',
+      lblAgents: 'Agentes Agentforce Activos',
+      lblActionsHr: 'Acciones Base / Hora',
+      lblVoiceMix: 'Mix Voz (30 cr vs 20 cr Std)',
+      lblSandboxMix: 'Tráfico Sandbox QA (16 cr, ciego en DW)',
+      lblPool: 'Pool Prepago Mensual (Flex Credits)',
+      lblHardCap: 'Tope Duro C29 (Hard Cap 72h)',
+      lblTrap10x: 'Trampa 10x Flow / Trigger Activa',
+      lblTrap10xSub: 'Escala pasos USD 0.01 (2 cr) -> USD 0.10 (20 cr) en cascada',
+      unguardedEyebrow: 'ORG SIN FINOPS GUARD',
+      unguardedTitle: 'Digital Wallet Pasivo',
+      guardedEyebrow: 'ORG CON C29 FINOPS GUARD (2GP)',
+      guardedTitle: 'Circuit-Breaker Activo',
+      kpiCreditsBurned: 'Flex Credits Quemados',
+      kpiTotalCost: 'Costo Acumulado',
+      kpiOverage: 'Overage en Mora (Sin Hard Stop):',
+      kpiSandboxBlind: 'Gasto Sandbox Ciego (16 cr):',
+      kpiCreditsCapped: 'Flex Credits (Con Freno)',
+      kpiGuardedCost: 'Costo Protegido',
+      kpiLiveSaved: 'Ahorro en Vivo vs Bill-Shock:',
+      zeroExtraCr: '0 Flex Credits extra usados por C29',
+      chartBurnTitle: 'Curva de Burn Rate Acumulado (USD & Flex Credits — 72 Horas)',
+      chartBurnSub: 'Pasa el cursor sobre la gráfica para inspeccionar cada hora exacta y el punto de disparo del Circuit-Breaker.',
+      legUnguarded: 'Sin FinOps Guard',
+      legGuarded: 'Con C29 Guard',
+      legPool: 'Pool Prepago',
+      legCap: 'Hard Cap C29',
+
+      labHeading: '3-Layer Circuit-Breaker Latency Lab (Arquitectura Honesta)',
+      labSubheading: 'Sin promesas falsas de "<1s universal". Inyecta un pico real de tráfico y compara las latencias verificadas en Salesforce: Digital Wallet (horas) vs STDM (minutos) vs C29 Capas 1, 2 y 3 (0 Flex Credits extra).',
+      labScenCustom: 'Tormenta Flow / Invocable Custom',
+      labScenNative: 'Bucle Bot Nativo Sin Wrapper',
+      labScenCascade: 'Cascada Bulk Data Loader + 10x',
+      labSpikeRate: 'Intensidad del Pico (Acciones / seg)',
+      labActionCost: 'Tipo de Acción Impactada',
+      optStd: 'Agentforce Estándar (20 cr = USD 0.10)',
+      optVoice: 'Agentforce Voz (30 cr = USD 0.15)',
+      optTrap: 'Trampa 10x Flow/Trigger (20 cr escalados)',
+      btnInjectSpike: 'Inyectar Pico de Tráfico',
+      labBannerTitle: 'Listo para inyectar pico:',
+      labBannerIdle: 'Presiona "Inyectar Pico de Tráfico" para ver exactamente cuántos créditos se fugan antes de cada mecanismo de control.',
+      labRaceTitle: 'Carrera de Detección y Freno — 5 Capas Comparadas',
+      labScaleNote: 'Escala temporal logarítmica (ms -> seg -> min -> horas)',
+      laneNoHardStop: 'SIN HARD STOP',
+      laneTelemetryOnly: 'SOLO TELEMETRÍA',
+      laneDwDesc: 'Latencia: 2h–24h pipeline • Solo alerta pasiva (50/80/100%) • Ciego en Sandboxes',
+      laneStdmDesc: 'Latencia: ~5 min refresh • Trazas de calidad/RAG/latencia • CERO límite financiero duro',
+      laneL1Desc: 'FinOpsGuardrailService.checkBudget() • 3MB Provider Free Platform Cache (local.FinOpsGuard) + fallback Custom Setting',
+      laneL2Desc: 'FinOps_Circuit_Trip__e -> AgentKillSwitchQueueable -> ConnectApi.BotVersionActivation (InActive)',
+      laneL3Desc: 'DigitalWalletTelemetryService • sfsqlquery sobre TenantEnrichedUsageEvent__dll + computeConsumption',
+      pipeTitle: 'Flujo de Ejecución On-Platform 2GP (Sin Callouts Externos)',
+      pipeNode2: 'Agregación async sin UNABLE_TO_LOCK_ROW',
+      pipeNode3: 'Disparo desacoplado sin MIXED_DML_OPERATION',
+      honestyTitle: 'Nota de Honestidad Técnica (Anti-Humo vs MuleSoft USD 2,000+/mes):',
+      honestyBody: 'El corte <50ms aplica a acciones/Flows envueltos por nuestro SDK Wrapper. Para bots nativos sin wrapper, C29 usa desactivación autónoma por evento en ~1–3s (y ~1–5m vía telemetría billing). A diferencia de MuleSoft Agent Fabric (USD 2,000+/mes, solo tráfico LLM externo vía Omni Gateway), C29 opera 100% dentro de Salesforce cubriendo Flex Credits nativos a 0 créditos adicionales.',
+      traceTitle: 'Consola de Traza Milisegundo a Milisegundo',
+
+      cicdHeading: 'Pre-Deploy CI/CD Credit-Diff & Sandbox Estimator',
+      cicdSubheading: 'Foso #1 Anti-Sherlocking: Digital Wallet es 100% ciego en Sandboxes (que sí queman 16 Flex Credits/acción). Bloquea PRs con trampas 10x y bucles Queueable antes de llegar a producción.',
+      prCustomChip: 'PR Personalizado',
+      prParamsTitle: 'Parámetros del Pull Request (Live What-If)',
+      prInvocations: 'Invocaciones Estimadas / Mes (Prod)',
+      prSandboxRuns: 'Ejecuciones QA en Sandbox / Mes (16 cr)',
+      prActionType: 'Tipo de Acción Base en PR',
+      prTrapToggle: 'Trampa 10x Flow/Trigger Detectada',
+      prTrapSub: 'Escala automatización USD 0.01 -> USD 0.10 sin filtro ISCHANGED()',
+      prLoopToggle: 'Riesgo de Bucle Queueable / Recursión',
+      prLoopSub: 'Re-encolado sin tope o loop en Flow sobre Prompt Builder',
+      prWrappedToggle: 'Envuelto con FinOpsGuardrailService',
+      prWrappedSub: 'Incluye checkBudget() (<50ms) + filtro determinista',
+      prKpiProd: 'Costo Mensual Prod (20/30 cr)',
+      prKpiSandbox: 'Costo Mensual Sandbox (16 cr)',
+      prKpiAnnual: 'Impacto Anual Combinado',
+      prRateNote: 'Rate Card 2026 (USD 0.005/cr)',
+      prKpiSavings: 'Ahorro con Remediación C29',
+      prSavingsSub: 'Pre-filtro + Guardrail Wrapper',
+      prFindingsTitle: 'Hallazgos del Motor Estático (cicd-credit-diff.mjs)',
+      prDiffTitle: 'Remediación Exacta Recomendada (Diff)',
+      prBotTitle: 'Vista Previa del Comentario Automático en GitHub / Gearset / Copado',
+      btnCopyMd: 'Copiar Markdown PR',
+
+      cfoHeading: 'CFO Chargeback, Optimizador Contractual & Invoice Dispute Pack',
+      cfoSubheading: 'Prorrateo real por centro de costos ERP/FOCUS, comparador independiente Flex vs Profile Pricing vs AELA vs MuleSoft, detector de anomalías de facturación (patrón Mar–Jul 2026) y exportación contable/forense 1-clic.',
+      btnExportCsv: 'Descargar CSV Contable',
+      btnExportDisputeCsv: 'CSV Evidencia Disputa',
+      btnPrintReport: 'Reporte Forense PDF / Imprimir',
+      cfoKpiCr: 'Consumo Mensual Total',
+      cfoKpiMo: 'Gasto Mensual (Rate Card)',
+      cfoKpiYr: 'Run-Rate Anual Proyectado',
+      cfoKpiOver: 'Departamentos Sobre Presupuesto',
+      cfoMatrixTitle: 'Matriz Editable de Chargeback por Departamento (ERP / NetSuite / SAP / FOCUS)',
+      cfoMatrixSub: 'Edita volúmenes de acciones Estándar (20 cr), Voz (30 cr), Sandbox (16 cr) o Presupuestos y observa el recálculo instantáneo en toda la suite.',
+      btnResetDefaults: 'Restaurar Valores',
+      thDept: 'Departamento / BU',
+      thGl: 'GL Code',
+      thStd: 'Acciones Std (20 cr)',
+      thVoice: 'Acciones Voz (30 cr)',
+      thSbx: 'Sandbox QA (16 cr)',
+      thBudget: 'Presupuesto/Mes (USD)',
+      thTotCr: 'Flex Credits',
+      thTotUsd: 'Costo/Mes (USD)',
+      thVar: 'Desviación',
+      optTitle: 'Optimizador Contractual en Vivo (4 Modelos Salesforce 2026)',
+      optSub: 'Compara tu demanda real anual contra Flex Credits PayGo, Profile/Seat Pricing, AELA y MuleSoft Agent Fabric (USD 2,000+/mes).',
+      optSeats: 'Usuarios / Asientos Agentforce',
+      optDiscount: 'Descuento Order Form (%)',
+      optSeatTier: 'Tarifa Profile / Seat Pricing',
+      optSeat125: 'Employee Add-on (USD 125 / usr / mes)',
+      optSeat250: 'Hybrid Profile Tier (USD 250 / usr / mes)',
+      optSeat550: 'Agentforce 1 Edition (USD 550 / usr / mes)',
+      optAelaFloor: 'Compromiso Mínimo AELA',
+      optAela250: 'Mid-Market AELA (USD 250,000 / año)',
+      optAela500: 'Enterprise AELA (USD 500,000 / año)',
+      anomTitle: 'Detector Forense de Anomalías de Facturación (Patrón Regresión Mar–Jul 2026)',
+      anomSub: 'Cruce independiente entre telemetría verificada (TenantEnrichedUsageEvent__dll) y líneas facturadas en Salesforce Order Form. Selecciona hallazgos para tu Paquete de Disputa.',
+      disputeRecoverable: 'Reclamo Recuperable Seleccionado:',
+      thPeriod: 'Período',
+      thCategory: 'Categoría / Hallazgo Forense',
+      thVerified: 'Verificado (cr)',
+      thBilled: 'Facturado (cr)',
+      thDeltaUsd: 'Sobrecargo (USD)',
+      thSeverity: 'Severidad',
+      anomChartTitle: 'Telemetría Verificada vs Factura Salesforce (Mar–Jul 2026)',
+
+      footerTrust: 'Arquitectura Zero-Egress: Cero Remote Site Settings • Cero Named Credentials salientes • Cero almacenamiento externo • Herencia total SOC 2 / ISO 27001 / Salesforce Shield.',
+      footerDisclaimer: 'Simulador interactivo calibrado al Rate Card público Salesforce 2026 (USD 500 por 100,000 Flex Credits). Ejecución 100% local en navegador (CSP connect-src: none).',
+      footerCtaTitle: '¿Quieres auditar tu propia org en 60 segundos a costo USD 0?',
+      footerCtaSub: 'Ejecuta localmente nuestro escáner Open-Source MIT (read-only, cero acceso externo).',
+      footerCtaBtn: 'Abrir 60s Leak Scanner',
+      scanModalTitle: '60-Second Open-Source Credit Leak Scanner',
+      scanModalIntro: 'Audita cualquier org Salesforce o repositorio SFDX sin dar credenciales a terceros. Detecta agentes sin guardrail, trampas 10x en Flows/Triggers, alertas Digital Wallet apagadas y Data Streams ociosos.',
+      btnCopyCmd: 'Copiar Comandos',
+      btnRunLiveDemo: 'Ejecutar --demo aquí (2s)',
+      btnCopyApex: 'Copiar Snippet Apex',
+      disputeModalTitle: 'Reporte Forense de Disputa de Factura (Vista Imprimible / PDF)',
+      btnPrintPdf: 'Imprimir / Guardar PDF'
+    },
+    en: {
+      trustBadge: '100% On-Platform Salesforce 2GP • 0 Bytes Leave Your Org • Zero SOC 2 Blocker',
+      rateCardLabel: '2026 Rate Card:',
+      rateCardDetails: 'USD 500 / 100k cr (USD 0.005) • 20 cr = USD 0.10 • Voice 30 cr = USD 0.15 • Sandbox 16 cr',
+      brandSubtitle: 'Independent Agentforce & Data 360 FinOps Firewall, Pre-Deploy CI/CD Gate & Billing Auditor',
+      ctaScannerBtn: '60s Credit Leak Scanner (MIT)',
+      tab1Title: 'Bill-Shock & Runaway Loop',
+      tab2Title: '3-Layer Circuit-Breaker Lab',
+      tab3Title: 'CI/CD Credit-Diff & Sandbox',
+      tab4Title: 'CFO Chargeback & Dispute Pack',
+      liveTag: 'LIVE',
+
+      simHeading: 'Bill-Shock & Runaway Loop Simulator (Live)',
+      simSubheading: 'Compare side-by-side how Salesforce Digital Wallet bills unguarded overages in arrears vs. C29 2GP Circuit-Breaker automatically stopping runaway credit burn.',
+      presetsLabel: 'Real-World Presets:',
+      presetCxi: 'Real r/salesforce CXI Incident (6.2M cr)',
+      presetPrompt: 'Overnight Prompt Builder Loop',
+      presetMidmarket: 'Mid-Market Fleet (6 Agents)',
+      btnPlay: 'Play Simulation',
+      btnPause: 'Pause',
+      btnTriggerLoop: 'Trigger Runaway Loop',
+      btnReset: 'Reset',
+      simWindow: 'Operational Window (72h):',
+      loopIdle: 'Normal Traffic',
+      loopActive: 'RUNAWAY LOOP ACTIVE',
+      simParamsTitle: 'Salesforce Org Parameters',
+      lblAgents: 'Active Agentforce Agents',
+      lblActionsHr: 'Baseline Actions / Hour',
+      lblVoiceMix: 'Voice Mix (30 cr vs 20 cr Std)',
+      lblSandboxMix: 'Sandbox QA Load (16 cr, DW blind)',
+      lblPool: 'Monthly Prepaid Pool (Flex Credits)',
+      lblHardCap: 'C29 Hard Spend Cap (72h)',
+      lblTrap10x: '10x Flow / Trigger Trap Active',
+      lblTrap10xSub: 'Escalates USD 0.01 (2 cr) -> USD 0.10 (20 cr) automation cascades',
+      unguardedEyebrow: 'ORG WITHOUT FINOPS GUARD',
+      unguardedTitle: 'Passive Digital Wallet',
+      guardedEyebrow: 'ORG WITH C29 FINOPS GUARD (2GP)',
+      guardedTitle: 'Active Circuit-Breaker',
+      kpiCreditsBurned: 'Flex Credits Burned',
+      kpiTotalCost: 'Cumulative Cost',
+      kpiOverage: 'Arrears Overage (No Hard Stop):',
+      kpiSandboxBlind: 'Blind Sandbox Burn (16 cr):',
+      kpiCreditsCapped: 'Flex Credits (Hard Capped)',
+      kpiGuardedCost: 'Protected Spend',
+      kpiLiveSaved: 'Live Savings vs Bill-Shock:',
+      zeroExtraCr: '0 extra Flex Credits consumed by C29',
+      chartBurnTitle: 'Cumulative Burn-Rate Curve (USD & Flex Credits — 72 Hours)',
+      chartBurnSub: 'Hover over the chart to inspect exact hourly burn and the Circuit-Breaker trip marker.',
+      legUnguarded: 'No FinOps Guard',
+      legGuarded: 'With C29 Guard',
+      legPool: 'Prepaid Pool',
+      legCap: 'C29 Hard Cap',
+
+      labHeading: '3-Layer Circuit-Breaker Latency Lab (Honest Architecture)',
+      labSubheading: 'No fake "<1s universal kill-switch" claims. Inject a real traffic burst and compare verified Salesforce latencies: Digital Wallet (hours) vs STDM (minutes) vs C29 Layers 1, 2 & 3 (0 extra Flex Credits).',
+      labScenCustom: 'Custom Flow / Invocable Storm',
+      labScenNative: 'Unwrapped Native Bot Loop',
+      labScenCascade: 'Bulk Data Loader + 10x Cascade',
+      labSpikeRate: 'Spike Intensity (Actions / sec)',
+      labActionCost: 'Impacted Action Type',
+      optStd: 'Agentforce Standard (20 cr = USD 0.10)',
+      optVoice: 'Agentforce Voice (30 cr = USD 0.15)',
+      optTrap: '10x Flow/Trigger Trap (20 cr escalated)',
+      btnInjectSpike: 'Inject Traffic Spike',
+      labBannerTitle: 'Ready to inject burst:',
+      labBannerIdle: 'Click "Inject Traffic Spike" to watch exact leaked credits across all 5 detection and cutoff layers.',
+      labRaceTitle: 'Detection & Cutoff Race — 5 Layers Compared',
+      labScaleNote: 'Logarithmic time scale (ms -> sec -> min -> hours)',
+      laneNoHardStop: 'NO HARD STOP',
+      laneTelemetryOnly: 'TELEMETRY ONLY',
+      laneDwDesc: 'Latency: 2h–24h pipeline • Passive alerts only (50/80/100%) • Blind in Sandboxes',
+      laneStdmDesc: 'Latency: ~5 min refresh • AI quality/RAG/latency traces • ZERO hard spend cap',
+      laneL1Desc: 'FinOpsGuardrailService.checkBudget() • 3MB Provider Free Platform Cache (local.FinOpsGuard) + Custom Setting fallback',
+      laneL2Desc: 'FinOps_Circuit_Trip__e -> AgentKillSwitchQueueable -> ConnectApi.BotVersionActivation (InActive)',
+      laneL3Desc: 'DigitalWalletTelemetryService • sfsqlquery on TenantEnrichedUsageEvent__dll + computeConsumption',
+      pipeTitle: '100% On-Platform 2GP Execution Pipeline (Zero External Callouts)',
+      pipeNode2: 'Async aggregation preventing UNABLE_TO_LOCK_ROW',
+      pipeNode3: 'Decoupled trigger preventing MIXED_DML_OPERATION',
+      honestyTitle: 'Technical Honesty Note (Zero-Hype vs MuleSoft USD 2,000+/mo):',
+      honestyBody: '<50ms inline cutoff applies to Flows/Apex wrapped with our SDK Guardrail. Unwrapped native bots trip asynchronously in ~1–3s via BotVersionActivation (and ~1–5m via billing telemetry). Unlike MuleSoft Agent Fabric (USD 2,000+/mo, external LLM Omni Gateway only), C29 runs 100% inside Salesforce covering native Flex Credits at 0 extra credits.',
+      traceTitle: 'Millisecond Execution Trace Console',
+
+      cicdHeading: 'Pre-Deploy CI/CD Credit-Diff & Sandbox Estimator',
+      cicdSubheading: '#1 Anti-Sherlocking Moat: Digital Wallet does not exist in Sandboxes (even though Sandboxes bill 16 Flex Credits/action). Block 10x traps and Queueable loops right inside Pull Requests.',
+      prCustomChip: 'Custom PR What-If',
+      prParamsTitle: 'Pull Request Parameters (Live What-If)',
+      prInvocations: 'Estimated Monthly Invocations (Prod)',
+      prSandboxRuns: 'Monthly Sandbox QA Runs (16 cr)',
+      prActionType: 'Base Action Type in PR',
+      prTrapToggle: '10x Flow/Trigger Trap Detected',
+      prTrapSub: 'Escalates USD 0.01 -> USD 0.10 automation without ISCHANGED() guard',
+      prLoopToggle: 'Queueable / Flow Recursion Risk',
+      prLoopSub: 'Unbounded re-enqueue or Flow loop calling Prompt Builder',
+      prWrappedToggle: 'Wrapped with FinOpsGuardrailService',
+      prWrappedSub: 'Includes checkBudget() (<50ms) + deterministic pre-filter',
+      prKpiProd: 'Monthly Prod Spend (20/30 cr)',
+      prKpiSandbox: 'Monthly Sandbox Spend (16 cr)',
+      prKpiAnnual: 'Combined Annual Impact',
+      prRateNote: '2026 Rate Card (USD 0.005/cr)',
+      prKpiSavings: 'C29 Remediation Savings',
+      prSavingsSub: 'Pre-filter + Guardrail Wrapper',
+      prFindingsTitle: 'Static Analyzer Findings (cicd-credit-diff.mjs)',
+      prDiffTitle: 'Exact Recommended Remediation (Diff)',
+      prBotTitle: 'Automated GitHub / Gearset / Copado PR Comment Preview',
+      btnCopyMd: 'Copy PR Markdown',
+
+      cfoHeading: 'CFO Chargeback, Contract Optimizer & Invoice Dispute Pack',
+      cfoSubheading: 'Real cost-center allocation for NetSuite/SAP/FOCUS, independent Flex vs Profile Pricing vs AELA vs MuleSoft optimizer, Mar–Jul 2026 billing anomaly detector, and 1-click CSV + Forensic PDF exports.',
+      btnExportCsv: 'Download Accounting CSV',
+      btnExportDisputeCsv: 'Dispute Evidence CSV',
+      btnPrintReport: 'Forensic PDF / Print Report',
+      cfoKpiCr: 'Total Monthly Consumption',
+      cfoKpiMo: 'Monthly Spend (Rate Card)',
+      cfoKpiYr: 'Projected Annual Run-Rate',
+      cfoKpiOver: 'Departments Over Budget',
+      cfoMatrixTitle: 'Editable Department Chargeback Matrix (ERP / NetSuite / SAP / FOCUS)',
+      cfoMatrixSub: 'Edit Standard (20 cr), Voice (30 cr), Sandbox (16 cr) volumes or Budgets to recalculate all contracts and exports live.',
+      btnResetDefaults: 'Reset Defaults',
+      thDept: 'Department / BU',
+      thGl: 'GL Code',
+      thStd: 'Std Actions (20 cr)',
+      thVoice: 'Voice Actions (30 cr)',
+      thSbx: 'Sandbox QA (16 cr)',
+      thBudget: 'Monthly Budget (USD)',
+      thTotCr: 'Flex Credits',
+      thTotUsd: 'Monthly Cost (USD)',
+      thVar: 'Variance',
+      optTitle: 'Live Salesforce Contract Optimizer (4 Commercial Models)',
+      optSub: 'Compare your annualized demand across Flex Credits PayGo, Profile/Seat Pricing, AELA, and MuleSoft Agent Fabric (USD 2,000+/mo).',
+      optSeats: 'Active Agentforce Users / Seats',
+      optDiscount: 'Order Form Volume Discount (%)',
+      optSeatTier: 'Profile / Seat Pricing Tier',
+      optSeat125: 'Employee Add-on (USD 125 / user / mo)',
+      optSeat250: 'Hybrid Profile Tier (USD 250 / user / mo)',
+      optSeat550: 'Agentforce 1 Edition (USD 550 / user / mo)',
+      optAelaFloor: 'AELA Minimum Commitment',
+      optAela250: 'Mid-Market AELA (USD 250,000 / yr)',
+      optAela500: 'Enterprise AELA (USD 500,000 / yr)',
+      anomTitle: 'Forensic Billing Anomaly Detector (Mar–Jul 2026 Regression Pattern)',
+      anomSub: 'Independent cross-check of verified TenantEnrichedUsageEvent__dll telemetry against Salesforce invoice line items. Select items to compile your Dispute Pack.',
+      disputeRecoverable: 'Selected Recoverable Claim:',
+      thPeriod: 'Period',
+      thCategory: 'Forensic Finding / Category',
+      thVerified: 'Verified (cr)',
+      thBilled: 'Billed (cr)',
+      thDeltaUsd: 'Overcharge (USD)',
+      thSeverity: 'Severity',
+      anomChartTitle: 'Verified Telemetry vs Salesforce Invoice (Mar–Jul 2026)',
+
+      footerTrust: 'Zero-Egress Architecture: Zero Remote Site Settings • Zero Outbound Named Credentials • Zero External Storage • Full SOC 2 / ISO 27001 / Salesforce Shield Inheritance.',
+      footerDisclaimer: 'Interactive simulator calibrated to public 2026 Salesforce Rate Card (USD 500 per 100,000 Flex Credits). Runs 100% client-side (CSP connect-src: none).',
+      footerCtaTitle: 'Want to audit your own org in 60 seconds at USD 0 cost?',
+      footerCtaSub: 'Run our MIT Open-Source scanner locally (read-only, zero external access).',
+      footerCtaBtn: 'Open 60s Leak Scanner',
+      scanModalTitle: '60-Second Open-Source Credit Leak Scanner',
+      scanModalIntro: 'Audit any Salesforce org or local SFDX repo without sharing credentials. Flags unwrapped agents, 10x Flow/Trigger traps, disabled Digital Wallet alerts, and idle Data Streams.',
+      btnCopyCmd: 'Copy Commands',
+      btnRunLiveDemo: 'Run --demo Here (2s)',
+      btnCopyApex: 'Copy Apex Snippet',
+      disputeModalTitle: 'Forensic Invoice Dispute Report (Printable / PDF View)',
+      btnPrintPdf: 'Print / Save PDF'
+    }
+  };
+
+  /* ==========================================================================
+     FORMATTERS & HELPERS
+     ========================================================================== */
+  function fmtInt(n) {
+    return Math.round(Number(n) || 0).toLocaleString('en-US');
+  }
+
+  function fmtUsd(n, decimals) {
+    const val = Number(n) || 0;
+    const d = typeof decimals === 'number' ? decimals : (Math.abs(val) < 100 ? 2 : 0);
+    return 'USD ' + val.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function csvCell(val) {
+    const s = String(val == null ? '' : val);
+    if (/[",\r\n]/.test(s)) {
+      return '"' + s.replace(/"/g, '""') + '"';
+    }
+    return s;
+  }
+
+  function downloadBlob(filename, content, mimeType) {
+    const blob = new Blob([content], { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () {
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }, 100);
+  }
+
+  function copyText(text, okMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        showToast(okMsg);
+      }).catch(function () {
+        fallbackCopy(text, okMsg);
+      });
+    } else {
+      fallbackCopy(text, okMsg);
+    }
+  }
+
+  function fallbackCopy(text, okMsg) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      showToast(okMsg);
+    } catch (_err) {
+      showToast(okMsg);
+    }
+    document.body.removeChild(ta);
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById('toast-banner');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.remove('hidden');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      el.classList.add('hidden');
+    }, 2800);
+  }
+
+  /* ==========================================================================
+     GLOBAL APP STATE
+     ========================================================================== */
+  const state = {
+    lang: 'es',
+    theme: 'dark',
+    activeTab: 'sim'
+  };
+
+  function t(key) {
+    return (I18N[state.lang] && I18N[state.lang][key]) || I18N.es[key] || key;
+  }
+
+  /* ==========================================================================
+     MODULE 1: BILL-SHOCK & RUNAWAY LOOP SIMULATOR
+     ========================================================================== */
+  const SIM_PRESETS = {
+    cxi: {
+      agents: 6,
+      actionsHr: 350,
+      voicePct: 20,
+      sandboxPct: 15,
+      poolCredits: 500000,
+      hardCapUsd: 1200,
+      trap10x: true,
+      loopMultiplier: 9.15, // Calibrated: ~6.2M Flex Credits (USD 31,000) across 72h runaway window!
+      autoLoopHour: 14
+    },
+    prompt: {
+      agents: 3,
+      actionsHr: 250,
+      voicePct: 5,
+      sandboxPct: 10,
+      poolCredits: 250000,
+      hardCapUsd: 600,
+      trap10x: true,
+      loopMultiplier: 7.4, // ~2.7M Flex Credits overnight Prompt Builder recursion
+      autoLoopHour: 10
+    },
+    midmarket: {
+      agents: 6,
+      actionsHr: 450,
+      voicePct: 20,
+      sandboxPct: 20,
+      poolCredits: 1000000,
+      hardCapUsd: 2400,
+      trap10x: false,
+      loopMultiplier: 4.5, // ~2.9M Flex Credits mid-market 6-agent burst
+      autoLoopHour: 20
+    }
+  };
+
+  const sim = {
+    preset: 'cxi',
+    running: false,
+    speed: 1,
+    timerId: null,
+    maxHours: 72,
+    hour: 0,
+    loopTriggeredAt: null,
+    trippedAt: null,
+    series: [], // [{h, unCr, unUsd, gdCr, gdUsd, sbxUsd}]
+    unCredits: 0,
+    gdCredits: 0,
+    sbxCredits: 0
+  };
+
+  function getSimParams() {
+    return {
+      agents: Number(document.getElementById('sim-agents').value),
+      actionsHr: Number(document.getElementById('sim-actions').value),
+      voicePct: Number(document.getElementById('sim-voice').value),
+      sandboxPct: Number(document.getElementById('sim-sandbox').value),
+      poolCredits: Number(document.getElementById('sim-pool').value),
+      hardCapUsd: Number(document.getElementById('sim-cap').value),
+      trap10x: document.getElementById('sim-trap10x').checked,
+      loopMultiplier: (SIM_PRESETS[sim.preset] && SIM_PRESETS[sim.preset].loopMultiplier) || 11.0,
+      autoLoopHour: (SIM_PRESETS[sim.preset] && SIM_PRESETS[sim.preset].autoLoopHour) || 14
+    };
+  }
+
+  function syncSimReadouts() {
+    const p = getSimParams();
+    document.getElementById('sim-agents-val').textContent = String(p.agents);
+    document.getElementById('sim-actions-val').textContent = fmtInt(p.actionsHr) + ' /h';
+    document.getElementById('sim-voice-val').textContent = p.voicePct + '%';
+    document.getElementById('sim-sandbox-val').textContent = p.sandboxPct + '%';
+    document.getElementById('sim-pool-val').textContent = fmtInt(p.poolCredits) + ' cr (' + fmtUsd(p.poolCredits * RATE.USD_PER_CREDIT, 0) + ')';
+    document.getElementById('sim-cap-val').textContent = fmtUsd(p.hardCapUsd, 0);
+  }
+
+  function applySimPreset(presetKey, seedHours) {
+    const cfg = SIM_PRESETS[presetKey];
+    if (!cfg) return;
+    sim.preset = presetKey;
+    document.querySelectorAll('[data-preset]').forEach(function (btn) {
+      btn.classList.toggle('active', btn.dataset.preset === presetKey);
+    });
+    document.getElementById('sim-agents').value = cfg.agents;
+    document.getElementById('sim-actions').value = cfg.actionsHr;
+    document.getElementById('sim-voice').value = cfg.voicePct;
+    document.getElementById('sim-sandbox').value = cfg.sandboxPct;
+    document.getElementById('sim-pool').value = cfg.poolCredits;
+    document.getElementById('sim-cap').value = cfg.hardCapUsd;
+    document.getElementById('sim-trap10x').checked = cfg.trap10x;
+    syncSimReadouts();
+    resetSim();
+    const previewSteps = typeof seedHours === 'number' ? seedHours : 26;
+    for (let i = 0; i < previewSteps; i++) {
+      stepSimHour(true);
+    }
+    renderSimUI();
+  }
+
+  function stopSimLoop() {
+    sim.running = false;
+    if (sim.timerId) {
+      clearInterval(sim.timerId);
+      sim.timerId = null;
+    }
+    const playBtn = document.getElementById('sim-btn-play');
+    if (playBtn) {
+      playBtn.innerHTML = '<svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>' + escapeHtml(t('btnPlay')) + '</span>';
+    }
+  }
+
+  function startSimLoop() {
+    if (sim.hour >= sim.maxHours) {
+      resetSim();
+    }
+    sim.running = true;
+    const playBtn = document.getElementById('sim-btn-play');
+    if (playBtn) {
+      playBtn.innerHTML = '<svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg><span>' + escapeHtml(t('btnPause')) + '</span>';
+    }
+    if (sim.timerId) clearInterval(sim.timerId);
+    const intervalMs = sim.speed === 2 ? 110 : 220;
+    sim.timerId = setInterval(stepSimHour, intervalMs);
+  }
+
+  function resetSim() {
+    stopSimLoop();
+    sim.hour = 0;
+    sim.loopTriggeredAt = null;
+    sim.trippedAt = null;
+    sim.unCredits = 0;
+    sim.gdCredits = 0;
+    sim.sbxCredits = 0;
+    sim.series = [{ h: 0, unCr: 0, unUsd: 0, gdCr: 0, gdUsd: 0, sbxUsd: 0 }];
+    renderSimUI();
+  }
+
+  function triggerRunawayLoop() {
+    if (sim.loopTriggeredAt === null) {
+      sim.loopTriggeredAt = Math.max(1, sim.hour);
+    }
+    if (!sim.running) {
+      startSimLoop();
+    }
+    renderSimUI();
+  }
+
+  function recomputeSimUpToCurrentHour() {
+    const targetH = sim.hour;
+    const savedLoopAt = sim.loopTriggeredAt;
+    sim.hour = 0;
+    sim.trippedAt = null;
+    sim.unCredits = 0;
+    sim.gdCredits = 0;
+    sim.sbxCredits = 0;
+    sim.series = [{ h: 0, unCr: 0, unUsd: 0, gdCr: 0, gdUsd: 0, sbxUsd: 0 }];
+    sim.loopTriggeredAt = savedLoopAt;
+    for (let i = 0; i < targetH; i++) {
+      stepSimHour(true);
+    }
+    renderSimUI();
+  }
+
+  function stepSimHour(silent) {
+    if (sim.hour >= sim.maxHours) {
+      stopSimLoop();
+      return;
+    }
+    sim.hour += 1;
+    const p = getSimParams();
+
+    // Auto-trigger preset incident at its signature hour so Play always showcases a dramatic realistic event!
+    if (sim.loopTriggeredAt === null && sim.hour === p.autoLoopHour) {
+      sim.loopTriggeredAt = sim.hour;
+    }
+
+    // Blended credits per prod action (20 cr std vs 30 cr voice)
+    const voiceShare = p.voicePct / 100;
+    const avgProdCr = (1 - voiceShare) * RATE.CREDITS_STANDARD + voiceShare * RATE.CREDITS_VOICE;
+
+    // Slight diurnal wave (0.85..1.18)
+    const wave = 1 + 0.16 * Math.sin((sim.hour / 24) * Math.PI * 2);
+    const baseProdActions = p.actionsHr * (0.65 + p.agents * 0.06) * wave;
+
+    // Sandbox QA actions (16 credits/action — blind to Digital Wallet!)
+    const sbxActions = baseProdActions * (p.sandboxPct / 100);
+    const hourlySbxCredits = sbxActions * RATE.CREDITS_SANDBOX;
+
+    // Runaway loop & 10x Flow/Trigger Trap amplification
+    let loopFactor = 1;
+    if (sim.loopTriggeredAt !== null && sim.hour >= sim.loopTriggeredAt) {
+      const hoursInLoop = sim.hour - sim.loopTriggeredAt;
+      const ramp = Math.min(1, (hoursInLoop + 1) / 3);
+      const trapBoost = p.trap10x ? 1.55 : 1.0;
+      loopFactor = 1 + (p.loopMultiplier - 1) * ramp * trapBoost;
+    }
+
+    const hourlyProdCredits = baseProdActions * avgProdCr * loopFactor;
+    const totalHourlyUnCredits = hourlyProdCredits + hourlySbxCredits;
+
+    // Unguarded org burns everything relentlessly (Digital Wallet has NO hard stop)
+    sim.unCredits += totalHourlyUnCredits;
+    sim.sbxCredits += hourlySbxCredits;
+
+    // C29 Guarded Org: enforces hardCapUsd (converted to credits) cleanly via Layer 1 + Layer 2
+    const hardCapCredits = p.hardCapUsd / RATE.USD_PER_CREDIT;
+    if (sim.trippedAt === null) {
+      if (sim.gdCredits + totalHourlyUnCredits >= hardCapCredits) {
+        // Circuit breaker trips with tiny bounded overshoot (<0.8% for unwrapped native bots)
+        const tinyBuffer = Math.min(totalHourlyUnCredits, 1800);
+        sim.gdCredits = Math.min(sim.unCredits, hardCapCredits + tinyBuffer);
+        sim.trippedAt = sim.hour;
+      } else {
+        sim.gdCredits += totalHourlyUnCredits;
+      }
+    }
+    // Once tripped, guarded org burns 0 additional credits while BotVersionActivationStatus = InActive!
+
+    sim.series.push({
+      h: sim.hour,
+      unCr: sim.unCredits,
+      unUsd: sim.unCredits * RATE.USD_PER_CREDIT,
+      gdCr: sim.gdCredits,
+      gdUsd: sim.gdCredits * RATE.USD_PER_CREDIT,
+      sbxUsd: sim.sbxCredits * RATE.USD_PER_CREDIT
+    });
+
+    if (!silent) {
+      renderSimUI();
+    }
+  }
+
+  function renderSimUI() {
+    const p = getSimParams();
+    const unUsd = sim.unCredits * RATE.USD_PER_CREDIT;
+    const gdUsd = sim.gdCredits * RATE.USD_PER_CREDIT;
+    const sbxUsd = sim.sbxCredits * RATE.USD_PER_CREDIT;
+    const poolUsd = p.poolCredits * RATE.USD_PER_CREDIT;
+    const overageUsd = Math.max(0, unUsd - poolUsd);
+    const savedUsd = Math.max(0, unUsd - gdUsd);
+    const savedPct = unUsd > 0 ? Math.round((savedUsd / unUsd) * 100) : 0;
+
+    // Clock & Progress
+    const hh = String(sim.hour).padStart(2, '0');
+    document.getElementById('sim-clock').textContent = 'T+' + hh + 'h / ' + sim.maxHours + 'h';
+    document.getElementById('sim-progress-fill').style.width = ((sim.hour / sim.maxHours) * 100).toFixed(1) + '%';
+
+    const loopInd = document.getElementById('sim-loop-indicator');
+    if (sim.loopTriggeredAt !== null) {
+      loopInd.textContent = t('loopActive') + ' (T+' + sim.loopTriggeredAt + 'h)';
+      loopInd.className = 'status-pill danger';
+    } else {
+      loopInd.textContent = t('loopIdle');
+      loopInd.className = 'status-pill neutral';
+    }
+
+    // Unguarded Metrics
+    document.getElementById('sim-un-credits').textContent = fmtInt(sim.unCredits) + ' cr';
+    document.getElementById('sim-un-usd').textContent = fmtUsd(unUsd, 0);
+    document.getElementById('sim-un-overage').textContent = fmtUsd(overageUsd, 0);
+    document.getElementById('sim-un-sandbox').textContent = fmtUsd(sbxUsd, 0);
+
+    const unStatus = document.getElementById('sim-un-status');
+    const unLog = document.getElementById('sim-un-log');
+    if (unUsd > poolUsd) {
+      unStatus.textContent = state.lang === 'en' ? 'OVERAGE IN ARREARS' : 'OVERAGE EN MORA';
+      unStatus.className = 'status-pill danger';
+      unLog.textContent = state.lang === 'en'
+        ? '[T+' + hh + 'h] Digital Wallet 100% threshold exceeded. NO HARD STOP — Salesforce continues executing & billing arrears overages (' + fmtUsd(overageUsd, 0) + ' unbudgeted).'
+        : '[T+' + hh + 'h] Digital Wallet superó 100%. SIN HARD STOP — Salesforce sigue ejecutando y facturando overages en mora (' + fmtUsd(overageUsd, 0) + ' fuera de presupuesto).';
+    } else if (unUsd > poolUsd * 0.8) {
+      unStatus.textContent = state.lang === 'en' ? '80% PASSIVE ALERT' : 'ALERTA PASIVA 80%';
+      unStatus.className = 'status-pill amber';
+      unLog.textContent = state.lang === 'en'
+        ? '[T+' + hh + 'h] Passive email queued (pipeline delay 2h–6h). Sandbox QA burn (' + fmtUsd(sbxUsd, 0) + ') omitted from Digital Wallet cards.'
+        : '[T+' + hh + 'h] Email pasivo en cola (delay pipeline 2h–6h). Gasto Sandbox QA (' + fmtUsd(sbxUsd, 0) + ') omitido en tarjetas Digital Wallet.';
+    } else {
+      unStatus.textContent = state.lang === 'en' ? 'PASSIVE MONITORING' : 'MONITOREO PASIVO';
+      unStatus.className = 'status-pill neutral';
+      unLog.textContent = state.lang === 'en'
+        ? '[T+' + hh + 'h] Digital Wallet active (view-only). No native hard spend cap enabled.'
+        : '[T+' + hh + 'h] Digital Wallet listo (solo lectura). Sin hard spend cap nativo (overages se facturan en arrears).';
+    }
+
+    // Guarded Metrics
+    document.getElementById('sim-gd-credits').textContent = fmtInt(sim.gdCredits) + ' cr';
+    document.getElementById('sim-gd-usd').textContent = fmtUsd(gdUsd, 0);
+    document.getElementById('sim-gd-saved').textContent = fmtUsd(savedUsd, 0);
+    document.getElementById('sim-gd-saved-pct').textContent = savedPct + (state.lang === 'en' ? '% prevented' : '% evitado');
+
+    const gdStatus = document.getElementById('sim-gd-status');
+    const gdLog = document.getElementById('sim-gd-log');
+    if (sim.trippedAt !== null) {
+      gdStatus.textContent = state.lang === 'en' ? 'CIRCUIT TRIPPED (SAFE)' : 'CIRCUITO DISPARADO';
+      gdStatus.className = 'status-pill success';
+      gdLog.textContent = state.lang === 'en'
+        ? '[T+' + String(sim.trippedAt).padStart(2, '0') + 'h] Layer 1 checkBudget() tripped in 34ms -> FinOps_Circuit_Trip__e -> BotVersionActivationStatus.InActive (1.8s). Zero extra burn.'
+        : '[T+' + String(sim.trippedAt).padStart(2, '0') + 'h] Capa 1 checkBudget() disparada en 34ms -> FinOps_Circuit_Trip__e -> BotVersionActivationStatus.InActive (1.8s). Fuga frenada.';
+    } else if (gdUsd >= p.hardCapUsd * 0.8) {
+      gdStatus.textContent = state.lang === 'en' ? 'NEAR HARD CAP' : 'CERCA DEL TOPE';
+      gdStatus.className = 'status-pill amber';
+      gdLog.textContent = state.lang === 'en'
+        ? '[T+' + hh + 'h] Approaching C29 hard cap (' + fmtUsd(p.hardCapUsd, 0) + '). Platform Cache local.FinOpsGuard armed (<50ms).'
+        : '[T+' + hh + 'h] Aproximándose al Hard Cap C29 (' + fmtUsd(p.hardCapUsd, 0) + '). Platform Cache local.FinOpsGuard armado (<50ms).';
+    } else {
+      gdStatus.textContent = state.lang === 'en' ? 'PROTECTED' : 'PROTEGIDO';
+      gdStatus.className = 'status-pill success';
+      gdLog.textContent = state.lang === 'en'
+        ? '[T+' + hh + 'h] FinOpsGuardrailService armed in 3MB Provider Free Platform Cache (local.FinOpsGuard). 0 extra Flex Credits.'
+        : '[T+' + hh + 'h] FinOpsGuardrailService activo en Platform Cache 3MB (local.FinOpsGuard). 0 Flex Credits extra.';
+    }
+
+    renderSimChart(p);
+  }
+
+  function renderSimChart(p) {
+    const container = document.getElementById('sim-svg-container');
+    if (!container) return;
+
+    const W = 760;
+    const H = 265;
+    const pad = { top: 20, right: 24, bottom: 34, left: 70 };
+    const plotW = W - pad.left - pad.right;
+    const plotH = H - pad.top - pad.bottom;
+
+    const poolUsd = p.poolCredits * RATE.USD_PER_CREDIT;
+    const maxDataUsd = sim.series.reduce(function (m, pt) {
+      return Math.max(m, pt.unUsd, pt.gdUsd);
+    }, 0);
+    const maxY = Math.max(p.hardCapUsd * 1.4, poolUsd * 1.25, maxDataUsd * 1.12, 2000);
+
+    function sx(h) { return pad.left + (h / sim.maxHours) * plotW; }
+    function sy(usd) { return pad.top + plotH - (usd / maxY) * plotH; }
+
+    // Y gridlines (4 ticks)
+    let gridSvg = '';
+    for (let i = 0; i <= 4; i++) {
+      const val = (maxY / 4) * i;
+      const y = sy(val);
+      gridSvg += '<line x1="' + pad.left + '" y1="' + y.toFixed(1) + '" x2="' + (W - pad.right) + '" y2="' + y.toFixed(1) + '" stroke="currentColor" stroke-opacity="0.10" stroke-dasharray="3 3"/>';
+      gridSvg += '<text x="' + (pad.left - 8) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" font-size="10.5" font-family="ui-monospace,monospace" fill="currentColor" fill-opacity="0.62">' + fmtUsd(val, 0) + '</text>';
+    }
+
+    // X ticks (0h, 12h, 24h, 36h, 48h, 60h, 72h)
+    for (let h = 0; h <= 72; h += 12) {
+      const x = sx(h);
+      gridSvg += '<text x="' + x.toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle" font-size="10.5" font-family="ui-monospace,monospace" fill="currentColor" fill-opacity="0.62">T+' + h + 'h</text>';
+    }
+
+    // Reference lines: Prepaid Pool & Hard Cap
+    const yPool = sy(Math.min(poolUsd, maxY));
+    const yCap = sy(Math.min(p.hardCapUsd, maxY));
+    let refSvg = '';
+    if (poolUsd <= maxY) {
+      refSvg += '<line x1="' + pad.left + '" y1="' + yPool.toFixed(1) + '" x2="' + (W - pad.right) + '" y2="' + yPool.toFixed(1) + '" stroke="#F59E0B" stroke-width="1.4" stroke-dasharray="6 4"/>';
+      refSvg += '<text x="' + (W - pad.right - 4) + '" y="' + (yPool - 5).toFixed(1) + '" text-anchor="end" font-size="10" font-weight="700" fill="#F59E0B">Pool ' + fmtUsd(poolUsd, 0) + '</text>';
+    }
+    if (p.hardCapUsd <= maxY) {
+      refSvg += '<line x1="' + pad.left + '" y1="' + yCap.toFixed(1) + '" x2="' + (W - pad.right) + '" y2="' + yCap.toFixed(1) + '" stroke="#1B96FF" stroke-width="1.4" stroke-dasharray="4 4"/>';
+      refSvg += '<text x="' + (pad.left + 6) + '" y="' + (yCap - 5).toFixed(1) + '" text-anchor="start" font-size="10" font-weight="700" fill="#1B96FF">C29 Cap ' + fmtUsd(p.hardCapUsd, 0) + '</text>';
+    }
+
+    // Build paths
+    const unPoints = sim.series.map(function (pt) { return sx(pt.h).toFixed(1) + ',' + sy(pt.unUsd).toFixed(1); });
+    const gdPoints = sim.series.map(function (pt) { return sx(pt.h).toFixed(1) + ',' + sy(pt.gdUsd).toFixed(1); });
+
+    const lastPt = sim.series[sim.series.length - 1];
+    const unLine = 'M' + unPoints.join(' L');
+    const unArea = unLine + ' L' + sx(lastPt.h).toFixed(1) + ',' + sy(0).toFixed(1) + ' L' + sx(0).toFixed(1) + ',' + sy(0).toFixed(1) + ' Z';
+    const gdLine = 'M' + gdPoints.join(' L');
+    const gdArea = gdLine + ' L' + sx(lastPt.h).toFixed(1) + ',' + sy(0).toFixed(1) + ' L' + sx(0).toFixed(1) + ',' + sy(0).toFixed(1) + ' Z';
+
+    // Trip marker
+    let markersSvg = '';
+    if (sim.loopTriggeredAt !== null) {
+      const lx = sx(sim.loopTriggeredAt);
+      markersSvg += '<line x1="' + lx.toFixed(1) + '" y1="' + pad.top + '" x2="' + lx.toFixed(1) + '" y2="' + (H - pad.bottom) + '" stroke="#F43F5E" stroke-opacity="0.45" stroke-dasharray="3 3"/>';
+      markersSvg += '<text x="' + (lx + 4).toFixed(1) + '" y="' + (pad.top + 11) + '" font-size="9.5" font-weight="700" fill="#F43F5E">LOOP @ T+' + sim.loopTriggeredAt + 'h</text>';
+    }
+    if (sim.trippedAt !== null) {
+      const tripPt = sim.series[sim.trippedAt] || lastPt;
+      const tx = sx(tripPt.h);
+      const ty = sy(tripPt.gdUsd);
+      markersSvg += '<circle cx="' + tx.toFixed(1) + '" cy="' + ty.toFixed(1) + '" r="6" fill="#10B981" fill-opacity="0.28"/>';
+      markersSvg += '<circle cx="' + tx.toFixed(1) + '" cy="' + ty.toFixed(1) + '" r="3.5" fill="#10B981" stroke="#FFFFFF" stroke-width="1.4"/>';
+      markersSvg += '<text x="' + (tx + 8).toFixed(1) + '" y="' + Math.max(pad.top + 14, ty - 7).toFixed(1) + '" font-size="10" font-weight="700" fill="#10B981">C29 TRIP @ T+' + sim.trippedAt + 'h</text>';
+    }
+
+    // Current leading dots
+    const dotUn = '<circle cx="' + sx(lastPt.h).toFixed(1) + '" cy="' + sy(lastPt.unUsd).toFixed(1) + '" r="4" fill="#F43F5E"/>';
+    const dotGd = '<circle cx="' + sx(lastPt.h).toFixed(1) + '" cy="' + sy(lastPt.gdUsd).toFixed(1) + '" r="4" fill="#10B981"/>';
+
+    const svg = [
+      '<svg id="sim-burn-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Burn rate chart">',
+      '<defs>',
+      '  <linearGradient id="unGrad" x1="0" y1="0" x2="0" y2="1">',
+      '    <stop offset="0%" stop-color="#F43F5E" stop-opacity="0.34"/>',
+      '    <stop offset="100%" stop-color="#F43F5E" stop-opacity="0.02"/>',
+      '  </linearGradient>',
+      '  <linearGradient id="gdGrad" x1="0" y1="0" x2="0" y2="1">',
+      '    <stop offset="0%" stop-color="#10B981" stop-opacity="0.28"/>',
+      '    <stop offset="100%" stop-color="#10B981" stop-opacity="0.02"/>',
+      '  </linearGradient>',
+      '</defs>',
+      gridSvg,
+      refSvg,
+      '<path d="' + unArea + '" fill="url(#unGrad)"/>',
+      '<path d="' + gdArea + '" fill="url(#gdGrad)"/>',
+      '<path d="' + unLine + '" fill="none" stroke="#F43F5E" stroke-width="2.6" stroke-linejoin="round"/>',
+      '<path d="' + gdLine + '" fill="none" stroke="#10B981" stroke-width="2.6" stroke-linejoin="round"/>',
+      markersSvg,
+      dotUn,
+      dotGd,
+      '<line id="sim-hover-line" x1="0" y1="' + pad.top + '" x2="0" y2="' + (H - pad.bottom) + '" stroke="currentColor" stroke-opacity="0.35" stroke-dasharray="2 2" visibility="hidden"/>',
+      '<rect id="sim-hover-zone" x="' + pad.left + '" y="' + pad.top + '" width="' + plotW + '" height="' + plotH + '" fill="transparent" style="cursor:crosshair;"/>',
+      '</svg>'
+    ].join('');
+
+    container.innerHTML = svg;
+
+    // Bind interactive hover crosshair
+    const zone = document.getElementById('sim-hover-zone');
+    const hoverLine = document.getElementById('sim-hover-line');
+    const tooltip = document.getElementById('sim-chart-tooltip');
+    if (zone && hoverLine && tooltip) {
+      zone.addEventListener('mousemove', function (evt) {
+        const rect = zone.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (evt.clientX - rect.left) / rect.width));
+        const targetH = Math.round(ratio * sim.maxHours);
+        const idx = Math.min(targetH, sim.series.length - 1);
+        const pt = sim.series[idx];
+        if (!pt) return;
+        const xPos = sx(pt.h);
+        hoverLine.setAttribute('x1', xPos.toFixed(1));
+        hoverLine.setAttribute('x2', xPos.toFixed(1));
+        hoverLine.setAttribute('visibility', 'visible');
+
+        const saved = Math.max(0, pt.unUsd - pt.gdUsd);
+        tooltip.innerHTML =
+          '<div class="mono" style="font-weight:700;margin-bottom:4px;">T+' + String(pt.h).padStart(2, '0') + 'h</div>' +
+          '<div class="mono text-danger">' + escapeHtml(t('legUnguarded')) + ': ' + fmtUsd(pt.unUsd, 0) + ' (' + fmtInt(pt.unCr) + ' cr)</div>' +
+          '<div class="mono text-success">' + escapeHtml(t('legGuarded')) + ': ' + fmtUsd(pt.gdUsd, 0) + ' (' + fmtInt(pt.gdCr) + ' cr)</div>' +
+          '<div class="mono text-brand" style="margin-top:3px;font-weight:700;">' + (state.lang === 'en' ? 'Saved: ' : 'Ahorro: ') + fmtUsd(saved, 0) + '</div>';
+        tooltip.classList.remove('hidden');
+      });
+      zone.addEventListener('mouseleave', function () {
+        hoverLine.setAttribute('visibility', 'hidden');
+        tooltip.classList.add('hidden');
+      });
+    }
+  }
+
+  /* ==========================================================================
+     MODULE 2: 3-LAYER CIRCUIT-BREAKER LATENCY LAB
+     ========================================================================== */
+  const LAB_SCENARIOS = {
+    custom: {
+      rate: 85,
+      actionType: 'standard',
+      l1Applicable: true,
+      l1Ms: 32,
+      l2Ms: 1750,
+      stdmSec: 300,
+      dwSec: 7200
+    },
+    native: {
+      rate: 45,
+      actionType: 'voice',
+      l1Applicable: false, // Honest: unwrapped native bot relies on Layer 2!
+      l1Ms: null,
+      l2Ms: 2200,
+      stdmSec: 300,
+      dwSec: 10800
+    },
+    cascade: {
+      rate: 140,
+      actionType: 'trap10x',
+      l1Applicable: true,
+      l1Ms: 41,
+      l2Ms: 1950,
+      stdmSec: 300,
+      dwSec: 14400
+    }
+  };
+
+  const lab = {
+    scenario: 'custom',
+    timers: []
+  };
+
+  function clearLabTimers() {
+    lab.timers.forEach(function (id) { clearTimeout(id); });
+    lab.timers = [];
+  }
+
+  function getLabActionCredits() {
+    const type = document.getElementById('lab-action-type').value;
+    if (type === 'voice') return RATE.CREDITS_VOICE;
+    return RATE.CREDITS_STANDARD; // standard or 10x-escalated Flow/Trigger (20 cr)
+  }
+
+  function resetLab() {
+    clearLabTimers();
+    document.getElementById('lab-clock').textContent = 'T+0 ms';
+    const banner = document.getElementById('lab-summary-banner');
+    banner.className = 'callout callout-info';
+    banner.innerHTML = '<strong>' + escapeHtml(t('labBannerTitle')) + '</strong> <span>' + escapeHtml(t('labBannerIdle')) + '</span>';
+
+    ['dw', 'stdm', 'l1', 'l2', 'l3'].forEach(function (k) {
+      document.getElementById('lane-' + k + '-bar').style.width = '0%';
+      document.getElementById('lane-' + k + '-state').textContent = 'Standby';
+      document.getElementById('lane-' + k + '-leaked').textContent = k === 'l3' ? '0 cr extra' : '0 cr';
+      document.getElementById('lane-' + k + '-usd').textContent = 'USD 0.00';
+    });
+
+    for (let i = 1; i <= 5; i++) {
+      document.getElementById('pipe-node-' + i).classList.remove('active');
+    }
+
+    document.getElementById('lab-trace-log').innerHTML =
+      '<div class="trace-line muted">[READY] ' +
+      (state.lang === 'en' ? 'Waiting for traffic spike injection...' : 'Esperando inyección de pico de tráfico...') +
+      '</div>';
+  }
+
+  function appendLabTrace(cls, msg) {
+    const log = document.getElementById('lab-trace-log');
+    const row = document.createElement('div');
+    row.className = 'trace-line ' + cls;
+    row.textContent = msg;
+    log.appendChild(row);
+    log.scrollTop = log.scrollHeight;
+  }
+
+  function injectLabSpike() {
+    resetLab();
+    const cfg = LAB_SCENARIOS[lab.scenario];
+    const rate = Number(document.getElementById('lab-rate').value);
+    const crPerAction = getLabActionCredits();
+    const crPerSec = rate * crPerAction;
+
+    // Exact leaked credits before each lane reacts (honest math!)
+    const l1LeakedCr = cfg.l1Applicable ? Math.round((cfg.l1Ms / 1000) * crPerSec) : null;
+    const l2LeakedCr = Math.round((cfg.l2Ms / 1000) * crPerSec);
+    const stdmLeakedCr = Math.round(cfg.stdmSec * crPerSec);
+    const dwLeakedCr = Math.round(cfg.dwSec * crPerSec);
+
+    const logEl = document.getElementById('lab-trace-log');
+    logEl.innerHTML = '';
+
+    const steps = [
+      {
+        delay: 50,
+        fn: function () {
+          document.getElementById('lab-clock').textContent = 'T+0 ms';
+          appendLabTrace('crit', '[T+0 ms] BURST INJECTED: ' + rate + ' actions/sec x ' + crPerAction + ' cr = ' + fmtInt(crPerSec) + ' Flex Credits/sec (' + fmtUsd(crPerSec * RATE.USD_PER_CREDIT, 2) + '/sec)');
+          document.getElementById('lane-dw-state').textContent = state.lang === 'en' ? 'Blind (pipeline lag)...' : 'Ciego (lag pipeline)...';
+          document.getElementById('lane-stdm-state').textContent = state.lang === 'en' ? 'Waiting 5m refresh...' : 'Esperando refresh 5m...';
+        }
+      },
+      {
+        delay: 320,
+        fn: function () {
+          document.getElementById('pipe-node-1').classList.add('active');
+          if (cfg.l1Applicable) {
+            document.getElementById('lab-clock').textContent = 'T+' + cfg.l1Ms + ' ms';
+            document.getElementById('lane-l1-bar').style.width = '100%';
+            document.getElementById('lane-l1-state').textContent = (state.lang === 'en' ? 'BLOCKED INLINE in ' : 'BLOQUEADO INLINE en ') + cfg.l1Ms + ' ms';
+            document.getElementById('lane-l1-leaked').textContent = fmtInt(l1LeakedCr) + ' cr';
+            document.getElementById('lane-l1-usd').textContent = fmtUsd(l1LeakedCr * RATE.USD_PER_CREDIT, 2);
+            appendLabTrace('ok', '[T+' + cfg.l1Ms + ' ms] LAYER 1 TRIP: FinOpsGuardrailService.checkBudget() -> Cache.Org.get(local.FinOpsGuard) = OVER_CAP. Action short-circuited! 0 extra Flex Credits.');
+          } else {
+            document.getElementById('lab-clock').textContent = 'T+48 ms';
+            document.getElementById('lane-l1-bar').style.width = '18%';
+            document.getElementById('lane-l1-state').textContent = state.lang === 'en' ? 'N/A (Native bot unwrapped -> Layer 2)' : 'N/A (Bot nativo sin wrapper -> Capa 2)';
+            document.getElementById('lane-l1-leaked').textContent = 'Fallback L2';
+            document.getElementById('lane-l1-usd').textContent = 'USD 0.00 extra';
+            appendLabTrace('warn', '[T+48 ms] LAYER 1 HONEST HANDOFF: Unwrapped native Agentforce bot bypassed SDK wrapper -> escalating immediately to Layer 2 Event Kill-Switch.');
+          }
+          document.getElementById('pipe-node-2').classList.add('active');
+          appendLabTrace('info', '[T+49 ms] EventBus.publish(FinOps_Usage_Pulse__e) -> async aggregation (zero UNABLE_TO_LOCK_ROW).');
+        }
+      },
+      {
+        delay: 850,
+        fn: function () {
+          document.getElementById('pipe-node-3').classList.add('active');
+          document.getElementById('lab-clock').textContent = 'T+320 ms';
+          document.getElementById('lane-l2-bar').style.width = '48%';
+          document.getElementById('lane-l2-state').textContent = state.lang === 'en' ? 'Queueable enqueued...' : 'Queueable encolado...';
+          appendLabTrace('info', '[T+320 ms] FinOps_Circuit_Trip__e -> FinOpsCircuitTripTrigger enqueued AgentKillSwitchQueueable (no MIXED_DML_OPERATION).');
+        }
+      },
+      {
+        delay: 1450,
+        fn: function () {
+          document.getElementById('pipe-node-4').classList.add('active');
+          document.getElementById('lab-clock').textContent = 'T+' + (cfg.l2Ms / 1000).toFixed(2) + ' s';
+          document.getElementById('lane-l2-bar').style.width = '100%';
+          document.getElementById('lane-l2-state').textContent = (state.lang === 'en' ? 'BOT INACTIVE in ' : 'BOT INACTIVO en ') + (cfg.l2Ms / 1000).toFixed(2) + ' s';
+          document.getElementById('lane-l2-leaked').textContent = fmtInt(l2LeakedCr) + ' cr';
+          document.getElementById('lane-l2-usd').textContent = fmtUsd(l2LeakedCr * RATE.USD_PER_CREDIT, 2);
+          appendLabTrace('ok', '[T+' + cfg.l2Ms + ' ms] LAYER 2 KILL-SWITCH: ConnectApi.BotVersionActivation.updateVersionStatus(botVersionId, InActive, null) -> SUCCESS (Manage Bots verified).');
+        }
+      },
+      {
+        delay: 2100,
+        fn: function () {
+          document.getElementById('lab-clock').textContent = 'T+5 min';
+          document.getElementById('lane-stdm-bar').style.width = '78%';
+          document.getElementById('lane-stdm-state').textContent = state.lang === 'en' ? 'Trace visible @ 5m (NO STOP)' : 'Traza visible a 5m (SIN FRENO)';
+          document.getElementById('lane-stdm-leaked').textContent = fmtInt(stdmLeakedCr) + ' cr';
+          document.getElementById('lane-stdm-usd').textContent = fmtUsd(stdmLeakedCr * RATE.USD_PER_CREDIT, 0);
+          appendLabTrace('warn', '[T+5 min] Native STDM Observability refreshed. Without C29, ' + fmtInt(stdmLeakedCr) + ' cr (' + fmtUsd(stdmLeakedCr * RATE.USD_PER_CREDIT, 0) + ') already burned — still NO hard stop.');
+        }
+      },
+      {
+        delay: 2750,
+        fn: function () {
+          document.getElementById('pipe-node-5').classList.add('active');
+          const hrs = Math.round(cfg.dwSec / 3600);
+          document.getElementById('lab-clock').textContent = 'T+' + hrs + 'h / 24h';
+          document.getElementById('lane-dw-bar').style.width = '100%';
+          document.getElementById('lane-dw-state').textContent = (state.lang === 'en' ? 'Passive Email @ ' : 'Email Pasivo a ') + hrs + 'h (NO STOP)';
+          document.getElementById('lane-dw-leaked').textContent = fmtInt(dwLeakedCr) + ' cr';
+          document.getElementById('lane-dw-usd').textContent = fmtUsd(dwLeakedCr * RATE.USD_PER_CREDIT, 0);
+
+          document.getElementById('lane-l3-bar').style.width = '100%';
+          document.getElementById('lane-l3-state').textContent = state.lang === 'en' ? 'Reconciled (0 extra cr)' : 'Conciliado (0 cr extra)';
+          document.getElementById('lane-l3-leaked').textContent = '0 cr extra';
+          document.getElementById('lane-l3-usd').textContent = 'USD 0.00';
+
+          appendLabTrace('crit', '[T+' + hrs + 'h] Native Digital Wallet alert fired AFTER ' + fmtInt(dwLeakedCr) + ' cr (' + fmtUsd(dwLeakedCr * RATE.USD_PER_CREDIT, 0) + ') leaked into arrears overages.');
+          appendLabTrace('ok', '[T+24h] LAYER 3 FORENSIC: DigitalWalletTelemetryService reconciled TenantEnrichedUsageEvent__dll + wrote FinOps_Audit_Log__c (WITH USER_MODE, 0 extra credits).');
+
+          const bestC29Cr = cfg.l1Applicable ? l1LeakedCr : l2LeakedCr;
+          const preventedUsd = Math.max(0, (dwLeakedCr - bestC29Cr) * RATE.USD_PER_CREDIT);
+          const pct = dwLeakedCr > 0 ? ((1 - bestC29Cr / dwLeakedCr) * 100).toFixed(2) : '99.9';
+          const banner = document.getElementById('lab-summary-banner');
+          banner.className = 'callout callout-success';
+          banner.innerHTML = state.lang === 'en'
+            ? '<strong>Cutoff Verified:</strong> C29 stopped ' + pct + '% of the spike (' + fmtUsd(preventedUsd, 0) + ' saved vs Digital Wallet ' + hrs + 'h delay) using <strong>0 extra Flex Credits</strong>.'
+            : '<strong>Freno Verificado:</strong> C29 detuvo el ' + pct + '% del pico (' + fmtUsd(preventedUsd, 0) + ' ahorrados frente al retraso de ' + hrs + 'h de Digital Wallet) usando <strong>0 Flex Credits adicionales</strong>.';
+        }
+      }
+    ];
+
+    steps.forEach(function (st) {
+      lab.timers.push(setTimeout(st.fn, st.delay));
+    });
+  }
+
+  /* ==========================================================================
+     MODULE 3: PRE-DEPLOY CI/CD CREDIT-DIFF & SANDBOX ESTIMATOR
+     ========================================================================== */
+  const PR_PRESETS = {
+    pr418: {
+      titleEs: 'PR #418 — Enriquecimiento automático de Leads vía Prompt Flow al guardar',
+      titleEn: 'PR #418 — Auto-enrich Lead records via Agentforce Prompt Flow on every save',
+      branch: 'feat/auto-enrich-lead-prompt-flow',
+      files: 'Auto_Enrich_Lead_On_Save.flow-meta.xml, LeadTriggerHandler.cls',
+      invocations: 45000,
+      sandboxRuns: 18000,
+      actionType: 'prompt',
+      trap10x: true,
+      loopRisk: false,
+      wrapped: false,
+      diff: [
+        '@@ Auto_Enrich_Lead_On_Save.flow-meta.xml @@',
+        '- <triggerType>RecordAfterSave</triggerType>',
+        '- <filterFormula>TRUE</filterFormula> <!-- Fires on EVERY Lead edit! 10x Trap -->',
+        '+ <filterFormula>ISNEW() || ISCHANGED({!$Record.Company})</filterFormula>',
+        '+ <subflows><flowName>fgd__FinOps_Guardrail_Check</flowName></subflows>',
+        '@@ LeadTriggerHandler.cls @@',
+        '- Invocable.Action.createCustomAction(\'generatePromptResponse\', \'Lead_Enrich\').invoke();',
+        '+ if (FinOpsGuardrailService.checkBudget(\'Lead_Enrich_Agent\').isAllowed) {',
+        '+     Invocable.Action.createCustomAction(\'generatePromptResponse\', \'Lead_Enrich\').invoke();',
+        '+ }'
+      ]
+    },
+    pr422: {
+      titleEs: 'PR #422 — Reintento Queueable de clasificación de Casos con escalado Voz',
+      titleEn: 'PR #422 — Case triage Queueable retry handler with Voice escalation',
+      branch: 'fix/case-triage-queueable-retry',
+      files: 'CaseTriageAgentQueueable.cls, CaseTriageAction.genAiFunction-meta.xml',
+      invocations: 28000,
+      sandboxRuns: 14000,
+      actionType: 'voice',
+      trap10x: false,
+      loopRisk: true,
+      wrapped: false,
+      diff: [
+        '@@ CaseTriageAgentQueueable.cls @@',
+        '- } catch (Exception ex) {',
+        '-     System.enqueueJob(new CaseTriageAgentQueueable(this.caseIds)); // UNBOUNDED LOOP!',
+        '- }',
+        '+ } catch (Exception ex) {',
+        '+     if (this.retryCount < 2 && FinOpsGuardrailService.checkBudget(\'Case_Triage\').isAllowed) {',
+        '+         System.enqueueJob(new CaseTriageAgentQueueable(this.caseIds, this.retryCount + 1));',
+        '+     }',
+        '+ }'
+      ]
+    },
+    pr431: {
+      titleEs: 'PR #431 — Data Stream Orders cada 15 min 24/7 + carga QA Sandbox',
+      titleEn: 'PR #431 — Orders Data Stream every 15m 24/7 + uncapped Sandbox QA load',
+      branch: 'chore/data360-orders-stream-15min',
+      files: 'Orders_RealTime_Sync.dataStream-meta.xml, VIP_Score_Calc.calculatedInsight-meta.xml',
+      invocations: 14000,
+      sandboxRuns: 25000,
+      actionType: 'standard',
+      trap10x: false,
+      loopRisk: false,
+      wrapped: false,
+      diff: [
+        '@@ Orders_RealTime_Sync.dataStream-meta.xml @@',
+        '- <refreshFrequency>EVERY_15_MINUTES</refreshFrequency> <!-- 64% off-hours idle burn -->',
+        '+ <refreshFrequency>BUSINESS_HOURS_HOURLY</refreshFrequency>',
+        '+ <sandboxThrottleCap>2500</sandboxThrottleCap> <!-- Prevents USD 2,000 blind Sandbox leak -->'
+      ]
+    },
+    pr439: {
+      titleEs: 'PR #439 — Acción consulta de pedidos con Guardrail <50ms y pre-filtro',
+      titleEn: 'PR #439 — Guarded Order Status action with <50ms wrapper & deterministic pre-filter',
+      branch: 'feat/order-status-guarded-action',
+      files: 'OrderStatusGuardAction.cls, OrderStatusGuardActionTest.cls',
+      invocations: 32000,
+      sandboxRuns: 3000,
+      actionType: 'standard',
+      trap10x: false,
+      loopRisk: false,
+      wrapped: true,
+      diff: [
+        '@@ OrderStatusGuardAction.cls @@',
+        '+ // Verified FinOps Compliant (Exit Code 0)',
+        '+ FinOpsGuardrailService.Decision d = FinOpsGuardrailService.checkBudget(\'Order_Bot\');',
+        '+ if (!d.isAllowed) { return OrderStatusFallback.staticDeterministicResponse(req); }',
+        '+ List<Order> orders = [SELECT Id, Status FROM Order WHERE Id IN :ids WITH USER_MODE];'
+      ]
+    },
+    custom: {
+      titleEs: 'PR Personalizado — Simulación Interactiva de Impacto en Flex Credits',
+      titleEn: 'Custom PR — Interactive Flex Credits What-If Estimation',
+      branch: 'custom/what-if-finops-gate',
+      files: 'CustomFlow.flow-meta.xml, CustomAgentAction.cls',
+      invocations: 35000,
+      sandboxRuns: 10000,
+      actionType: 'standard',
+      trap10x: true,
+      loopRisk: false,
+      wrapped: false,
+      diff: [
+        '@@ Recommended C29 Pattern @@',
+        '- // Direct unguarded Agentforce / Prompt invocation',
+        '+ if (FinOpsGuardrailService.checkBudget(AGENT_API_NAME).isAllowed) {',
+        '+     // Execute metered Agentforce action inside hard cap (<50ms cache check)',
+        '+ }'
+      ]
+    }
+  };
+
+  let activePrKey = 'pr418';
+
+  function applyPrPreset(key) {
+    const cfg = PR_PRESETS[key];
+    if (!cfg) return;
+    activePrKey = key;
+    document.querySelectorAll('[data-pr]').forEach(function (btn) {
+      btn.classList.toggle('active', btn.dataset.pr === key);
+    });
+    document.getElementById('pr-invocations').value = cfg.invocations;
+    document.getElementById('pr-sandbox-runs').value = cfg.sandboxRuns;
+    document.getElementById('pr-action-type').value = cfg.actionType;
+    document.getElementById('pr-trap10x').checked = cfg.trap10x;
+    document.getElementById('pr-loop-risk').checked = cfg.loopRisk;
+    document.getElementById('pr-wrapped').checked = cfg.wrapped;
+    renderCicdAnalysis();
+  }
+
+  function renderCicdAnalysis() {
+    const cfg = PR_PRESETS[activePrKey] || PR_PRESETS.custom;
+    const inv = Number(document.getElementById('pr-invocations').value);
+    const sbxRuns = Number(document.getElementById('pr-sandbox-runs').value);
+    const actionType = document.getElementById('pr-action-type').value;
+    const trap10x = document.getElementById('pr-trap10x').checked;
+    const loopRisk = document.getElementById('pr-loop-risk').checked;
+    const wrapped = document.getElementById('pr-wrapped').checked;
+
+    document.getElementById('pr-invocations-val').textContent = fmtInt(inv);
+    document.getElementById('pr-sandbox-runs-val').textContent = fmtInt(sbxRuns);
+
+    // Rate card math
+    let baseCr = RATE.CREDITS_STANDARD;
+    if (actionType === 'voice') baseCr = RATE.CREDITS_VOICE;
+    if (actionType === 'prompt') baseCr = RATE.CREDITS_SIMPLE_PROMPT;
+
+    // 10x Trap escalates 2-credit prompt/Flow step -> 20-credit Agentforce Action (or adds 1.6x trigger cascade on already 20cr action)
+    let effectiveProdCrPerCall = baseCr;
+    if (trap10x) {
+      effectiveProdCrPerCall = actionType === 'prompt' ? RATE.CREDITS_STANDARD : Math.round(baseCr * 1.5);
+    }
+
+    // Loop risk multiplies worst-case monthly burn by 3x if unwrapped
+    const loopMult = loopRisk ? (wrapped ? 1.15 : 3.2) : 1.0;
+    // Wrapped deterministic pre-filter typically trims 28% unnecessary LLM calls
+    const wrapEfficiency = wrapped ? 0.72 : 1.0;
+
+    const prodCreditsMo = Math.round(inv * effectiveProdCrPerCall * loopMult * wrapEfficiency);
+    const prodUsdMo = prodCreditsMo * RATE.USD_PER_CREDIT;
+
+    const sbxCreditsMo = sbxRuns * RATE.CREDITS_SANDBOX;
+    const sbxUsdMo = sbxCreditsMo * RATE.USD_PER_CREDIT;
+
+    const combinedAnnualUsd = (prodUsdMo + sbxUsdMo) * 12;
+
+    // Calculate remediation savings if issues exist
+    const optimalProdCreditsMo = Math.round(inv * baseCr * 0.72);
+    const optimalSbxCreditsMo = Math.round(Math.min(sbxRuns, 3000) * RATE.CREDITS_SANDBOX);
+    const savingsAnnualUsd = Math.max(0, ((prodCreditsMo - optimalProdCreditsMo) + (sbxCreditsMo - optimalSbxCreditsMo)) * RATE.USD_PER_CREDIT * 12);
+
+    // Verdict logic
+    let verdict = 'PASS';
+    let exitCode = 0;
+    if ((trap10x && !wrapped) || (loopRisk && !wrapped) || prodUsdMo >= 3500) {
+      verdict = 'BLOCK';
+      exitCode = 1;
+    } else if (!wrapped || sbxUsdMo >= 800 || prodUsdMo >= 1500) {
+      verdict = 'WARN';
+      exitCode = 0;
+    }
+
+    // Header
+    document.getElementById('pr-branch').textContent = cfg.branch;
+    document.getElementById('pr-files').textContent = cfg.files;
+    document.getElementById('pr-title').textContent = state.lang === 'en' ? cfg.titleEn : cfg.titleEs;
+
+    const vBadge = document.getElementById('pr-verdict-badge');
+    vBadge.textContent = verdict;
+    vBadge.className = 'verdict-badge ' + verdict.toLowerCase();
+    document.getElementById('pr-exit-code').textContent = 'CI Exit Code: ' + exitCode;
+
+    // Cost Cards
+    document.getElementById('pr-prod-usd').textContent = fmtUsd(prodUsdMo, 0) + ' /m';
+    document.getElementById('pr-delta-credits').textContent = '+' + fmtInt(prodCreditsMo) + ' Flex Credits /m';
+    document.getElementById('pr-sandbox-usd').textContent = fmtUsd(sbxUsdMo, 0) + ' /m';
+    document.getElementById('pr-sandbox-credits').textContent = fmtInt(sbxCreditsMo) + (state.lang === 'en' ? ' cr • Blind in Digital Wallet' : ' cr • Invisible en Digital Wallet');
+    document.getElementById('pr-annual-usd').textContent = fmtUsd(combinedAnnualUsd, 0) + ' /yr';
+    document.getElementById('pr-c29-savings').textContent = wrapped && !trap10x && !loopRisk
+      ? (state.lang === 'en' ? 'Optimal (-28%)' : 'Óptimo (-28%)')
+      : fmtUsd(savingsAnnualUsd, 0) + ' /yr';
+
+    // Findings
+    const findings = [];
+    if (trap10x) {
+      findings.push({
+        sev: 'critical',
+        code: 'C29-FLOW-10X',
+        title: state.lang === 'en' ? '10x Flow / Trigger Cost Escalation Trap' : 'Trampa 10x de Escalación Flow / Trigger',
+        body: state.lang === 'en'
+          ? 'Automation escalates USD 0.01 (2 cr) record updates into USD 0.10 (20 cr) metered Agentforce actions without ISCHANGED() entry guard.'
+          : 'La automatización escala actualizaciones de USD 0.01 (2 cr) a acciones Agentforce de USD 0.10 (20 cr) sin filtro ISCHANGED().'
+      });
+    }
+    if (loopRisk) {
+      findings.push({
+        sev: 'critical',
+        code: 'C29-APEX-LOOP',
+        title: state.lang === 'en' ? 'Unbounded Queueable / Recursion Burn Risk' : 'Riesgo de Bucle Queueable / Recursión Sin Tope',
+        body: state.lang === 'en'
+          ? 'Async retry or Flow loop lacks max-retry ceiling and FinOps circuit check. Single error spike multiplies monthly burn >3x.'
+          : 'Reintento asíncrono o bucle en Flow sin techo de reintentos ni verificación de circuito FinOps. Un fallo multiplica el consumo >3x.'
+      });
+    }
+    if (sbxUsdMo >= 500) {
+      findings.push({
+        sev: 'warn',
+        code: 'C29-SBX-BLIND',
+        title: state.lang === 'en' ? 'Unmonitored Sandbox Flex Credit Leak (16 cr/action)' : 'Fuga de Flex Credits en Sandbox (16 cr/acción)',
+        body: state.lang === 'en'
+          ? fmtInt(sbxRuns) + ' QA runs burn ' + fmtUsd(sbxUsdMo, 0) + '/mo (' + fmtInt(sbxCreditsMo) + ' cr). Salesforce Digital Wallet is 100% blind in Sandboxes.'
+          : fmtInt(sbxRuns) + ' pruebas QA queman ' + fmtUsd(sbxUsdMo, 0) + '/mes (' + fmtInt(sbxCreditsMo) + ' cr). Digital Wallet no opera en Sandboxes.'
+      });
+    }
+    if (!wrapped) {
+      findings.push({
+        sev: 'warn',
+        code: 'C29-NO-GUARD',
+        title: state.lang === 'en' ? 'Missing FinOpsGuardrailService.checkBudget() Wrapper' : 'Falta Wrapper FinOpsGuardrailService.checkBudget()',
+        body: state.lang === 'en'
+          ? 'Action cannot be short-circuited in <50ms by Layer 1 Platform Cache. Add 2-line guardrail before production deploy.'
+          : 'La acción no puede frenarse en <50ms desde Platform Cache Capa 1. Añade el wrapper de 2 líneas antes de desplegar.'
+      });
+    }
+    if (findings.length === 0) {
+      findings.push({
+        sev: 'pass',
+        code: 'C29-PASS-2GP',
+        title: state.lang === 'en' ? 'FinOps Guardrails & Deterministic Pre-Filter Verified' : 'Guardrails FinOps y Pre-Filtro Determinista Verificados',
+        body: state.lang === 'en'
+          ? 'Layer 1 checkBudget() present (<50ms, 0 extra Flex Credits), WITH USER_MODE enforced, Sandbox load bounded. Safe to merge.'
+          : 'Capa 1 checkBudget() presente (<50ms, 0 Flex Credits extra), WITH USER_MODE aplicado y carga Sandbox acotada. Aprobado para merge.'
+      });
+    }
+
+    const listEl = document.getElementById('pr-findings-list');
+    listEl.innerHTML = findings.map(function (f) {
+      const badgeCls = f.sev === 'critical' ? 'badge-danger' : (f.sev === 'warn' ? 'badge-amber' : 'badge-success');
+      return '<div class="finding-card ' + f.sev + '">' +
+        '<div class="finding-head"><strong>' + escapeHtml(f.title) + '</strong><span class="badge ' + badgeCls + ' mono">' + escapeHtml(f.code) + '</span></div>' +
+        '<p>' + escapeHtml(f.body) + '</p>' +
+        '</div>';
+    }).join('');
+
+    // Render syntax-highlighted diff
+    const diffEl = document.getElementById('pr-diff-code');
+    diffEl.innerHTML = cfg.diff.map(function (line) {
+      if (line.startsWith('-')) return '<span class="diff-del">' + escapeHtml(line) + '</span>';
+      if (line.startsWith('+')) return '<span class="diff-add">' + escapeHtml(line) + '</span>';
+      return '<span>' + escapeHtml(line) + '</span>\n';
+    }).join('');
+
+    // GitHub PR Bot Markdown comment
+    const md = [
+      '### MeterWard FinOps Guard — Pre-Deploy Credit-Diff Report',
+      '| Metric | Sandbox (16 cr) | Production (' + effectiveProdCrPerCall + ' cr) | Verdict |',
+      '| :--- | ---: | ---: | :---: |',
+      '| Monthly Flex Credits | ' + fmtInt(sbxCreditsMo) + ' cr | ' + fmtInt(prodCreditsMo) + ' cr | **' + verdict + '** |',
+      '| Estimated Monthly Spend | ' + fmtUsd(sbxUsdMo, 0) + ' | ' + fmtUsd(prodUsdMo, 0) + ' | Exit `' + exitCode + '` |',
+      '| Annualized Impact | ' + fmtUsd(sbxUsdMo * 12, 0) + ' | ' + fmtUsd(prodUsdMo * 12, 0) + ' | ' + fmtUsd(combinedAnnualUsd, 0) + '/yr |',
+      '',
+      '**Detected Rules:** ' + findings.map(function (f) { return '`' + f.code + '`'; }).join(', '),
+      '**Recommended Action:** ' + (verdict === 'PASS'
+        ? 'All FinOps guardrails verified. Ready to merge.'
+        : 'Wrap action with `FinOpsGuardrailService.checkBudget()` and eliminate 10x/loop triggers to save up to ' + fmtUsd(savingsAnnualUsd, 0) + '/yr.')
+    ].join('\n');
+    document.getElementById('pr-md-preview').textContent = md;
+  }
+
+  /* ==========================================================================
+     MODULE 4: CFO CHARGEBACK, CONTRACT OPTIMIZER & INVOICE DISPUTE PACK
+     ========================================================================== */
+  const DEFAULT_DEPTS = [
+    { id: 'sales', name: 'Sales (SDR & Deal Coach)', gl: 'CC-4100', color: '#1B96FF', std: 38000, voice: 4500, sbx: 5000, budget: 4800 },
+    { id: 'service', name: 'Service (Case & Voice)', gl: 'CC-4200', color: '#10B981', std: 46000, voice: 14000, sbx: 6500, budget: 6400 },
+    { id: 'marketing', name: 'Marketing (Campaign AI)', gl: 'CC-4300', color: '#F59E0B', std: 19000, voice: 800, sbx: 4000, budget: 2500 },
+    { id: 'revops', name: 'RevOps (Pipeline & Routing)', gl: 'CC-4400', color: '#8B5CF6', std: 24000, voice: 1200, sbx: 8500, budget: 2900 },
+    { id: 'data360', name: 'Data 360 / IT Platform', gl: 'CC-4500', color: '#F43F5E', std: 31000, voice: 0, sbx: 14000, budget: 3600 }
+  ];
+
+  const DEFAULT_ANOMALIES = [
+    {
+      id: 'mar26', period: 'Mar 2026', selected: false,
+      catEs: 'Consumo Normal Conciliado (Order Form OK)',
+      catEn: 'Normal Reconciled Usage (Matches Order Form)',
+      verifiedCr: 3420000, billedCr: 3425000, sev: 'ok',
+      evidence: 'TenantEnrichedUsageEvent__dll delta <0.15% (rounding tolerance).'
+    },
+    {
+      id: 'apr26', period: 'Apr 2026', selected: false,
+      catEs: 'Variación Menor de Propagación de Tags (24h)',
+      catEn: 'Minor Tag Propagation Lag Variance (24h)',
+      verifiedCr: 3610000, billedCr: 3630000, sev: 'low',
+      evidence: 'Custom Consumption Tag retroactive delay (within 0.55% SLA).'
+    },
+    {
+      id: 'may26', period: 'May 2026', selected: true,
+      catEs: 'Regresión Doble Cobro CXI / Data 360 Metering',
+      catEn: 'CXI / Data 360 Double-Metering Billing Regression',
+      verifiedCr: 3890000, billedCr: 4310000, sev: 'critical',
+      evidence: 'Duplicate UsageEvent batch IDs in TenantEnrichedUsageEvent__dll (+420,000 cr billed twice).'
+    },
+    {
+      id: 'jun26', period: 'Jun 2026', selected: true,
+      catEs: 'Cascada Trampa 10x Flow Sin Desglose en Factura',
+      catEn: 'Unitemized 10x Flow Trigger Escalation Charge',
+      verifiedCr: 4050000, billedCr: 4730000, sev: 'critical',
+      evidence: 'Record-triggered Flow billed at 20 cr vs contracted 2 cr prompt rate (+680,000 cr variance).'
+    },
+    {
+      id: 'jul26', period: 'Jul 2026', selected: true,
+      catEs: 'Sandbox QA Facturado a Tarifa Prod (20 cr vs 16 cr)',
+      catEn: 'Sandbox QA Billed at Prod Rate (20 cr vs 16 cr)',
+      verifiedCr: 4120000, billedCr: 4310000, sev: 'warn',
+      evidence: 'Sandbox org IDs billed at 20 cr instead of contracted 16 cr Sandbox discount (+190,000 cr).'
+    }
+  ];
+
+  let cfoDepts = DEFAULT_DEPTS.map(function (d) { return Object.assign({}, d); });
+  let cfoAnomalies = DEFAULT_ANOMALIES.map(function (a) { return Object.assign({}, a); });
+
+  function computeDeptMetrics(d) {
+    const stdCr = d.std * RATE.CREDITS_STANDARD;
+    const voiceCr = d.voice * RATE.CREDITS_VOICE;
+    const sbxCr = d.sbx * RATE.CREDITS_SANDBOX;
+    const totalCr = stdCr + voiceCr + sbxCr;
+    const monthlyUsd = totalCr * RATE.USD_PER_CREDIT;
+    const varianceUsd = monthlyUsd - d.budget;
+    return { stdCr: stdCr, voiceCr: voiceCr, sbxCr: sbxCr, totalCr: totalCr, monthlyUsd: monthlyUsd, varianceUsd: varianceUsd };
+  }
+
+  function renderCfoTable() {
+    const tbody = document.getElementById('cfo-dept-tbody');
+    if (!tbody) return;
+    tbody.innerHTML = cfoDepts.map(function (d, idx) {
+      const m = computeDeptMetrics(d);
+      const isOver = m.varianceUsd > 0;
+      const varCls = isOver ? 'badge-danger' : 'badge-success';
+      const varPrefix = isOver ? '+' : '-';
+      return '<tr>' +
+        '<td><span style="display:inline-flex;align-items:center;gap:8px;"><i style="width:10px;height:10px;border-radius:3px;background:' + d.color + ';display:inline-block;"></i><strong>' + escapeHtml(d.name) + '</strong></span></td>' +
+        '<td class="mono text-muted">' + escapeHtml(d.gl) + '</td>' +
+        '<td><input type="number" min="0" step="1000" class="table-input" data-dept="' + idx + '" data-field="std" value="' + d.std + '" aria-label="Standard actions ' + escapeHtml(d.name) + '"></td>' +
+        '<td><input type="number" min="0" step="500" class="table-input" data-dept="' + idx + '" data-field="voice" value="' + d.voice + '" aria-label="Voice actions ' + escapeHtml(d.name) + '"></td>' +
+        '<td><input type="number" min="0" step="500" class="table-input" data-dept="' + idx + '" data-field="sbx" value="' + d.sbx + '" aria-label="Sandbox actions ' + escapeHtml(d.name) + '"></td>' +
+        '<td><input type="number" min="0" step="100" class="table-input" data-dept="' + idx + '" data-field="budget" value="' + d.budget + '" aria-label="Budget ' + escapeHtml(d.name) + '"></td>' +
+        '<td class="num mono">' + fmtInt(m.totalCr) + '</td>' +
+        '<td class="num mono"><strong>' + fmtUsd(m.monthlyUsd, 0) + '</strong></td>' +
+        '<td class="num"><span class="badge ' + varCls + ' mono">' + varPrefix + fmtUsd(Math.abs(m.varianceUsd), 0) + '</span></td>' +
+        '</tr>';
+    }).join('');
+
+    updateCfoTotalsAndOptimizer();
+  }
+
+  function updateCfoTotalsAndOptimizer() {
+    let totalCr = 0;
+    let totalMoUsd = 0;
+    let overCount = 0;
+    const computed = cfoDepts.map(function (d) {
+      const m = computeDeptMetrics(d);
+      totalCr += m.totalCr;
+      totalMoUsd += m.monthlyUsd;
+      if (m.varianceUsd > 0) overCount += 1;
+      return { dept: d, m: m };
+    });
+
+    const totalAnnualUsd = totalMoUsd * 12;
+
+    document.getElementById('cfo-tot-credits').textContent = fmtInt(totalCr) + ' cr';
+    document.getElementById('cfo-tot-monthly').textContent = fmtUsd(totalMoUsd, 0);
+    document.getElementById('cfo-tot-annual').textContent = fmtUsd(totalAnnualUsd, 0);
+    document.getElementById('cfo-over-count').textContent = overCount + ' / ' + cfoDepts.length;
+
+    // Stacked Allocation Bar
+    const barEl = document.getElementById('cfo-alloc-bar');
+    const legEl = document.getElementById('cfo-alloc-legend');
+    barEl.innerHTML = computed.map(function (item) {
+      const pct = totalMoUsd > 0 ? (item.m.monthlyUsd / totalMoUsd) * 100 : 20;
+      return '<div class="alloc-seg" style="width:' + pct.toFixed(2) + '%;background:' + item.dept.color + ';" title="' + escapeHtml(item.dept.name) + ': ' + pct.toFixed(1) + '%"></div>';
+    }).join('');
+
+    legEl.innerHTML = computed.map(function (item) {
+      const pct = totalMoUsd > 0 ? ((item.m.monthlyUsd / totalMoUsd) * 100).toFixed(1) : '0.0';
+      return '<span class="legend-item"><i class="swatch" style="background:' + item.dept.color + ';height:9px;width:9px;border-radius:3px;"></i>' +
+        escapeHtml(item.dept.name.split(' ')[0]) + ' <strong class="mono">' + pct + '%</strong></span>';
+    }).join('');
+
+    // Contract Optimizer (4 Commercial Models)
+    const seats = Number(document.getElementById('opt-seats').value);
+    const discountPct = Number(document.getElementById('opt-discount').value);
+    const seatRate = Number(document.getElementById('opt-seat-rate').value);
+    const aelaFloor = Number(document.getElementById('opt-aela-floor').value);
+
+    document.getElementById('opt-seats-val').textContent = String(seats);
+    document.getElementById('opt-discount-val').textContent = discountPct + '%';
+
+    const discountedFlexAnnual = totalAnnualUsd * (1 - discountPct / 100);
+    // C29 Guard trims ~18% waste (idle schedules + Sandbox leaks + 10x traps) + costs Starter/Pro annual license
+    const c29License = totalAnnualUsd > 180000 ? RATE.C29_PRO_ANNUAL_USD : RATE.C29_STARTER_ANNUAL_USD;
+    const flexWithC29Annual = discountedFlexAnnual * 0.82 + c29License;
+    const profileAnnual = seats * seatRate * 12;
+    const aelaAnnual = Math.max(aelaFloor, discountedFlexAnnual * 0.90);
+    const mulesoftAnnual = discountedFlexAnnual + (RATE.MULESOFT_MONTHLY_USD * 12) + 12000; // USD 2k/m license + implementation/ops
+
+    const models = [
+      {
+        id: 'flex_c29',
+        title: state.lang === 'en' ? 'Flex Credits + C29 Guard' : 'Flex Credits + C29 Guard',
+        badge: state.lang === 'en' ? 'PROTECTED & AUDITED' : 'PROTEGIDO Y AUDITADO',
+        cost: flexWithC29Annual,
+        note: state.lang === 'en'
+          ? 'Includes ' + discountPct + '% Order Form discount, -18% leak elimination & C29 2GP (' + fmtUsd(c29License, 0) + '/yr). Hard spend caps included.'
+          : 'Incluye ' + discountPct + '% dto. Order Form, -18% fugas eliminadas y C29 2GP (' + fmtUsd(c29License, 0) + '/año). Hard caps incluidos.',
+        warn: false
+      },
+      {
+        id: 'profile',
+        title: state.lang === 'en' ? 'Profile / Seat Pricing' : 'Profile / Seat Pricing',
+        badge: seats + ' users x USD ' + seatRate + '/m',
+        cost: profileAnnual,
+        note: state.lang === 'en'
+          ? 'Flat per-user license predictable for heavy uniform usage, but expensive when seats sit underutilized (shelfware).'
+          : 'Tarifa fija por asiento predecible con uso intenso uniforme, pero costosa si hay asientos subutilizados.',
+        warn: false
+      },
+      {
+        id: 'aela',
+        title: 'AELA (Enterprise Unlimited)',
+        badge: state.lang === 'en' ? 'HIGH FLOOR COMMIT' : 'PISO ALTO ANUAL',
+        cost: aelaAnnual,
+        note: state.lang === 'en'
+          ? 'Requires USD ' + fmtInt(aelaFloor) + '/yr floor + multi-year lock-in. Still requires renewal true-up auditing.'
+          : 'Exige compromiso mínimo de USD ' + fmtInt(aelaFloor) + '/año + amarre multianual. Aún exige auditoría de true-up.',
+        warn: aelaAnnual > flexWithC29Annual * 1.25
+      },
+      {
+        id: 'mulesoft',
+        title: 'Flex + MuleSoft Agent Fabric',
+        badge: 'USD 2,000+/m BASE',
+        cost: mulesoftAnnual,
+        note: state.lang === 'en'
+          ? 'Adds USD 24,000+/yr + setup overhead and ONLY gates external LLM traffic — does NOT cap native Salesforce Flex Credits.'
+          : 'Suma USD 24,000+/año + despliegue y SOLO cubre tráfico LLM externo — NO frena Flex Credits nativos de Salesforce.',
+        warn: true
+      }
+    ];
+
+    const maxCost = Math.max.apply(null, models.map(function (x) { return x.cost; })) || 1;
+    let bestModel = models[0];
+    models.forEach(function (x) { if (x.cost < bestModel.cost) bestModel = x; });
+
+    const gridEl = document.getElementById('cfo-contract-grid');
+    gridEl.innerHTML = models.map(function (m) {
+      const isOptimal = m.id === bestModel.id;
+      const cls = isOptimal ? 'contract-card optimal' : (m.warn ? 'contract-card warning' : 'contract-card');
+      const pct = Math.max(10, Math.round((m.cost / maxCost) * 100));
+      const topPill = isOptimal
+        ? '<span class="badge badge-success mono">' + (state.lang === 'en' ? 'OPTIMAL MODEL' : 'MODELO ÓPTIMO') + '</span>'
+        : '<span class="badge badge-neutral mono">' + escapeHtml(m.badge) + '</span>';
+
+      return '<div class="' + cls + '">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">' +
+        '<strong>' + escapeHtml(m.title) + '</strong>' + topPill +
+        '</div>' +
+        '<div class="contract-price mono">' + fmtUsd(m.cost, 0) + '<span style="font-size:12px;font-weight:500;color:var(--text-muted);"> /yr</span></div>' +
+        '<div class="contract-bar-wrap"><div class="contract-bar-fill" style="width:' + pct + '%;"></div></div>' +
+        '<p class="contract-note">' + escapeHtml(m.note) + '</p>' +
+        '</div>';
+    }).join('');
+
+    const savingsVsMule = Math.max(0, mulesoftAnnual - flexWithC29Annual);
+    const savingsVsWorst = Math.max(0, maxCost - bestModel.cost);
+    const bannerEl = document.getElementById('cfo-opt-banner');
+    bannerEl.innerHTML = state.lang === 'en'
+      ? '<strong>CFO Recommendation:</strong> <strong>' + escapeHtml(bestModel.title) + '</strong> is optimal at <strong>' + fmtUsd(bestModel.cost, 0) + '/yr</strong> — saving up to <strong>' + fmtUsd(savingsVsWorst, 0) + '/yr</strong> vs highest option and <strong>' + fmtUsd(savingsVsMule, 0) + '/yr</strong> vs Flex + MuleSoft Agent Fabric.'
+      : '<strong>Recomendación CFO:</strong> <strong>' + escapeHtml(bestModel.title) + '</strong> es la opción óptima con <strong>' + fmtUsd(bestModel.cost, 0) + '/año</strong> — ahorrando hasta <strong>' + fmtUsd(savingsVsWorst, 0) + '/año</strong> frente a la alternativa más costosa y <strong>' + fmtUsd(savingsVsMule, 0) + '/año</strong> frente a Flex + MuleSoft Agent Fabric.';
+  }
+
+  function renderAnomalies() {
+    const tbody = document.getElementById('cfo-anomaly-tbody');
+    if (!tbody) return;
+
+    let claimCredits = 0;
+    tbody.innerHTML = cfoAnomalies.map(function (a, idx) {
+      const deltaCr = Math.max(0, a.billedCr - a.verifiedCr);
+      const deltaUsd = deltaCr * RATE.USD_PER_CREDIT;
+      if (a.selected) claimCredits += deltaCr;
+
+      const sevBadge = a.sev === 'critical'
+        ? '<span class="badge badge-danger">CRITICAL</span>'
+        : (a.sev === 'warn' ? '<span class="badge badge-amber">RATE MISMATCH</span>'
+          : (a.sev === 'low' ? '<span class="badge badge-neutral">LOW</span>' : '<span class="badge badge-success">OK</span>'));
+
+      return '<tr>' +
+        '<td><input type="checkbox" data-anom="' + idx + '"' + (a.selected ? ' checked' : '') + ' aria-label="Select ' + escapeHtml(a.period) + '"></td>' +
+        '<td class="mono"><strong>' + escapeHtml(a.period) + '</strong></td>' +
+        '<td><div><strong>' + escapeHtml(state.lang === 'en' ? a.catEn : a.catEs) + '</strong></div><small class="text-muted">' + escapeHtml(a.evidence) + '</small></td>' +
+        '<td class="num mono">' + fmtInt(a.verifiedCr) + '</td>' +
+        '<td class="num mono">' + fmtInt(a.billedCr) + '</td>' +
+        '<td class="num mono ' + (deltaUsd >= 500 ? 'text-danger' : 'text-muted') + '"><strong>' + fmtUsd(deltaUsd, 0) + '</strong></td>' +
+        '<td>' + sevBadge + '</td>' +
+        '</tr>';
+    }).join('');
+
+    const claimUsd = claimCredits * RATE.USD_PER_CREDIT;
+    document.getElementById('cfo-dispute-total').textContent = fmtUsd(claimUsd, 0);
+    document.getElementById('cfo-dispute-credits').textContent = '(' + fmtInt(claimCredits) + ' cr)';
+
+    renderAnomalySvgChart();
+  }
+
+  function renderAnomalySvgChart() {
+    const host = document.getElementById('cfo-anomaly-svg');
+    if (!host) return;
+    const W = 420;
+    const H = 225;
+    const pad = { top: 22, right: 16, bottom: 34, left: 52 };
+    const plotW = W - pad.left - pad.right;
+    const plotH = H - pad.top - pad.bottom;
+
+    const maxCr = cfoAnomalies.reduce(function (m, a) { return Math.max(m, a.billedCr, a.verifiedCr); }, 1000000) * 1.12;
+    const groupW = plotW / cfoAnomalies.length;
+    const barW = Math.min(22, groupW * 0.30);
+
+    let grid = '';
+    for (let i = 0; i <= 3; i++) {
+      const val = (maxCr / 3) * i;
+      const y = pad.top + plotH - (val / maxCr) * plotH;
+      grid += '<line x1="' + pad.left + '" y1="' + y.toFixed(1) + '" x2="' + (W - pad.right) + '" y2="' + y.toFixed(1) + '" stroke="currentColor" stroke-opacity="0.12" stroke-dasharray="3 3"/>';
+      grid += '<text x="' + (pad.left - 6) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" font-size="9.5" font-family="ui-monospace,monospace" fill="currentColor" fill-opacity="0.65">' + (val / 1000000).toFixed(1) + 'M</text>';
+    }
+
+    let bars = '';
+    cfoAnomalies.forEach(function (a, i) {
+      const cx = pad.left + i * groupW + groupW / 2;
+      const hVer = (a.verifiedCr / maxCr) * plotH;
+      const hBil = (a.billedCr / maxCr) * plotH;
+      const yVer = pad.top + plotH - hVer;
+      const yBil = pad.top + plotH - hBil;
+      const isAnom = (a.billedCr - a.verifiedCr) > 100000;
+
+      bars += '<rect x="' + (cx - barW - 2).toFixed(1) + '" y="' + yVer.toFixed(1) + '" width="' + barW + '" height="' + hVer.toFixed(1) + '" rx="3" fill="#10B981" fill-opacity="0.85"/>';
+      bars += '<rect x="' + (cx + 2).toFixed(1) + '" y="' + yBil.toFixed(1) + '" width="' + barW + '" height="' + hBil.toFixed(1) + '" rx="3" fill="' + (isAnom ? '#F43F5E' : '#1B96FF') + '" fill-opacity="0.88"/>';
+      bars += '<text x="' + cx.toFixed(1) + '" y="' + (H - 12) + '" text-anchor="middle" font-size="10" font-family="ui-monospace,monospace" fill="currentColor" fill-opacity="0.72">' + escapeHtml(a.period.split(' ')[0]) + '</text>';
+      if (isAnom) {
+        bars += '<text x="' + (cx + 2 + barW / 2).toFixed(1) + '" y="' + (yBil - 5).toFixed(1) + '" text-anchor="middle" font-size="9" font-weight="700" fill="#F43F5E">+' + Math.round((a.billedCr - a.verifiedCr) / 1000) + 'k</text>';
+      }
+    });
+
+    const legend =
+      '<rect x="' + pad.left + '" y="4" width="10" height="8" rx="2" fill="#10B981"/>' +
+      '<text x="' + (pad.left + 14) + '" y="11" font-size="9.5" fill="currentColor" fill-opacity="0.75">' + (state.lang === 'en' ? 'Verified Telemetry' : 'Verificado') + '</text>' +
+      '<rect x="' + (pad.left + 115) + '" y="4" width="10" height="8" rx="2" fill="#F43F5E"/>' +
+      '<text x="' + (pad.left + 129) + '" y="11" font-size="9.5" fill="currentColor" fill-opacity="0.75">' + (state.lang === 'en' ? 'Invoice Overcharge' : 'Sobrecargo Factura') + '</text>';
+
+    host.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Invoice anomaly comparison">' + legend + grid + bars + '</svg>';
+  }
+
+  function exportChargebackCsv() {
+    const header = [
+      'Cost_Center_GL', 'Department_BU', 'Std_Actions_20cr', 'Voice_Actions_30cr', 'Sandbox_Actions_16cr',
+      'Total_Flex_Credits', 'Unit_Rate_USD', 'Monthly_Cost_USD', 'Annual_RunRate_USD', 'Monthly_Budget_USD',
+      'Budget_Variance_USD', 'FOCUS_Provider', 'FOCUS_Meter_Category'
+    ];
+    const rows = [header.map(csvCell).join(',')];
+    cfoDepts.forEach(function (d) {
+      const m = computeDeptMetrics(d);
+      rows.push([
+        d.gl, d.name, d.std, d.voice, d.sbx, m.totalCr,
+        RATE.USD_PER_CREDIT.toFixed(3), m.monthlyUsd.toFixed(2), (m.monthlyUsd * 12).toFixed(2),
+        d.budget.toFixed(2), m.varianceUsd.toFixed(2), 'Salesforce', 'Agentforce_and_Data360_Flex_Credits'
+      ].map(csvCell).join(','));
+    });
+    const csv = '\uFEFF' + rows.join('\r\n');
+    downloadBlob('c29-cfo-chargeback-focus-2026.csv', csv, 'text/csv;charset=utf-8;');
+    showToast(state.lang === 'en' ? 'Accounting CSV downloaded (NetSuite/SAP/FOCUS ready).' : 'CSV contable descargado (listo para NetSuite/SAP/FOCUS).');
+  }
+
+  function exportDisputeCsv() {
+    const selected = cfoAnomalies.filter(function (a) { return a.selected; });
+    const header = [
+      'Billing_Period', 'Forensic_Category', 'Verified_Telemetry_Credits', 'Salesforce_Billed_Credits',
+      'Disputed_Delta_Credits', 'Contract_Rate_USD', 'Claimable_Credit_Memo_USD', 'Evidence_Source'
+    ];
+    const rows = [header.map(csvCell).join(',')];
+    selected.forEach(function (a) {
+      const delta = Math.max(0, a.billedCr - a.verifiedCr);
+      rows.push([
+        a.period, state.lang === 'en' ? a.catEn : a.catEs, a.verifiedCr, a.billedCr,
+        delta, RATE.USD_PER_CREDIT.toFixed(3), (delta * RATE.USD_PER_CREDIT).toFixed(2), a.evidence
+      ].map(csvCell).join(','));
+    });
+    const csv = '\uFEFF' + rows.join('\r\n');
+    downloadBlob('c29-invoice-dispute-evidence-2026.csv', csv, 'text/csv;charset=utf-8;');
+    showToast(state.lang === 'en' ? 'Dispute Evidence CSV downloaded.' : 'CSV de Evidencia Forense descargado.');
+  }
+
+  function openForensicDisputeModal() {
+    const selected = cfoAnomalies.filter(function (a) { return a.selected; });
+    const totalDeltaCr = selected.reduce(function (s, a) { return s + Math.max(0, a.billedCr - a.verifiedCr); }, 0);
+    const totalClaimUsd = totalDeltaCr * RATE.USD_PER_CREDIT;
+    const totalMoUsd = cfoDepts.reduce(function (s, d) { return s + computeDeptMetrics(d).monthlyUsd; }, 0);
+    const today = new Date().toISOString().slice(0, 10);
+
+    const rowsHtml = selected.length > 0
+      ? selected.map(function (a) {
+        const delta = Math.max(0, a.billedCr - a.verifiedCr);
+        return '<tr>' +
+          '<td class="mono"><strong>' + escapeHtml(a.period) + '</strong></td>' +
+          '<td><strong>' + escapeHtml(state.lang === 'en' ? a.catEn : a.catEs) + '</strong><br><small>' + escapeHtml(a.evidence) + '</small></td>' +
+          '<td class="mono">' + fmtInt(a.verifiedCr) + '</td>' +
+          '<td class="mono">' + fmtInt(a.billedCr) + '</td>' +
+          '<td class="mono"><strong>' + fmtInt(delta) + '</strong></td>' +
+          '<td class="mono"><strong>' + fmtUsd(delta * RATE.USD_PER_CREDIT, 2) + '</strong></td>' +
+          '</tr>';
+      }).join('')
+      : '<tr><td colspan="6">' + (state.lang === 'en' ? 'No disputed periods selected.' : 'No hay períodos seleccionados.') + '</td></tr>';
+
+    const deptRowsHtml = cfoDepts.map(function (d) {
+      const m = computeDeptMetrics(d);
+      return '<tr>' +
+        '<td class="mono">' + escapeHtml(d.gl) + '</td>' +
+        '<td>' + escapeHtml(d.name) + '</td>' +
+        '<td class="mono">' + fmtInt(m.totalCr) + '</td>' +
+        '<td class="mono">' + fmtUsd(m.monthlyUsd, 2) + '</td>' +
+        '<td class="mono">' + fmtUsd(d.budget, 2) + '</td>' +
+        '</tr>';
+    }).join('');
+
+    const html = [
+      '<div class="paper-header">',
+      '  <div>',
+      '    <div class="mono" style="font-size:11px;color:#0159A3;font-weight:700;">C29 FINOPS GUARD • INDEPENDENT BILLING RECONCILIATION PACK</div>',
+      '    <h2 style="margin:4px 0 2px;font-size:20px;">' + (state.lang === 'en' ? 'Salesforce Flex Credits Forensic Invoice Dispute & CFO Chargeback Dossier' : 'Reporte Forense de Disputa de Factura Salesforce Flex Credits & Chargeback CFO') + '</h2>',
+      '    <div style="font-size:12px;color:#475569;">Telemetry Source: Salesforce On-Platform 2GP (TenantEnrichedUsageEvent__dll • Zero-Egress Verified)</div>',
+      '  </div>',
+      '  <div class="mono" style="text-align:right;font-size:11.5px;">',
+      '    <div><strong>Date:</strong> ' + today + '</div>',
+      '    <div><strong>Rate Card:</strong> USD 500 / 100k cr</div>',
+      '    <div><strong>Ref ID:</strong> C29-DISP-2026-07</div>',
+      '  </div>',
+      '</div>',
+
+      '<div class="paper-summary-grid">',
+      '  <div class="paper-metric"><span>' + (state.lang === 'en' ? 'Total Claimable Credit Memo' : 'Nota de Crédito Reclamable') + '</span><strong class="mono">' + fmtUsd(totalClaimUsd, 2) + '</strong></div>',
+      '  <div class="paper-metric"><span>' + (state.lang === 'en' ? 'Disputed Flex Credits' : 'Flex Credits en Disputa') + '</span><strong class="mono">' + fmtInt(totalDeltaCr) + ' cr</strong></div>',
+      '  <div class="paper-metric"><span>' + (state.lang === 'en' ? 'Verified Monthly Org Run-Rate' : 'Run-Rate Mensual Verificado') + '</span><strong class="mono">' + fmtUsd(totalMoUsd, 2) + '</strong></div>',
+      '</div>',
+
+      '<h4>1. ' + (state.lang === 'en' ? 'Disputed Invoice Line Items vs Verified On-Platform Telemetry' : 'Líneas Facturadas en Disputa vs Telemetría Verificada On-Platform') + '</h4>',
+      '<table><thead><tr><th>Period</th><th>Finding &amp; Evidence</th><th>Verified (cr)</th><th>Billed (cr)</th><th>Delta (cr)</th><th>Claim (USD)</th></tr></thead><tbody>' + rowsHtml + '</tbody></table>',
+
+      '<h4>2. ' + (state.lang === 'en' ? 'Department Cost-Center Chargeback Allocation (Monthly)' : 'Prorrateo Contable por Centro de Costos (Mensual)') + '</h4>',
+      '<table><thead><tr><th>GL Code</th><th>Department / BU</th><th>Flex Credits</th><th>Actual (USD)</th><th>Budget (USD)</th></tr></thead><tbody>' + deptRowsHtml + '</tbody></table>',
+
+      '<h4>3. ' + (state.lang === 'en' ? 'Formal Credit Memo Request & Audit Attestation' : 'Solicitud Formal de Nota de Crédito y Certificación de Auditoría') + '</h4>',
+      '<p style="font-size:12px;line-height:1.6;color:#334155;">' + (state.lang === 'en'
+        ? 'Per the active Salesforce Order Form and published 2026 Flex Credits Rate Card (USD 0.005/credit; 16 credits per Sandbox action; 20 credits per standard Agentforce action), the customer formally requests billing reconciliation and a credit memo totaling <strong>' + fmtUsd(totalClaimUsd, 2) + '</strong> (' + fmtInt(totalDeltaCr) + ' Flex Credits). All reconciliation queries executed natively within the customer Salesforce org via MeterWard FinOps Guard 2GP with zero external data egress.'
+        : 'Conforme al Order Form vigente de Salesforce y el Rate Card 2026 publicado (USD 0.005/crédito; 16 créditos por acción Sandbox; 20 créditos por acción estándar Agentforce), el cliente solicita formalmente la conciliación de facturación y una nota de crédito por un total de <strong>' + fmtUsd(totalClaimUsd, 2) + '</strong> (' + fmtInt(totalDeltaCr) + ' Flex Credits). Todas las consultas de auditoría se ejecutaron nativamente dentro de la org Salesforce del cliente mediante MeterWard FinOps Guard 2GP con cero egreso de datos.') + '</p>'
+    ].join('');
+
+    document.getElementById('dispute-report-content').innerHTML = html;
+    document.getElementById('modal-dispute').classList.remove('hidden');
+  }
+
+  /* ==========================================================================
+     MODAL: 60-SECOND OPEN-SOURCE CREDIT LEAK SCANNER
+     ========================================================================== */
+  function runScannerModalDemo() {
+    const out = document.getElementById('scanner-demo-output');
+    out.classList.remove('hidden');
+    out.textContent = '[C29 60s Credit Leak Scanner v2.0 — MIT Zero-Egress Mode]\n> Running offline metadata & consumption risk audit (--demo)...\n';
+
+    const lines = [
+      '> [0.4s] Scanning BotVersion & GenAiPlannerBundle... 4 Active Agents found (3 UNWRAPPED!)',
+      '> [0.8s] Checking Flows & Apex Triggers for 10x Trap... 2 CRITICAL triggers (USD 0.01 -> USD 0.10)',
+      '> [1.2s] Inspecting TenantConsumptionAlert... DISABLED BY DEFAULT (No threshold notifications)',
+      '> [1.5s] Checking Data 360 Streams & Sandbox exposure... 2 idle 15-min streams + unmonitored 16 cr Sandbox QA',
+      '------------------------------------------------------------------------',
+      'FINOPS RISK SCORE: 84 / 100 (HIGH BILL-SHOCK EXPOSURE)',
+      'ESTIMATED UNGUARDED MONTHLY EXPOSURE: USD 6,850 / month (1,370,000 Flex Credits)',
+      'ZERO-EGRESS AUDIT: 0 outbound requests | 0 DML | 100% local execution',
+      'Report saved: ./credit-leak-audit-report.html (Ready for CFO & InfoSec)'
+    ];
+
+    lines.forEach(function (line, i) {
+      setTimeout(function () {
+        out.textContent += line + '\n';
+      }, (i + 1) * 190);
+    });
+  }
+
+  /* ==========================================================================
+     THEME, LANGUAGE & TAB ROUTING
+     ========================================================================== */
+  function applyLanguage(lang) {
+    state.lang = lang === 'en' ? 'en' : 'es';
+    document.documentElement.lang = state.lang;
+    document.getElementById('btn-lang-es').classList.toggle('active', state.lang === 'es');
+    document.getElementById('btn-lang-es').setAttribute('aria-pressed', String(state.lang === 'es'));
+    document.getElementById('btn-lang-en').classList.toggle('active', state.lang === 'en');
+    document.getElementById('btn-lang-en').setAttribute('aria-pressed', String(state.lang === 'en'));
+
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      const key = el.getAttribute('data-i18n');
+      if (I18N[state.lang] && I18N[state.lang][key]) {
+        el.textContent = I18N[state.lang][key];
+      }
+    });
+
+    // Re-render dynamic modules cleanly
+    syncSimReadouts();
+    renderSimUI();
+    renderCicdAnalysis();
+    updateCfoTotalsAndOptimizer();
+    renderAnomalies();
+  }
+
+  function applyTheme(theme) {
+    state.theme = theme === 'light' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', state.theme);
+    document.getElementById('theme-toggle-label').textContent = state.theme === 'dark' ? 'Cosmos Light' : 'Cosmos Dark';
+  }
+
+  function switchTab(tabKey) {
+    state.activeTab = tabKey;
+    document.querySelectorAll('.tab-btn').forEach(function (btn) {
+      const active = btn.dataset.tab === tabKey;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+    document.querySelectorAll('.tab-panel').forEach(function (panel) {
+      panel.classList.toggle('active', panel.id === 'panel-' + tabKey);
+    });
+  }
+
+  /* ==========================================================================
+     EVENT WIRING & BOOTSTRAP
+     ========================================================================== */
+  function bindEvents() {
+    // Language & Theme
+    document.getElementById('btn-lang-es').addEventListener('click', function () { applyLanguage('es'); });
+    document.getElementById('btn-lang-en').addEventListener('click', function () { applyLanguage('en'); });
+    document.getElementById('btn-theme-toggle').addEventListener('click', function () {
+      applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+    });
+
+    // Tabs
+    document.querySelectorAll('.tab-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () { switchTab(btn.dataset.tab); });
+    });
+
+    // Tab 1: Simulator
+    document.querySelectorAll('[data-preset]').forEach(function (btn) {
+      btn.addEventListener('click', function () { applySimPreset(btn.dataset.preset); });
+    });
+    ['sim-agents', 'sim-actions', 'sim-voice', 'sim-sandbox', 'sim-pool', 'sim-cap', 'sim-trap10x'].forEach(function (id) {
+      document.getElementById(id).addEventListener('input', function () {
+        syncSimReadouts();
+        recomputeSimUpToCurrentHour();
+      });
+    });
+    document.getElementById('sim-btn-play').addEventListener('click', function () {
+      if (sim.running) stopSimLoop(); else startSimLoop();
+    });
+    document.getElementById('sim-btn-loop').addEventListener('click', triggerRunawayLoop);
+    document.getElementById('sim-btn-reset').addEventListener('click', resetSim);
+    document.getElementById('sim-btn-speed').addEventListener('click', function () {
+      sim.speed = sim.speed === 1 ? 2 : 1;
+      document.getElementById('sim-btn-speed').textContent = sim.speed + 'x';
+      if (sim.running) startSimLoop();
+    });
+
+    // Tab 2: Latency Lab
+    document.querySelectorAll('[data-lab-scenario]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        lab.scenario = btn.dataset.labScenario;
+        document.querySelectorAll('[data-lab-scenario]').forEach(function (b) {
+          b.classList.toggle('active', b === btn);
+        });
+        const cfg = LAB_SCENARIOS[lab.scenario];
+        document.getElementById('lab-rate').value = cfg.rate;
+        document.getElementById('lab-rate-val').textContent = cfg.rate + ' /s';
+        document.getElementById('lab-action-type').value = cfg.actionType;
+        resetLab();
+      });
+    });
+    document.getElementById('lab-rate').addEventListener('input', function (e) {
+      document.getElementById('lab-rate-val').textContent = e.target.value + ' /s';
+    });
+    document.getElementById('lab-btn-inject').addEventListener('click', injectLabSpike);
+    document.getElementById('lab-btn-reset').addEventListener('click', resetLab);
+
+    // Tab 3: CI/CD Credit-Diff
+    document.querySelectorAll('[data-pr]').forEach(function (btn) {
+      btn.addEventListener('click', function () { applyPrPreset(btn.dataset.pr); });
+    });
+    ['pr-invocations', 'pr-sandbox-runs', 'pr-action-type', 'pr-trap10x', 'pr-loop-risk', 'pr-wrapped'].forEach(function (id) {
+      document.getElementById(id).addEventListener('input', renderCicdAnalysis);
+      document.getElementById(id).addEventListener('change', renderCicdAnalysis);
+    });
+    document.getElementById('pr-btn-copy-md').addEventListener('click', function () {
+      const md = document.getElementById('pr-md-preview').textContent;
+      copyText(md, state.lang === 'en' ? 'PR Markdown comment copied!' : 'Markdown del comentario PR copiado.');
+    });
+
+    // Tab 4: CFO Chargeback, Optimizer & Dispute
+    document.getElementById('cfo-dept-tbody').addEventListener('input', function (e) {
+      const input = e.target;
+      if (!input || !input.dataset || input.dataset.dept === undefined) return;
+      const idx = Number(input.dataset.dept);
+      const field = input.dataset.field;
+      const val = Math.max(0, Number(input.value) || 0);
+      if (cfoDepts[idx] && field) {
+        cfoDepts[idx][field] = val;
+        // Update row cells in-place without losing focus on input!
+        const row = input.closest('tr');
+        const m = computeDeptMetrics(cfoDepts[idx]);
+        const cells = row.querySelectorAll('td');
+        cells[6].textContent = fmtInt(m.totalCr);
+        cells[7].innerHTML = '<strong>' + fmtUsd(m.monthlyUsd, 0) + '</strong>';
+        const isOver = m.varianceUsd > 0;
+        cells[8].innerHTML = '<span class="badge ' + (isOver ? 'badge-danger' : 'badge-success') + ' mono">' + (isOver ? '+' : '-') + fmtUsd(Math.abs(m.varianceUsd), 0) + '</span>';
+        updateCfoTotalsAndOptimizer();
+      }
+    });
+
+    document.getElementById('cfo-btn-reset-depts').addEventListener('click', function () {
+      cfoDepts = DEFAULT_DEPTS.map(function (d) { return Object.assign({}, d); });
+      renderCfoTable();
+      showToast(state.lang === 'en' ? 'Department matrix restored.' : 'Matriz departamental restaurada.');
+    });
+
+    ['opt-seats', 'opt-discount', 'opt-seat-rate', 'opt-aela-floor'].forEach(function (id) {
+      document.getElementById(id).addEventListener('input', updateCfoTotalsAndOptimizer);
+      document.getElementById(id).addEventListener('change', updateCfoTotalsAndOptimizer);
+    });
+
+    document.getElementById('cfo-anomaly-tbody').addEventListener('change', function (e) {
+      const cb = e.target;
+      if (!cb || cb.dataset.anom === undefined) return;
+      const idx = Number(cb.dataset.anom);
+      if (cfoAnomalies[idx]) {
+        cfoAnomalies[idx].selected = cb.checked;
+        renderAnomalies();
+      }
+    });
+
+    document.getElementById('cfo-btn-csv-chargeback').addEventListener('click', exportChargebackCsv);
+    document.getElementById('cfo-btn-csv-dispute').addEventListener('click', exportDisputeCsv);
+    document.getElementById('cfo-btn-open-report').addEventListener('click', openForensicDisputeModal);
+
+    // Modals: Scanner & Dispute
+    function openScannerModal() {
+      document.getElementById('modal-scanner').classList.remove('hidden');
+    }
+    document.getElementById('btn-open-scanner').addEventListener('click', openScannerModal);
+    document.getElementById('btn-footer-scanner').addEventListener('click', openScannerModal);
+    document.getElementById('modal-scanner-close').addEventListener('click', function () {
+      document.getElementById('modal-scanner').classList.add('hidden');
+    });
+    document.getElementById('modal-dispute-close').addEventListener('click', function () {
+      document.getElementById('modal-dispute').classList.add('hidden');
+    });
+    document.getElementById('dispute-btn-print').addEventListener('click', function () { window.print(); });
+    document.getElementById('dispute-btn-csv-modal').addEventListener('click', exportDisputeCsv);
+
+    // Backdrop & Escape close
+    ['modal-scanner', 'modal-dispute'].forEach(function (id) {
+      const overlay = document.getElementById(id);
+      overlay.addEventListener('click', function (e) {
+        if (e.target === overlay) overlay.classList.add('hidden');
+      });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        document.getElementById('modal-scanner').classList.add('hidden');
+        document.getElementById('modal-dispute').classList.add('hidden');
+      }
+    });
+
+    // Scanner Modal internal tabs & copy
+    document.getElementById('scanner-tab-cli').addEventListener('click', function () {
+      document.getElementById('scanner-tab-cli').classList.add('active');
+      document.getElementById('scanner-tab-apex').classList.remove('active');
+      document.getElementById('scanner-pane-cli').classList.remove('hidden');
+      document.getElementById('scanner-pane-apex').classList.add('hidden');
+    });
+    document.getElementById('scanner-tab-apex').addEventListener('click', function () {
+      document.getElementById('scanner-tab-apex').classList.add('active');
+      document.getElementById('scanner-tab-cli').classList.remove('active');
+      document.getElementById('scanner-pane-apex').classList.remove('hidden');
+      document.getElementById('scanner-pane-cli').classList.add('hidden');
+    });
+    document.getElementById('scanner-btn-copy-cli').addEventListener('click', function () {
+      copyText('node sf-credit-leak-scanner.mjs --demo', state.lang === 'en' ? 'CLI command copied!' : 'Comando CLI copiado.');
+    });
+    document.getElementById('scanner-btn-copy-apex').addEventListener('click', function () {
+      copyText(document.querySelector('#scanner-pane-apex pre').textContent, state.lang === 'en' ? 'Apex snippet copied!' : 'Snippet Apex copiado.');
+    });
+    document.getElementById('scanner-btn-run-demo').addEventListener('click', runScannerModalDemo);
+  }
+
+  function init() {
+    // URL parameter support: ?lang=en or ?lang=es
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const qLang = params.get('lang');
+      if (qLang === 'en' || qLang === 'es') state.lang = qLang;
+    } catch (_err) {
+      // Ignore query parse issues in offline file:// mode
+    }
+
+    bindEvents();
+    applyTheme('dark');
+    applySimPreset('cxi', 26);
+    applyPrPreset('pr418');
+    renderCfoTable();
+    renderAnomalies();
+    applyLanguage(state.lang);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
