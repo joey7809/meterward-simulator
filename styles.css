@@ -281,6 +281,75 @@ html, body {
 
 .tab-nav::-webkit-scrollbar { display: none; }
 
+.roi-pill {
+  background: var(--signal-emerald-bg);
+  color: var(--signal-emerald);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+/* Executive Value Strip & Guided Tour Bar */
+.value-strip {
+  background: var(--bg-inset);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 8px 0;
+}
+
+.value-strip-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.value-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.tour-bar {
+  background: linear-gradient(90deg, rgba(1, 118, 211, 0.22), rgba(79, 70, 229, 0.22));
+  border-bottom: 1px solid var(--brand-blue);
+  padding: 10px 0;
+}
+
+.tour-bar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.tour-copy {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+
+.tour-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.comp-table th.comp-highlight,
+.comp-table td.comp-highlight {
+  background: var(--signal-emerald-bg);
+  border-left: 2px solid var(--signal-emerald);
+  border-right: 2px solid var(--signal-emerald);
+  font-weight: 600;
+}
+
+.highlight-brand {
+  border-color: rgba(27, 150, 255, 0.35);
+}
+
 .tab-btn {
   display: inline-flex;
   align-items: center;

@@ -33,11 +33,43 @@
       rateCardLabel: 'Rate Card 2026:',
       rateCardDetails: 'USD 500 / 100k cr (USD 0.005) • 20 cr = USD 0.10 • Voz 30 cr = USD 0.15 • Sandbox 16 cr',
       brandSubtitle: 'Firewall FinOps Independiente para Agentforce y Data 360, Gate CI/CD Pre-Deploy y Auditor de Facturas',
+      ctaGuidedTour: 'Tour Ejecutivo 60s',
       ctaScannerBtn: '60s Credit Leak Scanner (MIT)',
       tab1Title: 'Bill-Shock & Runaway Loop',
       tab2Title: '3-Layer Circuit-Breaker Lab',
       tab3Title: 'CI/CD Credit-Diff & Sandbox',
       tab4Title: 'CFO Chargeback & Dispute Pack',
+      tab5Title: 'ROI CFO y Competencia',
+      roiTag: 'ROI',
+      tourNext: 'Siguiente Paso ->',
+      tourStop: 'Salir del Tour',
+      valPill1: 'Instalación • Sin MuleSoft',
+      valPill2: 'Hard Cap • 0 Flex Credits Extra',
+      valPill3: 'Visibilidad Sandbox Ciega',
+      valPill4: 'Retorno CFO Típico',
+      roiHeading: 'Caso de Negocio CFO, Calculadora de Payback y Comparativa Competitiva',
+      roiSubheading: 'Cuantifica el ahorro anual exacto, el riesgo evitado y los días de retorno para tu org Salesforce — y exporta un Memo de Aprobación CFO/Junta en 1 clic.',
+      roiExportMemo: 'Exportar Memo Aprobación CFO (PDF)',
+      roiInputsTitle: 'Perfil de Tu Org Salesforce',
+      roiLblActions: 'Acciones Agentforce / Mes (Prod)',
+      roiLblSandbox: 'Proporción Sandbox QA (16 cr, ciego en DW)',
+      roiLblVoice: 'Proporción Acciones Voz (30 cr vs 20 cr)',
+      roiLblIncidents: 'Incidentes Runaway Evitados / Año',
+      roiInc0: '0 — Solo Ahorro Operativo',
+      roiInc1: '1 Bucle / año (USD 28k P95)',
+      roiInc2: '2 Bucles Mayores / año',
+      roiLblTier: 'Plan MeterWard',
+      roiTierStarter: 'Starter — USD 5,090 / año',
+      roiTierPro: 'Pro Suite — USD 15,000 / año',
+      roiTierSi: 'SI 5 Orgs — USD 42,000 / año',
+      roiKpiMultiple: 'Retorno Neto Anual (ROI)',
+      roiKpiPayback: 'Período de Retorno (Payback)',
+      roiKpiDirect: 'Ahorro Operativo Directo (-18%)',
+      roiKpiTotal: 'Valor Total Protegido / Año',
+      compTitle: 'Benchmark Competitivo Independiente (Comparativa Honesta)',
+      compSub: 'Por qué VPs de Salesforce, Arquitectos y SIs Boutique eligen MeterWard en lugar de alertas pasivas o pagar USD 24,000+/año por MuleSoft.',
+      compColCap: 'Capacidad FinOps',
+      compColDiy: 'Flows / Scripts DIY',
       liveTag: 'EN VIVO',
 
       simHeading: 'Bill-Shock & Runaway Loop Simulator (En Vivo)',
@@ -203,11 +235,43 @@
       rateCardLabel: '2026 Rate Card:',
       rateCardDetails: 'USD 500 / 100k cr (USD 0.005) • 20 cr = USD 0.10 • Voice 30 cr = USD 0.15 • Sandbox 16 cr',
       brandSubtitle: 'Independent Agentforce & Data 360 FinOps Firewall, Pre-Deploy CI/CD Gate & Billing Auditor',
+      ctaGuidedTour: '60s Executive Tour',
       ctaScannerBtn: '60s Credit Leak Scanner (MIT)',
       tab1Title: 'Bill-Shock & Runaway Loop',
       tab2Title: '3-Layer Circuit-Breaker Lab',
       tab3Title: 'CI/CD Credit-Diff & Sandbox',
       tab4Title: 'CFO Chargeback & Dispute Pack',
+      tab5Title: 'CFO ROI & vs. Competitors',
+      roiTag: 'ROI',
+      tourNext: 'Next Step ->',
+      tourStop: 'Exit Tour',
+      valPill1: 'Setup • No MuleSoft Needed',
+      valPill2: 'Hard Cap • 0 Extra Flex Credits',
+      valPill3: 'Blind Sandbox Leak Visibility',
+      valPill4: 'Typical CFO Payback Period',
+      roiHeading: 'CFO Business Case, Payback Calculator & Competitive Benchmark',
+      roiSubheading: 'Quantify exact annual savings, runaway-incident protection, and payback days for your Salesforce org — then export a 1-page CFO/Board Approval Memo in 1 click.',
+      roiExportMemo: 'Export CFO Approval Memo (PDF)',
+      roiInputsTitle: 'Your Salesforce Org Profile',
+      roiLblActions: 'Monthly Agentforce Actions (Prod)',
+      roiLblSandbox: 'Sandbox QA Share (16 cr, DW Blind)',
+      roiLblVoice: 'Voice Action Share (30 cr vs 20 cr)',
+      roiLblIncidents: 'Prevented Runaway Incidents / Year',
+      roiInc0: '0 — Waste Cut Only',
+      roiInc1: '1 Loop / yr (USD 28k P95)',
+      roiInc2: '2 Major Loops / yr',
+      roiLblTier: 'MeterWard Plan Tier',
+      roiTierStarter: 'Starter — USD 5,090 / yr',
+      roiTierPro: 'Pro Suite — USD 15,000 / yr',
+      roiTierSi: 'SI 5-Org Pod — USD 42,000 / yr',
+      roiKpiMultiple: 'Net Annual ROI Multiple',
+      roiKpiPayback: 'Payback Period',
+      roiKpiDirect: 'Direct Annual Waste Cut (-18%)',
+      roiKpiTotal: 'Total Annual Protected Value',
+      compTitle: 'Independent Competitive Benchmark (Honest Feature Comparison)',
+      compSub: 'Why Mid-Market Salesforce VPs, Architects, and SI Boutiques deploy MeterWard instead of waiting on passive alerts or paying USD 24,000+/yr for MuleSoft.',
+      compColCap: 'FinOps Capability',
+      compColDiy: 'DIY Flows / Scripts',
       liveTag: 'LIVE',
 
       simHeading: 'Bill-Shock & Runaway Loop Simulator (Live)',
@@ -1820,6 +1884,269 @@
   }
 
   /* ==========================================================================
+     MODULE 5: CFO ROI & PAYBACK CALCULATOR + COMPETITIVE MATRIX + GUIDED TOUR
+     ========================================================================== */
+  const COMP_ROWS = [
+    {
+      capEn: 'Real-Time Hard Spend Cap / Circuit-Breaker',
+      capEs: 'Tope Duro de Gasto / Circuit-Breaker en Vivo',
+      mwEn: 'YES (<50ms inline + ~1-3s bot stop)', mwEs: 'SÍ (<50ms inline + ~1-3s bot stop)',
+      dwEn: 'NO (Alerts only, bills overages in arrears)', dwEs: 'NO (Solo alertas, factura overages en mora)',
+      msEn: 'External LLM only (not native Flex Credits)', msEs: 'Solo LLM externo (no Flex Credits nativos)',
+      diyEn: 'Fragile (row locks + mixed DML failures)', diyEs: 'Frágil (bloqueos + errores Mixed DML)'
+    },
+    {
+      capEn: 'Sandbox Credit Visibility (16 cr/action)',
+      capEs: 'Visibilidad de Créditos en Sandbox (16 cr/acción)',
+      mwEn: 'YES (Zero-SOQL DomainParser + CI/CD estimator)', mwEs: 'SÍ (DomainParser 0-SOQL + estimador CI/CD)',
+      dwEn: 'NO (100% blind in Sandboxes)', dwEs: 'NO (100% ciego en Sandboxes)',
+      msEn: 'NO', msEs: 'NO',
+      diyEn: 'Manual spreadsheets only', diyEs: 'Solo hojas de cálculo manuales'
+    },
+    {
+      capEn: 'Extra Flex Credits Burned by Guardrail',
+      capEs: 'Flex Credits Extra Consumidos por el Guardrail',
+      mwEn: '0 Flex Credits (USD 0.00 tax)', mwEs: '0 Flex Credits (impuesto USD 0.00)',
+      dwEn: '0 (View-only)', dwEs: '0 (Solo lectura)',
+      msEn: 'Anypoint + Gateway metering overhead', msEs: 'Sobrecosto Anypoint + Gateway',
+      diyEn: '20 cr/check if built as Agent Action!', diyEs: '20 cr/chequeo si se arma como Agent Action'
+    },
+    {
+      capEn: 'Pre-Deploy CI/CD Credit-Diff Gate (PR Blocker)',
+      capEs: 'Gate CI/CD Pre-Deploy Credit-Diff (Bloqueo PR)',
+      mwEn: 'YES (GitHub / Cloud Build / GitLab / Gearset)', mwEs: 'SÍ (GitHub / Cloud Build / GitLab / Gearset)',
+      dwEn: 'NO', dwEs: 'NO',
+      msEn: 'NO', msEs: 'NO',
+      diyEn: 'NO', diyEs: 'NO'
+    },
+    {
+      capEn: 'Zero-Egress / Zero SOC 2 Vendor Blocker',
+      capEs: 'Zero-Egress / Sin Bloqueo InfoSec SOC 2',
+      mwEn: 'YES (100% Native 2GP, 0 callouts, BYO-DAST exempt)', mwEs: 'SÍ (100% Nativo 2GP, 0 callouts, exento BYO-DAST)',
+      dwEn: 'YES (Native)', dwEs: 'SÍ (Nativo)',
+      msEn: 'External Anypoint control plane', msEs: 'Plano de control externo Anypoint',
+      diyEn: 'Internal maintenance liability', diyEs: 'Carga interna de mantenimiento'
+    },
+    {
+      capEn: 'CFO ERP Chargeback CSV (NetSuite / SAP / FOCUS)',
+      capEs: 'CSV Contable CFO (NetSuite / SAP / FOCUS)',
+      mwEn: 'YES (1-click OWASP-safe + contract optimizer)', mwEs: 'SÍ (1 clic seguro OWASP + optimizador)',
+      dwEn: 'NO (No cost-center GL allocation)', dwEs: 'NO (Sin prorrateo por centro de costos)',
+      msEn: 'NO', msEs: 'NO',
+      diyEn: 'Manual 8h/month analyst work', diyEs: '8h/mes de trabajo manual de analista'
+    },
+    {
+      capEn: 'Forensic Invoice Dispute Evidence Pack (SHA-256)',
+      capEs: 'Paquete Forense de Disputa de Factura (SHA-256)',
+      mwEn: 'YES (1-click Markdown + JSON + Printable PDF)', mwEs: 'SÍ (1 clic Markdown + JSON + PDF imprimible)',
+      dwEn: 'NO (Vendor cannot audit itself)', dwEs: 'NO (El proveedor no se audita a sí mismo)',
+      msEn: 'NO', msEs: 'NO',
+      diyEn: 'NO', diyEs: 'NO'
+    },
+    {
+      capEn: 'Salesforce Data Storage Auto-Purge (2 KB/row)',
+      capEs: 'Purga Automática Data Storage (2 KB/registro)',
+      mwEn: 'YES (Nightly Recycle-Bin-free retention batch)', mwEs: 'SÍ (Batch nocturno con vaciado de Papelera)',
+      dwEn: 'N/A', dwEs: 'N/A',
+      msEn: 'External log retention fees', msEs: 'Costos externos de retención de logs',
+      diyEn: 'Frequently hits Org Storage limits', diyEs: 'Suele llenar límites de Data Storage'
+    },
+    {
+      capEn: 'Time to Value & Onboarding',
+      capEs: 'Tiempo de Implementación',
+      mwEn: '15 minutes (Observe-Only safe default)', mwEs: '15 minutos (modo seguro Observe-Only)',
+      dwEn: 'Immediate (Passive only)', dwEs: 'Inmediato (Solo pasivo)',
+      msEn: '6–12 weeks + certified MuleSoft architects', msEs: '6–12 semanas + arquitectos MuleSoft',
+      diyEn: '4–8 weeks engineering + ongoing breakage', diyEs: '4–8 semanas ingeniería + roturas por release'
+    },
+    {
+      capEn: 'Annual Commercial Cost',
+      capEs: 'Costo Comercial Anual',
+      mwEn: 'USD 5,090 – USD 15,000 / yr', mwEs: 'USD 5,090 – USD 15,000 / año',
+      dwEn: 'Included (no protection against USD 30k+ spikes)', dwEs: 'Incluido (sin freno ante picos de USD 30k+)',
+      msEn: 'USD 24,000 – USD 120,000+ / yr', msEs: 'USD 24,000 – USD 120,000+ / año',
+      diyEn: 'USD 35,000+ / yr in engineer maintenance', diyEs: 'USD 35,000+ / año en horas de ingeniería'
+    }
+  ];
+
+  function computeRoiModel() {
+    const actionsMo = Number(document.getElementById('roi-actions')?.value || 120000);
+    const sandboxPct = Number(document.getElementById('roi-sandbox')?.value || 20);
+    const voicePct = Number(document.getElementById('roi-voice')?.value || 15);
+    const incidentsYr = Number(document.getElementById('roi-incidents')?.value || 1);
+    const tierKey = document.getElementById('roi-tier')?.value || 'pro';
+
+    const avgProdCr = (1 - voicePct / 100) * RATE.CREDITS_STANDARD + (voicePct / 100) * RATE.CREDITS_VOICE;
+    const prodMoUsd = actionsMo * avgProdCr * RATE.USD_PER_CREDIT;
+    const sbxMoUsd = actionsMo * (sandboxPct / 100) * RATE.CREDITS_SANDBOX * RATE.USD_PER_CREDIT;
+    const annualSpendUsd = (prodMoUsd + sbxMoUsd) * 12;
+
+    // Conservative 18% operational waste cut (idle Data 360 streams, 10x Flow traps, uncapped Sandbox QA)
+    const directAnnualSavingsUsd = Math.round(annualSpendUsd * 0.18);
+    // Avoided runaway incident exposure (USD 28,000 P95 baseline scaled modestly by org size)
+    const perIncidentUsd = Math.round(Math.max(18000, Math.min(48000, 14000 + prodMoUsd * 1.15)));
+    const avoidedRiskUsd = incidentsYr * perIncidentUsd;
+    const totalProtectedUsd = directAnnualSavingsUsd + avoidedRiskUsd;
+
+    const tierMap = {
+      starter: { name: 'MeterWard Starter (1 Org)', cost: RATE.METERWARD_STARTER_ANNUAL_USD },
+      pro: { name: 'MeterWard Pro (Full Firewall + CFO Suite)', cost: RATE.METERWARD_PRO_ANNUAL_USD },
+      si: { name: 'MeterWard SI Wholesale Pod (5 Orgs)', cost: 42000 }
+    };
+    const tier = tierMap[tierKey] || tierMap.pro;
+    const roiMultiple = tier.cost > 0 ? totalProtectedUsd / tier.cost : 0;
+    const paybackDays = totalProtectedUsd > 0 ? Math.max(1, Math.round((tier.cost / totalProtectedUsd) * 365)) : 365;
+
+    return {
+      actionsMo, sandboxPct, voicePct, incidentsYr, tier,
+      annualSpendUsd, directAnnualSavingsUsd, avoidedRiskUsd, totalProtectedUsd,
+      roiMultiple, paybackDays
+    };
+  }
+
+  function renderRoiModule() {
+    const m = computeRoiModel();
+    const elAct = document.getElementById('roi-actions-val');
+    if (!elAct) return;
+    elAct.textContent = fmtInt(m.actionsMo) + ' /m';
+    document.getElementById('roi-sandbox-val').textContent = m.sandboxPct + '%';
+    document.getElementById('roi-voice-val').textContent = m.voicePct + '%';
+
+    document.getElementById('roi-multiple').textContent = m.roiMultiple.toFixed(1) + 'x';
+    document.getElementById('roi-payback').textContent = m.paybackDays + (state.lang === 'en' ? ' days' : ' días');
+    document.getElementById('roi-direct-savings').textContent = fmtUsd(m.directAnnualSavingsUsd, 0);
+    document.getElementById('roi-total-value').textContent = fmtUsd(m.totalProtectedUsd, 0);
+
+    const verdictEl = document.getElementById('roi-executive-verdict');
+    verdictEl.innerHTML = state.lang === 'en'
+      ? '<strong>CFO Verdict:</strong> At <strong>' + fmtUsd(m.annualSpendUsd, 0) + '/yr</strong> in projected Flex Credits spend, <strong>' + escapeHtml(m.tier.name) + '</strong> (' + fmtUsd(m.tier.cost, 0) + '/yr) delivers <strong>' + m.roiMultiple.toFixed(1) + 'x ROI</strong> and pays for itself in <strong>' + m.paybackDays + ' days</strong> — with zero MuleSoft spend and zero external data egress.'
+      : '<strong>Veredicto CFO:</strong> Con <strong>' + fmtUsd(m.annualSpendUsd, 0) + '/año</strong> en gasto proyectado de Flex Credits, <strong>' + escapeHtml(m.tier.name) + '</strong> (' + fmtUsd(m.tier.cost, 0) + '/año) genera <strong>' + m.roiMultiple.toFixed(1) + 'x ROI</strong> y se paga solo en <strong>' + m.paybackDays + ' días</strong> — sin comprar MuleSoft y con cero egreso de datos.';
+
+    const tbody = document.getElementById('roi-comp-tbody');
+    if (tbody) {
+      tbody.innerHTML = COMP_ROWS.map(function (r) {
+        const isEn = state.lang === 'en';
+        return '<tr>' +
+          '<td><strong>' + escapeHtml(isEn ? r.capEn : r.capEs) + '</strong></td>' +
+          '<td class="comp-highlight text-success">' + escapeHtml(isEn ? r.mwEn : r.mwEs) + '</td>' +
+          '<td>' + escapeHtml(isEn ? r.dwEn : r.dwEs) + '</td>' +
+          '<td>' + escapeHtml(isEn ? r.msEn : r.msEs) + '</td>' +
+          '<td>' + escapeHtml(isEn ? r.diyEn : r.diyEs) + '</td>' +
+          '</tr>';
+      }).join('');
+    }
+  }
+
+  function openCfoApprovalMemo() {
+    const m = computeRoiModel();
+    const today = new Date().toISOString().slice(0, 10);
+    const isEn = state.lang === 'en';
+    const html = [
+      '<div class="paper-header">',
+      '  <div>',
+      '    <div class="mono" style="font-size:11px;color:#0159A3;font-weight:700;">METERWARD FINOPS GUARD • EXECUTIVE CFO &amp; INFOSEC APPROVAL MEMO</div>',
+      '    <h2 style="margin:4px 0 2px;font-size:20px;">' + (isEn ? 'Business Case: Independent Agentforce &amp; Data 360 FinOps Firewall' : 'Caso de Negocio: Firewall FinOps Independiente para Agentforce y Data 360') + '</h2>',
+      '    <div style="font-size:12px;color:#475569;">100% On-Platform Salesforce 2GP • Zero-Egress • 0 Extra Flex Credits • 15-Minute Safe Observe-Only Rollout</div>',
+      '  </div>',
+      '  <div class="mono" style="text-align:right;font-size:11.5px;">',
+      '    <div><strong>Date:</strong> ' + today + '</div>',
+      '    <div><strong>Plan:</strong> ' + escapeHtml(m.tier.name) + '</div>',
+      '    <div><strong>Annual Fee:</strong> ' + fmtUsd(m.tier.cost, 0) + '</div>',
+      '  </div>',
+      '</div>',
+      '<div class="paper-summary-grid">',
+      '  <div class="paper-metric"><span>' + (isEn ? 'Net Annual ROI Multiple' : 'Retorno Neto Anual (ROI)') + '</span><strong class="mono">' + m.roiMultiple.toFixed(1) + 'x ROI</strong></div>',
+      '  <div class="paper-metric"><span>' + (isEn ? 'Payback Period' : 'Período de Retorno') + '</span><strong class="mono">' + m.paybackDays + (isEn ? ' days' : ' días') + '</strong></div>',
+      '  <div class="paper-metric"><span>' + (isEn ? 'Total Annual Protected Value' : 'Valor Total Protegido / Año') + '</span><strong class="mono">' + fmtUsd(m.totalProtectedUsd, 0) + '</strong></div>',
+      '</div>',
+      '<h4>1. ' + (isEn ? 'Executive Financial Summary' : 'Resumen Financiero Ejecutivo') + '</h4>',
+      '<table><thead><tr><th>Metric</th><th>Annual Value (USD)</th><th>Basis</th></tr></thead><tbody>',
+      '<tr><td>Projected Salesforce Flex Credits Spend</td><td class="mono">' + fmtUsd(m.annualSpendUsd, 0) + '</td><td>' + fmtInt(m.actionsMo) + ' Prod actions/mo + ' + m.sandboxPct + '% Sandbox QA (16 cr)</td></tr>',
+      '<tr><td>Direct Operational Waste Eliminated (-18%)</td><td class="mono"><strong>' + fmtUsd(m.directAnnualSavingsUsd, 0) + '</strong></td><td>10x Flow trap remediation, idle Data 360 schedules &amp; Sandbox visibility</td></tr>',
+      '<tr><td>Avoided Runaway Bill-Shock Risk (' + m.incidentsYr + '/yr)</td><td class="mono"><strong>' + fmtUsd(m.avoidedRiskUsd, 0) + '</strong></td><td>Layer 1 (&lt;50ms) + Layer 2 (~1-3s) hard caps vs passive Digital Wallet</td></tr>',
+      '<tr><td>MeterWard Annual Subscription</td><td class="mono">' + fmtUsd(m.tier.cost, 0) + '</td><td>' + escapeHtml(m.tier.name) + ' (vs USD 24,000+/yr MuleSoft floor)</td></tr>',
+      '</tbody></table>',
+      '<h4>2. ' + (isEn ? 'InfoSec &amp; Procurement Fast-Track Attestation' : 'Certificación Rápida de InfoSec y Compras') + '</h4>',
+      '<p style="font-size:12px;line-height:1.6;color:#334155;">' + (isEn
+        ? 'MeterWard deploys 100% natively inside Salesforce as a 2GP Managed Package with <strong>zero external HTTP callouts</strong>, zero Remote Site Settings, zero Named Credentials, and zero third-party data storage. All data remains governed by existing Salesforce Shield, SOC 2, ISO 27001, Private OWD, and FLS policies. Initial deployment runs strictly in safe <strong>Observe-Only</strong> mode with automatic nightly Recycle-Bin-free Data Storage retention.'
+        : 'MeterWard se despliega 100% nativamente dentro de Salesforce como Paquete Administrado 2GP con <strong>cero callouts HTTP externos</strong>, cero Remote Site Settings, cero Named Credentials y cero almacenamiento de terceros. Toda la información permanece gobernada por Salesforce Shield, SOC 2, ISO 27001, OWD Privado y FLS. Inicia en modo seguro <strong>Observe-Only</strong> con purga automática nocturna de Data Storage.') + '</p>'
+    ].join('');
+    document.getElementById('dispute-report-content').innerHTML = html;
+    document.getElementById('modal-dispute').classList.remove('hidden');
+  }
+
+  const TOUR_STEPS = [
+    {
+      tab: 'sim',
+      titleEn: '1. Stop Runaway Bill-Shock in Live Simulation',
+      titleEs: '1. Frena el Bill-Shock en Vivo',
+      descEn: 'Watch how Salesforce Digital Wallet bills overages in arrears while MeterWard caps spend automatically at 0 extra credits.',
+      descEs: 'Observa cómo Digital Wallet factura overages en mora mientras MeterWard frena el gasto automáticamente a 0 créditos extra.',
+      action: function () { applySimPreset('cxi', 38); }
+    },
+    {
+      tab: 'lab',
+      titleEn: '2. Honest 3-Layer Circuit-Breaker (<50ms -> ~1-3s -> Daily)',
+      titleEs: '2. Circuit-Breaker Honesto de 3 Capas (<50ms -> ~1-3s -> Diario)',
+      descEn: 'Injecting a live 85 actions/sec spike: compare <50ms Layer 1 and ~1.8s Layer 2 against Digital Wallet hours-long lag.',
+      descEs: 'Inyectando pico de 85 acciones/seg: compara Capa 1 (<50ms) y Capa 2 (~1.8s) contra horas de retraso en Digital Wallet.',
+      action: function () { injectLabSpike(); }
+    },
+    {
+      tab: 'cicd',
+      titleEn: '3. Block 10x Traps & Blind Sandbox Leaks Inside Pull Requests',
+      titleEs: '3. Bloquea Trampas 10x y Fugas de Sandbox en cada Pull Request',
+      descEn: 'Digital Wallet does not exist in Sandboxes (16 cr/action). Our zero-egress CLI halts expensive Flows before production.',
+      descEs: 'Digital Wallet no existe en Sandboxes (16 cr/acción). Nuestro CLI bloquea Flows costosos antes de producción.',
+      action: function () { applyPrPreset('pr418'); }
+    },
+    {
+      tab: 'cfo',
+      titleEn: '4. Automated CFO Chargeback & Forensic Invoice Disputes',
+      titleEs: '4. Chargeback CFO Automático y Disputa Forense de Facturas',
+      descEn: 'Allocate Flex Credits by GL cost center (NetSuite/SAP/FOCUS) and generate SHA-256 invoice dispute packs in 1 click.',
+      descEs: 'Prorratea Flex Credits por centro de costos ERP y genera paquetes forenses de disputa de facturas en 1 clic.',
+      action: function () { renderCfoTable(); renderAnomalies(); }
+    },
+    {
+      tab: 'roi',
+      titleEn: '5. Quantify Your Exact ROI & Export a 1-Page CFO Approval Memo',
+      titleEs: '5. Cuantifica tu ROI Exacto y Exporta un Memo CFO de 1 Página',
+      descEn: 'Adjust your org volume to verify <30-day payback and benchmark MeterWard against Digital Wallet & MuleSoft.',
+      descEs: 'Ajusta el volumen de tu org para validar retorno en <30 días y comparar MeterWard vs Digital Wallet y MuleSoft.',
+      action: function () { renderRoiModule(); }
+    }
+  ];
+
+  let tourIndex = -1;
+
+  function showTourStep(idx) {
+    if (idx < 0 || idx >= TOUR_STEPS.length) {
+      stopGuidedTour();
+      return;
+    }
+    tourIndex = idx;
+    const step = TOUR_STEPS[idx];
+    switchTab(step.tab);
+    if (typeof step.action === 'function') step.action();
+    const bar = document.getElementById('guided-tour-bar');
+    bar.classList.remove('hidden');
+    document.getElementById('tour-step-badge').textContent = 'STEP ' + (idx + 1) + ' / ' + TOUR_STEPS.length;
+    document.getElementById('tour-step-title').textContent = state.lang === 'en' ? step.titleEn : step.titleEs;
+    document.getElementById('tour-step-desc').textContent = state.lang === 'en' ? step.descEn : step.descEs;
+    const nextBtn = document.getElementById('tour-btn-next');
+    nextBtn.textContent = idx === TOUR_STEPS.length - 1
+      ? (state.lang === 'en' ? 'Finish Tour' : 'Finalizar Tour')
+      : t('tourNext');
+  }
+
+  function stopGuidedTour() {
+    tourIndex = -1;
+    const bar = document.getElementById('guided-tour-bar');
+    if (bar) bar.classList.add('hidden');
+  }
+
+  /* ==========================================================================
      MODAL: 60-SECOND OPEN-SOURCE CREDIT LEAK SCANNER
      ========================================================================== */
   function runScannerModalDemo() {
@@ -1873,6 +2200,12 @@
     renderCicdAnalysis();
     updateCfoTotalsAndOptimizer();
     renderAnomalies();
+    renderRoiModule();
+    if (tourIndex >= 0) {
+      const step = TOUR_STEPS[tourIndex];
+      document.getElementById('tour-step-title').textContent = state.lang === 'en' ? step.titleEn : step.titleEs;
+      document.getElementById('tour-step-desc').textContent = state.lang === 'en' ? step.descEn : step.descEs;
+    }
   }
 
   function applyTheme(theme) {
@@ -2059,6 +2392,24 @@
       copyText(document.querySelector('#scanner-pane-apex pre').textContent, state.lang === 'en' ? 'Apex snippet copied!' : 'Snippet Apex copiado.');
     });
     document.getElementById('scanner-btn-run-demo').addEventListener('click', runScannerModalDemo);
+
+    // Tab 5: ROI & Payback Calculator + Guided Executive Tour
+    ['roi-actions', 'roi-sandbox', 'roi-voice', 'roi-incidents', 'roi-tier'].forEach(function (id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('input', renderRoiModule);
+        el.addEventListener('change', renderRoiModule);
+      }
+    });
+    const memoBtn = document.getElementById('roi-btn-export-memo');
+    if (memoBtn) memoBtn.addEventListener('click', openCfoApprovalMemo);
+
+    const tourBtn = document.getElementById('btn-guided-tour');
+    if (tourBtn) tourBtn.addEventListener('click', function () { showTourStep(0); });
+    const tourNextBtn = document.getElementById('tour-btn-next');
+    if (tourNextBtn) tourNextBtn.addEventListener('click', function () { showTourStep(tourIndex + 1); });
+    const tourStopBtn = document.getElementById('tour-btn-stop');
+    if (tourStopBtn) tourStopBtn.addEventListener('click', stopGuidedTour);
   }
 
   function init() {
@@ -2077,6 +2428,7 @@
     applyPrPreset('pr418');
     renderCfoTable();
     renderAnomalies();
+    renderRoiModule();
     applyLanguage(state.lang);
   }
 

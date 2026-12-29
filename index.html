@@ -69,6 +69,11 @@
           <span id="theme-toggle-label">Cosmos Light</span>
         </button>
 
+        <button type="button" id="btn-guided-tour" class="btn btn-ghost btn-sm">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          <span data-i18n="ctaGuidedTour">60s Executive Tour</span>
+        </button>
+
         <button type="button" id="btn-open-scanner" class="btn btn-primary btn-sm">
           <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <polyline points="4 17 10 11 4 5"/>
@@ -99,9 +104,39 @@
           <span class="tab-index">04</span>
           <span class="tab-label" data-i18n="tab4Title">CFO Chargeback &amp; Dispute Pack</span>
         </button>
+        <button type="button" id="tab-roi" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-roi" data-tab="roi">
+          <span class="tab-index">05</span>
+          <span class="tab-label" data-i18n="tab5Title">CFO ROI &amp; vs. Competitors</span>
+          <span class="tab-pill roi-pill" data-i18n="roiTag">ROI</span>
+        </button>
       </nav>
     </div>
   </header>
+
+  <!-- Guided 60-Second Executive Tour Bar (Hidden until activated) -->
+  <div id="guided-tour-bar" class="tour-bar hidden no-print" role="region" aria-live="polite">
+    <div class="container tour-bar-inner">
+      <div class="tour-copy">
+        <span id="tour-step-badge" class="badge badge-brand mono">STEP 1 / 5</span>
+        <strong id="tour-step-title">Bill-Shock Prevention in Real Time</strong>
+        <span id="tour-step-desc" class="text-secondary"></span>
+      </div>
+      <div class="tour-actions">
+        <button type="button" id="tour-btn-next" class="btn btn-primary btn-sm" data-i18n="tourNext">Next Step &rarr;</button>
+        <button type="button" id="tour-btn-stop" class="btn btn-ghost btn-sm" data-i18n="tourStop">Exit Tour</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Executive Value Proof Strip -->
+  <div class="value-strip no-print" role="region" aria-label="MeterWard Key Value Differentiators">
+    <div class="container value-strip-inner">
+      <div class="value-pill"><strong class="mono text-success">15 min</strong> <span data-i18n="valPill1">Setup &bull; No MuleSoft Needed</span></div>
+      <div class="value-pill"><strong class="mono text-brand">&lt;50 ms</strong> <span data-i18n="valPill2">Hard Cap &bull; 0 Extra Flex Credits</span></div>
+      <div class="value-pill"><strong class="mono text-amber">16 cr</strong> <span data-i18n="valPill3">Blind Sandbox Leak Visibility</span></div>
+      <div class="value-pill"><strong class="mono text-success">&lt;30 days</strong> <span data-i18n="valPill4">Typical CFO Payback Period</span></div>
+    </div>
+  </div>
 
   <main class="container main-content no-print">
     <!-- ===================================================================
@@ -833,6 +868,122 @@
         </div>
       </div>
     </section>
+
+    <!-- ===================================================================
+         TAB 5: CFO ROI & PAYBACK CALCULATOR + COMPETITIVE MATRIX
+    =================================================================== -->
+    <section id="panel-roi" class="tab-panel" role="tabpanel" aria-labelledby="tab-roi">
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title" data-i18n="roiHeading">CFO Business Case, Payback Calculator &amp; Competitive Benchmark</h2>
+          <p class="panel-desc" data-i18n="roiSubheading">Quantify exact annual savings, runaway-incident protection, and payback days for your Salesforce org — then export a 1-page CFO/Board Approval Memo in 1 click.</p>
+        </div>
+        <div class="header-export-actions">
+          <button type="button" id="roi-btn-export-memo" class="btn btn-primary btn-sm">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            <span data-i18n="roiExportMemo">Export CFO Approval Memo (PDF)</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="sim-layout">
+        <!-- Left Inputs -->
+        <aside class="card controls-panel">
+          <h3 class="card-title" data-i18n="roiInputsTitle">Your Salesforce Org Profile</h3>
+
+          <div class="control-item">
+            <div class="control-top">
+              <label for="roi-actions" data-i18n="roiLblActions">Monthly Agentforce Actions (Prod)</label>
+              <output id="roi-actions-val" class="mono value-tag">120,000 /m</output>
+            </div>
+            <input type="range" id="roi-actions" min="10000" max="500000" step="10000" value="120000">
+          </div>
+
+          <div class="control-item">
+            <div class="control-top">
+              <label for="roi-sandbox" data-i18n="roiLblSandbox">Sandbox QA Share (16 cr, DW Blind)</label>
+              <output id="roi-sandbox-val" class="mono value-tag">20%</output>
+            </div>
+            <input type="range" id="roi-sandbox" min="0" max="45" step="5" value="20">
+          </div>
+
+          <div class="control-item">
+            <div class="control-top">
+              <label for="roi-voice" data-i18n="roiLblVoice">Voice Action Share (30 cr vs 20 cr)</label>
+              <output id="roi-voice-val" class="mono value-tag">15%</output>
+            </div>
+            <input type="range" id="roi-voice" min="0" max="60" step="5" value="15">
+          </div>
+
+          <div class="control-item">
+            <label for="roi-incidents" data-i18n="roiLblIncidents">Prevented Runaway Incidents / Year</label>
+            <select id="roi-incidents" class="select-input">
+              <option value="0" data-i18n="roiInc0">0 — Waste Cut Only</option>
+              <option value="1" selected data-i18n="roiInc1">1 Loop / yr (USD 28k P95)</option>
+              <option value="2" data-i18n="roiInc2">2 Major Loops / yr</option>
+            </select>
+          </div>
+
+          <div class="control-item">
+            <label for="roi-tier" data-i18n="roiLblTier">MeterWard Plan Tier</label>
+            <select id="roi-tier" class="select-input">
+              <option value="starter" data-i18n="roiTierStarter">Starter — USD 5,090 / yr</option>
+              <option value="pro" selected data-i18n="roiTierPro">Pro Suite — USD 15,000 / yr</option>
+              <option value="si" data-i18n="roiTierSi">SI 5-Org Pod — USD 42,000 / yr</option>
+            </select>
+          </div>
+        </aside>
+
+        <!-- Right Live ROI Output -->
+        <div class="sim-stage">
+          <div class="cfo-kpi-strip">
+            <div class="card kpi-card highlight-safe">
+              <span class="kpi-label" data-i18n="roiKpiMultiple">Net Annual ROI Multiple</span>
+              <strong id="roi-multiple" class="kpi-val mono text-success">0.0x</strong>
+            </div>
+            <div class="card kpi-card highlight-brand">
+              <span class="kpi-label" data-i18n="roiKpiPayback">Payback Period</span>
+              <strong id="roi-payback" class="kpi-val mono text-brand">0 days</strong>
+            </div>
+            <div class="card kpi-card">
+              <span class="kpi-label" data-i18n="roiKpiDirect">Direct Annual Waste Cut (-18%)</span>
+              <strong id="roi-direct-savings" class="kpi-val mono">USD 0</strong>
+            </div>
+            <div class="card kpi-card">
+              <span class="kpi-label" data-i18n="roiKpiTotal">Total Annual Protected Value</span>
+              <strong id="roi-total-value" class="kpi-val mono text-success">USD 0</strong>
+            </div>
+          </div>
+
+          <div id="roi-executive-verdict" class="callout callout-success"></div>
+
+          <!-- Competitive Comparison Matrix -->
+          <div class="card">
+            <div class="section-head-row">
+              <div>
+                <h3 class="card-title" data-i18n="compTitle">Independent Competitive Benchmark (Honest Feature Comparison)</h3>
+                <p class="card-sub" data-i18n="compSub">Why Mid-Market Salesforce VPs, Architects, and SI Boutiques deploy MeterWard instead of waiting on passive alerts or paying USD 24,000+/yr for MuleSoft.</p>
+              </div>
+            </div>
+
+            <div class="table-scroll">
+              <table class="data-table comp-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="compColCap">FinOps Capability</th>
+                    <th class="comp-highlight">MeterWard 2GP</th>
+                    <th>Salesforce Digital Wallet</th>
+                    <th>MuleSoft Agent Fabric</th>
+                    <th data-i18n="compColDiy">DIY Flows / Scripts</th>
+                  </tr>
+                </thead>
+                <tbody id="roi-comp-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- Subtle Executive Footer & Scanner CTA -->
@@ -846,7 +997,8 @@
           </svg>
           <span data-i18n="footerTrust">Arquitectura Zero-Egress: Cero Remote Site Settings &bull; Cero Named Credentials salientes &bull; Cero almacenamiento externo &bull; Herencia total SOC 2 / ISO 27001 / Salesforce Shield.</span>
         </div>
-        <p class="footer-disclaimer" data-i18n="footerDisclaimer">Simulador interactivo calibrado al Rate Card público Salesforce 2026 (USD 500 por 100,000 Flex Credits). Ejecución 100% local en navegador (CSP connect-src: none).</p>
+        <p class="footer-disclaimer" data-i18n="footerDisclaimer">Interactive simulator calibrated to public 2026 Salesforce Rate Card (USD 500 per 100,000 Flex Credits). Runs 100% client-side (CSP connect-src: none).</p>
+        <p class="footer-disclaimer">MeterWard &mdash; a division of Clock &amp; Comet Studio LLC. Independent software built for Salesforce; not affiliated with, sponsored by, or endorsed by Salesforce, Inc.</p>
       </div>
       <div class="footer-cta-card">
         <div>
