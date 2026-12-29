@@ -3,10 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="MeterWard FinOps Guard — Independent Agentforce &amp; Data 360 FinOps Firewall, Pre-Deploy CI/CD Gate &amp; Billing Auditor. 100% On-Platform Salesforce 2GP, Zero-Egress.">
+  <meta name="theme-color" content="#0176D3">
+  <meta name="description" content="MeterWard FinOps Guard v2.4.0 — Independent Agentforce &amp; Data 360 FinOps Firewall, Pre-Deploy CI/CD Gate &amp; Billing Auditor. 100% On-Platform Salesforce 2GP, Zero-Egress.">
+  <link rel="canonical" href="https://joey7809.github.io/meterward-simulator/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='2' y1='2' x2='34' y2='34' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%230176D3'/%3E%3Cstop offset='1' stop-color='%234F46E5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2' y='2' width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M18 7L10 10.5V17.5C10 22.8 13.4 27.6 18 29C22.6 27.6 26 22.8 26 17.5V10.5L18 7Z' stroke='%23FFFFFF' stroke-width='2' fill='rgba(255,255,255,0.12)'/%3E%3Cpath d='M14.5 18.2L17 20.7L22 15.2' stroke='%2334D399' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+  <meta property="og:site_name" content="MeterWard FinOps Guard">
+  <meta property="og:url" content="https://joey7809.github.io/meterward-simulator/">
   <meta property="og:title" content="MeterWard FinOps Guard — Interactive Agentforce &amp; Data 360 Simulator">
-  <meta property="og:description" content="Simulate Flex Credit bill-shock, 3-layer circuit-breaker latency, CI/CD credit diffs, and CFO invoice dispute packs live — Zero-Egress, 0 bytes leave your org.">
+  <meta property="og:description" content="Simulate Flex Credit bill-shock, 3-layer circuit-breaker latency, CI/CD credit diffs, CFO chargeback, and invoice dispute packs live — Zero-Egress, 0 bytes leave your org.">
   <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MeterWard FinOps Guard — Interactive Agentforce &amp; Data 360 Simulator">
+  <meta name="twitter:description" content="Simulate Flex Credit bill-shock, 3-layer circuit-breaker latency, CI/CD credit diffs, and CFO invoice dispute packs live — 100% On-Platform Salesforce 2GP.">
   <title>MeterWard FinOps Guard — Interactive Agentforce &amp; Data 360 FinOps Simulator</title>
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -20,11 +28,11 @@
           <path d="M12 2L4 5v6c0 5.55 3.84 10.74 8 12 4.16-1.26 8-6.45 8-12V5l-8-3z"/>
           <path d="M9 12l2 2 4-4"/>
         </svg>
-        <span data-i18n="trustBadge">100% On-Platform Salesforce 2GP &bull; 0 Bytes Leave Your Org &bull; Sin SOC 2 Blocker</span>
+        <span data-i18n="trustBadge">100% On-Platform Salesforce 2GP &bull; 0 Bytes Leave Your Org &bull; Zero SOC 2 Blocker</span>
       </div>
       <div class="rate-pill" title="Official Salesforce 2026 Flex Credits Rate Card">
-        <span class="rate-pill-label" data-i18n="rateCardLabel">Rate Card 2026:</span>
-        <span data-i18n="rateCardDetails">USD 500 / 100k cr (USD 0.005) &bull; 20 cr = USD 0.10 &bull; Voz 30 cr = USD 0.15 &bull; Sandbox 16 cr</span>
+        <span class="rate-pill-label" data-i18n="rateCardLabel">2026 Rate Card:</span>
+        <span data-i18n="rateCardDetails">USD 500 / 100k cr (USD 0.005) &bull; 20 cr = USD 0.10 &bull; Voice 30 cr = USD 0.15 &bull; Sandbox 16 cr</span>
       </div>
     </div>
   </div>
@@ -54,7 +62,7 @@
         <div class="brand-copy">
           <div class="brand-title-row">
             <h1 class="brand-title">MeterWard FinOps Guard</h1>
-            <span class="version-chip">SLDS 2 &bull; 2GP API v65</span>
+            <span class="version-chip">v2.4.0 &bull; SLDS 2 &bull; 2GP API v65</span>
           </div>
           <p class="brand-subtitle" data-i18n="brandSubtitle">Independent Agentforce &amp; Data 360 FinOps Firewall, Pre-Deploy CI/CD Gate &amp; Billing Auditor</p>
         </div>
@@ -66,10 +74,9 @@
           <button type="button" id="btn-lang-en" class="seg-btn active" aria-pressed="true">EN</button>
         </div>
 
-        <button type="button" id="btn-theme-toggle" class="btn btn-ghost btn-sm" aria-label="Toggle color theme">
-          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"/>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+        <button type="button" id="btn-theme-toggle" class="btn btn-ghost btn-sm" aria-label="Switch to Cosmos Dark theme">
+          <svg id="theme-toggle-icon" class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
           </svg>
           <span id="theme-toggle-label">Cosmos Dark</span>
         </button>
@@ -92,24 +99,24 @@
     <!-- Primary Module Navigation -->
     <div class="container">
       <nav class="tab-nav" role="tablist" aria-label="Simulator Modules">
-        <button type="button" id="tab-sim" class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-sim" data-tab="sim">
+        <button type="button" id="tab-sim" class="tab-btn active" role="tab" tabindex="0" aria-selected="true" aria-controls="panel-sim" data-tab="sim">
           <span class="tab-index">01</span>
           <span class="tab-label" data-i18n="tab1Title">Bill-Shock &amp; Runaway Loop</span>
-          <span class="tab-pill live-pill" data-i18n="liveTag">EN VIVO</span>
+          <span class="tab-pill live-pill" data-i18n="liveTag">LIVE</span>
         </button>
-        <button type="button" id="tab-lab" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-lab" data-tab="lab">
+        <button type="button" id="tab-lab" class="tab-btn" role="tab" tabindex="-1" aria-selected="false" aria-controls="panel-lab" data-tab="lab">
           <span class="tab-index">02</span>
           <span class="tab-label" data-i18n="tab2Title">3-Layer Circuit-Breaker Lab</span>
         </button>
-        <button type="button" id="tab-cicd" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-cicd" data-tab="cicd">
+        <button type="button" id="tab-cicd" class="tab-btn" role="tab" tabindex="-1" aria-selected="false" aria-controls="panel-cicd" data-tab="cicd">
           <span class="tab-index">03</span>
           <span class="tab-label" data-i18n="tab3Title">CI/CD Credit-Diff &amp; Sandbox</span>
         </button>
-        <button type="button" id="tab-cfo" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-cfo" data-tab="cfo">
+        <button type="button" id="tab-cfo" class="tab-btn" role="tab" tabindex="-1" aria-selected="false" aria-controls="panel-cfo" data-tab="cfo">
           <span class="tab-index">04</span>
           <span class="tab-label" data-i18n="tab4Title">CFO Chargeback &amp; Dispute Pack</span>
         </button>
-        <button type="button" id="tab-roi" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-roi" data-tab="roi">
+        <button type="button" id="tab-roi" class="tab-btn" role="tab" tabindex="-1" aria-selected="false" aria-controls="panel-roi" data-tab="roi">
           <span class="tab-index">05</span>
           <span class="tab-label" data-i18n="tab5Title">CFO ROI &amp; vs. Competitors</span>
           <span class="tab-pill roi-pill" data-i18n="roiTag">ROI</span>
@@ -119,7 +126,7 @@
   </header>
 
   <!-- Guided 60-Second Executive Tour Bar (Hidden until activated) -->
-  <div id="guided-tour-bar" class="tour-bar hidden no-print" role="region" aria-live="polite">
+  <div id="guided-tour-bar" class="tour-bar hidden no-print" role="region" aria-label="Guided Executive Tour" aria-live="polite">
     <div class="container tour-bar-inner">
       <div class="tour-copy">
         <span id="tour-step-badge" class="badge badge-brand mono">STEP 1 / 5</span>
@@ -139,7 +146,7 @@
       <div class="value-pill"><strong class="mono text-success">15 min</strong> <span data-i18n="valPill1">Setup &bull; No MuleSoft Needed</span></div>
       <div class="value-pill"><strong class="mono text-brand">&lt;50 ms</strong> <span data-i18n="valPill2">Hard Cap &bull; 0 Extra Flex Credits</span></div>
       <div class="value-pill"><strong class="mono text-amber">16 cr</strong> <span data-i18n="valPill3">Blind Sandbox Leak Visibility</span></div>
-      <div class="value-pill"><strong class="mono text-success">&lt;30 days</strong> <span data-i18n="valPill4">Typical CFO Payback Period</span></div>
+      <div class="value-pill"><strong class="mono text-success" data-i18n="valPill4Num">&lt;30 days</strong> <span data-i18n="valPill4">Typical CFO Payback Period</span></div>
     </div>
   </div>
 
@@ -150,14 +157,14 @@
     <section id="panel-sim" class="tab-panel active" role="tabpanel" aria-labelledby="tab-sim">
       <div class="panel-header">
         <div>
-          <h2 class="panel-title" data-i18n="simHeading">Bill-Shock &amp; Runaway Loop Simulator (En Vivo)</h2>
-          <p class="panel-desc" data-i18n="simSubheading">Compara en tiempo real cómo Salesforce Digital Wallet factura overages en mora sin freno duro vs. el Circuit-Breaker 2GP de MeterWard deteniendo la fuga automáticamente.</p>
+          <h2 class="panel-title" data-i18n="simHeading">Bill-Shock &amp; Runaway Loop Simulator (Live)</h2>
+          <p class="panel-desc" data-i18n="simSubheading">Compare side-by-side how Salesforce Digital Wallet bills unguarded overages in arrears vs. MeterWard 2GP Circuit-Breaker automatically stopping runaway credit burn.</p>
         </div>
         <div class="preset-group" role="group" aria-label="Incident Presets">
-          <span class="preset-label" data-i18n="presetsLabel">Escenarios reales:</span>
-          <button type="button" class="chip-btn active" data-preset="cxi" data-i18n="presetCxi">Incidente Real r/salesforce CXI (6.2M cr)</button>
-          <button type="button" class="chip-btn" data-preset="prompt" data-i18n="presetPrompt">Bucle Nocturno Prompt Builder</button>
-          <button type="button" class="chip-btn" data-preset="midmarket" data-i18n="presetMidmarket">Flota Mid-Market (6 Agentes)</button>
+          <span class="preset-label" data-i18n="presetsLabel">Real-World Presets:</span>
+          <button type="button" class="chip-btn active" aria-pressed="true" data-preset="cxi" data-i18n="presetCxi">Real r/salesforce CXI Incident (6.2M cr)</button>
+          <button type="button" class="chip-btn" aria-pressed="false" data-preset="prompt" data-i18n="presetPrompt">Overnight Prompt Builder Loop</button>
+          <button type="button" class="chip-btn" aria-pressed="false" data-preset="midmarket" data-i18n="presetMidmarket">Mid-Market Fleet (6 Agents)</button>
         </div>
       </div>
 
@@ -166,7 +173,7 @@
         <div class="playback-controls">
           <button type="button" id="sim-btn-play" class="btn btn-primary">
             <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-            <span data-i18n="btnPlay">Play Simulación</span>
+            <span data-i18n="btnPlay">Play Simulation</span>
           </button>
           <button type="button" id="sim-btn-loop" class="btn btn-danger">
             <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
@@ -176,18 +183,18 @@
             <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
             <span data-i18n="btnReset">Reset</span>
           </button>
-          <button type="button" id="sim-btn-speed" class="btn btn-ghost btn-sm mono" title="Simulation Speed">1x</button>
+          <button type="button" id="sim-btn-speed" class="btn btn-ghost btn-sm mono" title="Simulation Speed" aria-label="Toggle simulation speed">1x</button>
         </div>
 
         <div class="playback-telemetry">
           <div class="clock-readout">
-            <span class="meta-label" data-i18n="simWindow">Ventana Operativa (72h):</span>
+            <span class="meta-label" data-i18n="simWindow">Operational Window (72h):</span>
             <strong id="sim-clock" class="mono">T+00h / 72h</strong>
           </div>
           <div class="progress-track" aria-hidden="true">
             <div id="sim-progress-fill" class="progress-fill" style="width: 0%;"></div>
           </div>
-          <span id="sim-loop-indicator" class="status-pill neutral" data-i18n="loopIdle">Tráfico Normal</span>
+          <span id="sim-loop-indicator" class="status-pill neutral" data-i18n="loopIdle">Normal Traffic</span>
         </div>
       </div>
 
@@ -195,11 +202,11 @@
       <div class="sim-layout">
         <!-- Left Controls -->
         <aside class="card controls-panel">
-          <h3 class="card-title" data-i18n="simParamsTitle">Parámetros de la Org Salesforce</h3>
+          <h3 class="card-title" data-i18n="simParamsTitle">Salesforce Org Parameters</h3>
 
           <div class="control-item">
             <div class="control-top">
-              <label for="sim-agents" data-i18n="lblAgents">Agentes Agentforce Activos</label>
+              <label for="sim-agents" data-i18n="lblAgents">Active Agentforce Agents</label>
               <output id="sim-agents-val" class="mono value-tag">6</output>
             </div>
             <input type="range" id="sim-agents" min="1" max="20" step="1" value="6">
@@ -207,7 +214,7 @@
 
           <div class="control-item">
             <div class="control-top">
-              <label for="sim-actions" data-i18n="lblActionsHr">Acciones Base / Hora</label>
+              <label for="sim-actions" data-i18n="lblActionsHr">Baseline Actions / Hour</label>
               <output id="sim-actions-val" class="mono value-tag">350 /h</output>
             </div>
             <input type="range" id="sim-actions" min="100" max="2500" step="50" value="350">
@@ -215,7 +222,7 @@
 
           <div class="control-item">
             <div class="control-top">
-              <label for="sim-voice" data-i18n="lblVoiceMix">Mix Voz (30 cr vs 20 cr Std)</label>
+              <label for="sim-voice" data-i18n="lblVoiceMix">Voice Mix (30 cr vs 20 cr Std)</label>
               <output id="sim-voice-val" class="mono value-tag">20%</output>
             </div>
             <input type="range" id="sim-voice" min="0" max="100" step="5" value="20">
@@ -223,7 +230,7 @@
 
           <div class="control-item">
             <div class="control-top">
-              <label for="sim-sandbox" data-i18n="lblSandboxMix">Tráfico Sandbox QA (16 cr, ciego en DW)</label>
+              <label for="sim-sandbox" data-i18n="lblSandboxMix">Sandbox QA Load (16 cr, DW blind)</label>
               <output id="sim-sandbox-val" class="mono value-tag">15%</output>
             </div>
             <input type="range" id="sim-sandbox" min="0" max="40" step="5" value="15">
@@ -231,7 +238,7 @@
 
           <div class="control-item">
             <div class="control-top">
-              <label for="sim-pool" data-i18n="lblPool">Pool Prepago Mensual (Flex Credits)</label>
+              <label for="sim-pool" data-i18n="lblPool">Monthly Prepaid Pool (Flex Credits)</label>
               <output id="sim-pool-val" class="mono value-tag">500,000 cr (USD 2,500)</output>
             </div>
             <input type="range" id="sim-pool" min="100000" max="3000000" step="50000" value="500000">
@@ -239,7 +246,7 @@
 
           <div class="control-item">
             <div class="control-top">
-              <label for="sim-cap" data-i18n="lblHardCap">Tope Duro MeterWard (Hard Cap 72h)</label>
+              <label for="sim-cap" data-i18n="lblHardCap">MeterWard Hard Spend Cap (72h)</label>
               <output id="sim-cap-val" class="mono value-tag">USD 1,200</output>
             </div>
             <input type="range" id="sim-cap" min="200" max="6000" step="100" value="1200">
@@ -249,8 +256,8 @@
             <input type="checkbox" id="sim-trap10x" checked>
             <span class="toggle-switch" aria-hidden="true"></span>
             <span class="toggle-copy">
-              <strong data-i18n="lblTrap10x">Trampa 10x Flow / Trigger Activa</strong>
-              <small data-i18n="lblTrap10xSub">Escala pasos USD 0.01 (2 cr) &rarr; USD 0.10 (20 cr) en cascada</small>
+              <strong data-i18n="lblTrap10x">10x Flow / Trigger Trap Active</strong>
+              <small data-i18n="lblTrap10xSub">Escalates USD 0.01 (2 cr) &rarr; USD 0.10 (20 cr) automation cascades</small>
             </span>
           </label>
         </aside>
@@ -262,36 +269,36 @@
             <div class="card compare-card compare-danger">
               <div class="compare-head">
                 <div>
-                  <span class="compare-eyebrow" data-i18n="unguardedEyebrow">ORG SIN FINOPS GUARD</span>
-                  <h3 class="compare-title" data-i18n="unguardedTitle">Digital Wallet Pasivo</h3>
+                  <span class="compare-eyebrow" data-i18n="unguardedEyebrow">ORG WITHOUT FINOPS GUARD</span>
+                  <h3 class="compare-title" data-i18n="unguardedTitle">Passive Digital Wallet</h3>
                 </div>
-                <span id="sim-un-status" class="status-pill neutral">MONITOREO PASIVO</span>
+                <span id="sim-un-status" class="status-pill neutral">PASSIVE MONITORING</span>
               </div>
 
               <div class="kpi-pair">
                 <div class="kpi-box">
-                  <span class="kpi-label" data-i18n="kpiCreditsBurned">Flex Credits Quemados</span>
-                  <strong id="sim-un-credits" class="kpi-val mono">0</strong>
+                  <span class="kpi-label" data-i18n="kpiCreditsBurned">Flex Credits Burned</span>
+                  <strong id="sim-un-credits" class="kpi-val mono">0 cr</strong>
                 </div>
                 <div class="kpi-box">
-                  <span class="kpi-label" data-i18n="kpiTotalCost">Costo Acumulado</span>
+                  <span class="kpi-label" data-i18n="kpiTotalCost">Cumulative Cost</span>
                   <strong id="sim-un-usd" class="kpi-val mono text-danger">USD 0</strong>
                 </div>
               </div>
 
               <div class="kpi-sub-row">
                 <div>
-                  <span class="meta-label" data-i18n="kpiOverage">Overage en Mora (Sin Hard Stop):</span>
+                  <span class="meta-label" data-i18n="kpiOverage">Arrears Overage (No Hard Stop):</span>
                   <strong id="sim-un-overage" class="mono text-danger">USD 0</strong>
                 </div>
                 <div>
-                  <span class="meta-label" data-i18n="kpiSandboxBlind">Gasto Sandbox Ciego (16 cr):</span>
+                  <span class="meta-label" data-i18n="kpiSandboxBlind">Blind Sandbox Burn (16 cr):</span>
                   <strong id="sim-un-sandbox" class="mono text-amber">USD 0</strong>
                 </div>
               </div>
 
               <div id="sim-un-log" class="mini-event-log mono">
-                [T+00h] Digital Wallet listo. Sin hard spend cap nativo (overages se facturan en arrears).
+                [T+00h] Digital Wallet active (view-only). No native hard spend cap enabled.
               </div>
             </div>
 
@@ -299,36 +306,36 @@
             <div class="card compare-card compare-safe">
               <div class="compare-head">
                 <div>
-                  <span class="compare-eyebrow" data-i18n="guardedEyebrow">ORG CON MeterWard FINOPS GUARD (2GP)</span>
-                  <h3 class="compare-title" data-i18n="guardedTitle">Circuit-Breaker Activo</h3>
+                  <span class="compare-eyebrow" data-i18n="guardedEyebrow">ORG WITH METERWARD FINOPS GUARD (2GP)</span>
+                  <h3 class="compare-title" data-i18n="guardedTitle">Active Circuit-Breaker</h3>
                 </div>
-                <span id="sim-gd-status" class="status-pill success">PROTEGIDO</span>
+                <span id="sim-gd-status" class="status-pill success">PROTECTED</span>
               </div>
 
               <div class="kpi-pair">
                 <div class="kpi-box">
-                  <span class="kpi-label" data-i18n="kpiCreditsCapped">Flex Credits (Con Freno)</span>
-                  <strong id="sim-gd-credits" class="kpi-val mono">0</strong>
+                  <span class="kpi-label" data-i18n="kpiCreditsCapped">Flex Credits (Hard Capped)</span>
+                  <strong id="sim-gd-credits" class="kpi-val mono">0 cr</strong>
                 </div>
                 <div class="kpi-box">
-                  <span class="kpi-label" data-i18n="kpiGuardedCost">Costo Protegido</span>
+                  <span class="kpi-label" data-i18n="kpiGuardedCost">Protected Spend</span>
                   <strong id="sim-gd-usd" class="kpi-val mono text-brand">USD 0</strong>
                 </div>
               </div>
 
               <div class="savings-banner">
                 <div>
-                  <span class="meta-label" data-i18n="kpiLiveSaved">Ahorro en Vivo vs Bill-Shock:</span>
+                  <span class="meta-label" data-i18n="kpiLiveSaved">Live Savings vs Bill-Shock:</span>
                   <strong id="sim-gd-saved" class="savings-amount mono">USD 0</strong>
                 </div>
                 <div class="savings-right">
-                  <span id="sim-gd-saved-pct" class="status-pill success mono">0% evitado</span>
-                  <small class="mono text-muted" data-i18n="zeroExtraCr">0 Flex Credits extra usados por MeterWard</small>
+                  <span id="sim-gd-saved-pct" class="status-pill success mono">0% prevented</span>
+                  <small class="mono text-muted" data-i18n="zeroExtraCr">0 extra Flex Credits consumed by MeterWard</small>
                 </div>
               </div>
 
               <div id="sim-gd-log" class="mini-event-log mono">
-                [T+00h] FinOpsGuardrailService activo en Platform Cache 3MB (local.FinOpsGuard).
+                [T+00h] FinOpsGuardrailService armed in 3MB Provider Free Platform Cache (local.FinOpsGuard).
               </div>
             </div>
           </div>
@@ -337,14 +344,14 @@
           <div class="card chart-card">
             <div class="chart-head">
               <div>
-                <h3 class="card-title" data-i18n="chartBurnTitle">Curva de Burn Rate Acumulado (USD &amp; Flex Credits — 72 Horas)</h3>
-                <p class="card-sub" data-i18n="chartBurnSub">Pasa el cursor sobre la gráfica para inspeccionar cada hora exacta y el punto de disparo del Circuit-Breaker.</p>
+                <h3 class="card-title" data-i18n="chartBurnTitle">Cumulative Burn-Rate Curve (USD &amp; Flex Credits — 72 Hours)</h3>
+                <p class="card-sub" data-i18n="chartBurnSub">Hover over the chart to inspect exact hourly burn and the Circuit-Breaker trip marker.</p>
               </div>
               <div class="chart-legend">
-                <span class="legend-item"><i class="swatch swatch-danger"></i><span data-i18n="legUnguarded">Sin FinOps Guard</span></span>
-                <span class="legend-item"><i class="swatch swatch-safe"></i><span data-i18n="legGuarded">Con MeterWard Guard</span></span>
-                <span class="legend-item"><i class="swatch swatch-pool"></i><span data-i18n="legPool">Pool Prepago</span></span>
-                <span class="legend-item"><i class="swatch swatch-cap"></i><span data-i18n="legCap">Hard Cap MeterWard</span></span>
+                <span class="legend-item"><i class="swatch swatch-danger"></i><span data-i18n="legUnguarded">No FinOps Guard</span></span>
+                <span class="legend-item"><i class="swatch swatch-safe"></i><span data-i18n="legGuarded">With MeterWard Guard</span></span>
+                <span class="legend-item"><i class="swatch swatch-pool"></i><span data-i18n="legPool">Prepaid Pool</span></span>
+                <span class="legend-item"><i class="swatch swatch-cap"></i><span data-i18n="legCap">MeterWard Hard Cap</span></span>
               </div>
             </div>
             <div class="svg-wrapper">
@@ -362,13 +369,13 @@
     <section id="panel-lab" class="tab-panel" role="tabpanel" aria-labelledby="tab-lab">
       <div class="panel-header">
         <div>
-          <h2 class="panel-title" data-i18n="labHeading">3-Layer Circuit-Breaker Latency Lab (Arquitectura Honesta)</h2>
-          <p class="panel-desc" data-i18n="labSubheading">Sin promesas falsas de "&lt;1s universal". Inyecta un pico real de tráfico y compara las latencias verificadas en Salesforce: Digital Wallet (horas) vs STDM (minutos) vs MeterWard Capas 1, 2 y 3 (0 Flex Credits extra).</p>
+          <h2 class="panel-title" data-i18n="labHeading">3-Layer Circuit-Breaker Latency Lab (Honest Architecture)</h2>
+          <p class="panel-desc" data-i18n="labSubheading">No fake "&lt;1s universal kill-switch" claims. Inject a real traffic burst and compare verified Salesforce latencies: Digital Wallet (hours) vs STDM (minutes) vs MeterWard Layers 1, 2 &amp; 3 (0 extra Flex Credits).</p>
         </div>
         <div class="preset-group" role="group" aria-label="Spike Scenarios">
-          <button type="button" class="chip-btn active" data-lab-scenario="custom" data-i18n="labScenCustom">Tormenta Flow / Invocable Custom</button>
-          <button type="button" class="chip-btn" data-lab-scenario="native" data-i18n="labScenNative">Bucle Bot Nativo Sin Wrapper</button>
-          <button type="button" class="chip-btn" data-lab-scenario="cascade" data-i18n="labScenCascade">Cascada Bulk Data Loader + 10x</button>
+          <button type="button" class="chip-btn active" aria-pressed="true" data-lab-scenario="custom" data-i18n="labScenCustom">Custom Flow / Invocable Storm</button>
+          <button type="button" class="chip-btn" aria-pressed="false" data-lab-scenario="native" data-i18n="labScenNative">Unwrapped Native Bot Loop</button>
+          <button type="button" class="chip-btn" aria-pressed="false" data-lab-scenario="cascade" data-i18n="labScenCascade">Bulk Data Loader + 10x Cascade</button>
         </div>
       </div>
 
@@ -377,18 +384,18 @@
         <div class="lab-slider-group">
           <div class="control-item compact">
             <div class="control-top">
-              <label for="lab-rate" data-i18n="labSpikeRate">Intensidad del Pico (Acciones / seg)</label>
+              <label for="lab-rate" data-i18n="labSpikeRate">Spike Intensity (Actions / sec)</label>
               <output id="lab-rate-val" class="mono value-tag">85 /s</output>
             </div>
             <input type="range" id="lab-rate" min="20" max="200" step="5" value="85">
           </div>
 
           <div class="control-item compact">
-            <label for="lab-action-type" data-i18n="labActionCost">Tipo de Acción Impactada</label>
+            <label for="lab-action-type" data-i18n="labActionCost">Impacted Action Type</label>
             <select id="lab-action-type" class="select-input">
-              <option value="standard" data-i18n="optStd">Agentforce Estándar (20 cr = USD 0.10)</option>
-              <option value="voice" data-i18n="optVoice">Agentforce Voz (30 cr = USD 0.15)</option>
-              <option value="trap10x" data-i18n="optTrap">Trampa 10x Flow/Trigger (20 cr escalados)</option>
+              <option value="standard" data-i18n="optStd">Agentforce Standard (20 cr = USD 0.10)</option>
+              <option value="voice" data-i18n="optVoice">Agentforce Voice (30 cr = USD 0.15)</option>
+              <option value="trap10x" data-i18n="optTrap">10x Flow/Trigger Trap (20 cr escalated)</option>
             </select>
           </div>
         </div>
@@ -396,7 +403,7 @@
         <div class="playback-controls">
           <button type="button" id="lab-btn-inject" class="btn btn-danger">
             <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-            <span data-i18n="btnInjectSpike">Inyectar Pico de Tráfico</span>
+            <span data-i18n="btnInjectSpike">Inject Traffic Spike</span>
           </button>
           <button type="button" id="lab-btn-reset" class="btn btn-ghost" data-i18n="btnReset">Reset</button>
           <div class="lab-clock-pill mono" id="lab-clock">T+0 ms</div>
@@ -404,15 +411,15 @@
       </div>
 
       <div id="lab-summary-banner" class="callout callout-info">
-        <strong data-i18n="labBannerTitle">Listo para inyectar pico:</strong>
-        <span data-i18n="labBannerIdle">Presiona "Inyectar Pico de Tráfico" para ver exactamente cuántos créditos se fugan antes de cada mecanismo de control.</span>
+        <strong data-i18n="labBannerTitle">Ready to inject burst:</strong>
+        <span data-i18n="labBannerIdle">Click "Inject Traffic Spike" to watch exact leaked credits across all 5 detection and cutoff layers.</span>
       </div>
 
       <!-- 5-Lane Latency Race -->
       <div class="card">
         <div class="section-head-row">
-          <h3 class="card-title" data-i18n="labRaceTitle">Carrera de Detección y Freno — 5 Capas Comparadas</h3>
-          <span class="mono meta-pill" data-i18n="labScaleNote">Escala temporal logarítmica (ms &rarr; seg &rarr; min &rarr; horas)</span>
+          <h3 class="card-title" data-i18n="labRaceTitle">Detection &amp; Cutoff Race — 5 Layers Compared</h3>
+          <span class="mono meta-pill" data-i18n="labScaleNote">Logarithmic time scale (ms &rarr; sec &rarr; min &rarr; hours)</span>
         </div>
 
         <div class="lanes-list">
@@ -423,7 +430,7 @@
                 <strong data-i18n="laneDwTitle">Salesforce Digital Wallet (Native)</strong>
                 <span class="badge badge-danger" data-i18n="laneNoHardStop">NO HARD STOP</span>
               </div>
-              <p class="lane-tech" data-i18n="laneDwDesc">Latencia: 2h–24h pipeline &bull; Solo alerta pasiva (50/80/100%) &bull; Ciego en Sandboxes</p>
+              <p class="lane-tech" data-i18n="laneDwDesc">Latency: 2h–24h pipeline &bull; Passive alerts only (50/80/100%) &bull; Blind in Sandboxes</p>
             </div>
             <div class="lane-meter">
               <div class="lane-bar-track"><div id="lane-dw-bar" class="lane-bar-fill danger" style="width: 0%;"></div></div>
@@ -441,7 +448,7 @@
                 <strong data-i18n="laneStdmTitle">Agentforce Observability / STDM (Native)</strong>
                 <span class="badge badge-amber" data-i18n="laneTelemetryOnly">TELEMETRY ONLY</span>
               </div>
-              <p class="lane-tech" data-i18n="laneStdmDesc">Latencia: ~5 min refresh &bull; Trazas de calidad/RAG/latencia &bull; CERO límite financiero duro</p>
+              <p class="lane-tech" data-i18n="laneStdmDesc">Latency: ~5 min refresh &bull; AI quality/RAG/latency traces &bull; ZERO hard spend cap</p>
             </div>
             <div class="lane-meter">
               <div class="lane-bar-track"><div id="lane-stdm-bar" class="lane-bar-fill amber" style="width: 0%;"></div></div>
@@ -459,7 +466,7 @@
                 <strong data-i18n="laneL1Title">MeterWard Layer 1 — SDK / Subflow Guardrail Wrapper</strong>
                 <span class="badge badge-success mono" data-i18n="laneL1Badge">&lt;50 ms &bull; 0 extra cr</span>
               </div>
-              <p class="lane-tech" data-i18n="laneL1Desc">FinOpsGuardrailService.checkBudget() &bull; 3MB Provider Free Platform Cache (local.FinOpsGuard) + fallback Custom Setting</p>
+              <p class="lane-tech" data-i18n="laneL1Desc">FinOpsGuardrailService.checkBudget() &bull; 3MB Provider Free Platform Cache (local.FinOpsGuard) + Custom Setting fallback</p>
             </div>
             <div class="lane-meter">
               <div class="lane-bar-track"><div id="lane-l1-bar" class="lane-bar-fill success" style="width: 0%;"></div></div>
@@ -495,13 +502,13 @@
                 <strong data-i18n="laneL3Title">MeterWard Layer 3 — Daily Forensic Reconciliation</strong>
                 <span class="badge badge-indigo mono" data-i18n="laneL3Badge">Daily &bull; 0 extra cr</span>
               </div>
-              <p class="lane-tech" data-i18n="laneL3Desc">DigitalWalletTelemetryService &bull; sfsqlquery sobre TenantEnrichedUsageEvent__dll + computeConsumption</p>
+              <p class="lane-tech" data-i18n="laneL3Desc">DigitalWalletTelemetryService &bull; sfsqlquery on TenantEnrichedUsageEvent__dll + computeConsumption</p>
             </div>
             <div class="lane-meter">
               <div class="lane-bar-track"><div id="lane-l3-bar" class="lane-bar-fill indigo" style="width: 0%;"></div></div>
               <div class="lane-metrics mono">
                 <span id="lane-l3-state" class="lane-state">Standby</span>
-                <span><strong id="lane-l3-leaked">0 cr extra</strong> (<strong id="lane-l3-usd">USD 0.00</strong>)</span>
+                <span><strong id="lane-l3-leaked">0 extra cr</strong> (<strong id="lane-l3-usd">USD 0.00</strong>)</span>
               </div>
             </div>
           </div>
@@ -511,7 +518,7 @@
       <!-- Step-by-Step Pipeline & Trace Console -->
       <div class="lab-bottom-grid">
         <div class="card">
-          <h3 class="card-title" data-i18n="pipeTitle">Flujo de Ejecución On-Platform 2GP (Sin Callouts Externos)</h3>
+          <h3 class="card-title" data-i18n="pipeTitle">100% On-Platform 2GP Execution Pipeline (Zero External Callouts)</h3>
           <div class="pipeline-steps">
             <div id="pipe-node-1" class="pipe-node">
               <span class="pipe-num">1</span>
@@ -524,14 +531,14 @@
               <span class="pipe-num">2</span>
               <div>
                 <strong>FinOps_Usage_Pulse__e</strong>
-                <small class="mono" data-i18n="pipeNode2">Agregación async sin UNABLE_TO_LOCK_ROW</small>
+                <small class="mono" data-i18n="pipeNode2">Async aggregation preventing UNABLE_TO_LOCK_ROW</small>
               </div>
             </div>
             <div id="pipe-node-3" class="pipe-node">
               <span class="pipe-num">3</span>
               <div>
                 <strong>FinOps_Circuit_Trip__e</strong>
-                <small class="mono" data-i18n="pipeNode3">Disparo desacoplado sin MIXED_DML_OPERATION</small>
+                <small class="mono" data-i18n="pipeNode3">Decoupled trigger preventing MIXED_DML_OPERATION</small>
               </div>
             </div>
             <div id="pipe-node-4" class="pipe-node">
@@ -544,22 +551,22 @@
             <div id="pipe-node-5" class="pipe-node">
               <span class="pipe-num">5</span>
               <div>
-                <strong>FinOps_Audit_Log__c + Capa 3</strong>
+                <strong data-i18n="pipeNode5Title">FinOps_Audit_Log__c + Layer 3</strong>
                 <small class="mono">WITH USER_MODE &bull; TenantEnrichedUsageEvent__dll</small>
               </div>
             </div>
           </div>
 
           <div class="honesty-box">
-            <strong data-i18n="honestyTitle">Nota de Honestidad Técnica (Anti-Humo vs MuleSoft USD 2,000+/mes):</strong>
-            <p data-i18n="honestyBody">El corte &lt;50ms aplica a acciones/Flows envueltos por nuestro SDK Wrapper. Para bots nativos sin wrapper, MeterWard usa desactivación autónoma por evento en ~1–3s (y ~1–5m vía telemetría billing). A diferencia de MuleSoft Agent Fabric (USD 2,000+/mes, solo tráfico LLM externo vía Omni Gateway), MeterWard opera 100% dentro de Salesforce cubriendo Flex Credits nativos a 0 créditos adicionales.</p>
+            <strong data-i18n="honestyTitle">Technical Honesty Note (Zero-Hype vs MuleSoft USD 2,000+/mo):</strong>
+            <p data-i18n="honestyBody">&lt;50ms inline cutoff applies to Flows/Apex wrapped with our SDK Guardrail. Unwrapped native bots trip asynchronously in ~1–3s via BotVersionActivation (and ~1–5m via billing telemetry). Unlike MuleSoft Agent Fabric (USD 2,000+/mo, external LLM Omni Gateway only), MeterWard runs 100% inside Salesforce covering native Flex Credits at 0 extra credits.</p>
           </div>
         </div>
 
         <div class="card trace-card">
-          <h3 class="card-title" data-i18n="traceTitle">Consola de Traza Milisegundo a Milisegundo</h3>
+          <h3 class="card-title" data-i18n="traceTitle">Millisecond Execution Trace Console</h3>
           <div id="lab-trace-log" class="trace-console mono">
-            <div class="trace-line muted">[READY] Esperando inyección de pico de tráfico...</div>
+            <div class="trace-line muted">[READY] Waiting for traffic spike injection...</div>
           </div>
         </div>
       </div>
@@ -572,25 +579,25 @@
       <div class="panel-header">
         <div>
           <h2 class="panel-title" data-i18n="cicdHeading">Pre-Deploy CI/CD Credit-Diff &amp; Sandbox Estimator</h2>
-          <p class="panel-desc" data-i18n="cicdSubheading">Foso #1 Anti-Sherlocking: Digital Wallet es 100% ciego en Sandboxes (que sí queman 16 Flex Credits/acción). Bloquea PRs con trampas 10x y bucles Queueable antes de llegar a producción.</p>
+          <p class="panel-desc" data-i18n="cicdSubheading">#1 Anti-Sherlocking Moat: Digital Wallet does not exist in Sandboxes (even though Sandboxes bill 16 Flex Credits/action). Block 10x traps and Queueable loops right inside Pull Requests.</p>
         </div>
         <div class="preset-group" role="group" aria-label="Sample Pull Requests">
-          <button type="button" class="chip-btn active" data-pr="pr418">PR #418 (10x Flow Trap)</button>
-          <button type="button" class="chip-btn" data-pr="pr422">PR #422 (Queueable Loop)</button>
-          <button type="button" class="chip-btn" data-pr="pr431">PR #431 (Data 360 Idle)</button>
-          <button type="button" class="chip-btn" data-pr="pr439">PR #439 (Guarded PASS)</button>
-          <button type="button" class="chip-btn" data-pr="custom" data-i18n="prCustomChip">PR Personalizado</button>
+          <button type="button" class="chip-btn active" aria-pressed="true" data-pr="pr418" data-i18n="pr418Chip">PR #418 (10x Flow Trap)</button>
+          <button type="button" class="chip-btn" aria-pressed="false" data-pr="pr422" data-i18n="pr422Chip">PR #422 (Queueable Loop)</button>
+          <button type="button" class="chip-btn" aria-pressed="false" data-pr="pr431" data-i18n="pr431Chip">PR #431 (Data 360 Idle)</button>
+          <button type="button" class="chip-btn" aria-pressed="false" data-pr="pr439" data-i18n="pr439Chip">PR #439 (Guarded PASS)</button>
+          <button type="button" class="chip-btn" aria-pressed="false" data-pr="custom" data-i18n="prCustomChip">Custom PR What-If</button>
         </div>
       </div>
 
       <div class="cicd-layout">
         <!-- Left: Editable PR Parameters -->
         <aside class="card controls-panel">
-          <h3 class="card-title" data-i18n="prParamsTitle">Parámetros del Pull Request (Live What-If)</h3>
+          <h3 class="card-title" data-i18n="prParamsTitle">Pull Request Parameters (Live What-If)</h3>
 
           <div class="control-item">
             <div class="control-top">
-              <label for="pr-invocations" data-i18n="prInvocations">Invocaciones Estimadas / Mes (Prod)</label>
+              <label for="pr-invocations" data-i18n="prInvocations">Estimated Monthly Invocations (Prod)</label>
               <output id="pr-invocations-val" class="mono value-tag">45,000</output>
             </div>
             <input type="range" id="pr-invocations" min="1000" max="200000" step="1000" value="45000">
@@ -598,18 +605,18 @@
 
           <div class="control-item">
             <div class="control-top">
-              <label for="pr-sandbox-runs" data-i18n="prSandboxRuns">Ejecuciones QA en Sandbox / Mes (16 cr)</label>
+              <label for="pr-sandbox-runs" data-i18n="prSandboxRuns">Monthly Sandbox QA Runs (16 cr)</label>
               <output id="pr-sandbox-runs-val" class="mono value-tag">18,000</output>
             </div>
             <input type="range" id="pr-sandbox-runs" min="0" max="60000" step="1000" value="18000">
           </div>
 
           <div class="control-item">
-            <label for="pr-action-type" data-i18n="prActionType">Tipo de Acción Base en PR</label>
+            <label for="pr-action-type" data-i18n="prActionType">Base Action Type in PR</label>
             <select id="pr-action-type" class="select-input">
-              <option value="prompt">Prompt / Flow Simple (2 cr = USD 0.01)</option>
-              <option value="standard" selected>Agentforce Standard Action (20 cr = USD 0.10)</option>
-              <option value="voice">Agentforce Voice Turn (30 cr = USD 0.15)</option>
+              <option value="prompt" data-i18n="prOptPrompt">Prompt / Simple Flow (2 cr = USD 0.01)</option>
+              <option value="standard" selected data-i18n="prOptStd">Agentforce Standard Action (20 cr = USD 0.10)</option>
+              <option value="voice" data-i18n="prOptVoice">Agentforce Voice Turn (30 cr = USD 0.15)</option>
             </select>
           </div>
 
@@ -617,8 +624,8 @@
             <input type="checkbox" id="pr-trap10x" checked>
             <span class="toggle-switch" aria-hidden="true"></span>
             <span class="toggle-copy">
-              <strong data-i18n="prTrapToggle">Trampa 10x Flow/Trigger Detectada</strong>
-              <small data-i18n="prTrapSub">Escala automatización USD 0.01 &rarr; USD 0.10 sin filtro ISCHANGED()</small>
+              <strong data-i18n="prTrapToggle">10x Flow/Trigger Trap Detected</strong>
+              <small data-i18n="prTrapSub">Escalates USD 0.01 &rarr; USD 0.10 automation without ISCHANGED() guard</small>
             </span>
           </label>
 
@@ -626,8 +633,8 @@
             <input type="checkbox" id="pr-loop-risk">
             <span class="toggle-switch" aria-hidden="true"></span>
             <span class="toggle-copy">
-              <strong data-i18n="prLoopToggle">Riesgo de Bucle Queueable / Recursión</strong>
-              <small data-i18n="prLoopSub">Re-encolado sin tope o loop en Flow sobre Prompt Builder</small>
+              <strong data-i18n="prLoopToggle">Queueable / Flow Recursion Risk</strong>
+              <small data-i18n="prLoopSub">Unbounded re-enqueue or Flow loop calling Prompt Builder</small>
             </span>
           </label>
 
@@ -635,8 +642,8 @@
             <input type="checkbox" id="pr-wrapped">
             <span class="toggle-switch" aria-hidden="true"></span>
             <span class="toggle-copy">
-              <strong data-i18n="prWrappedToggle">Envuelto con FinOpsGuardrailService</strong>
-              <small data-i18n="prWrappedSub">Incluye checkBudget() (&lt;50ms) + filtro determinista</small>
+              <strong data-i18n="prWrappedToggle">Wrapped with FinOpsGuardrailService</strong>
+              <small data-i18n="prWrappedSub">Includes checkBudget() (&lt;50ms) + deterministic pre-filter</small>
             </span>
           </label>
         </aside>
@@ -661,24 +668,24 @@
             <!-- Sandbox vs Production Cost Grid -->
             <div class="pr-kpi-grid">
               <div class="kpi-box highlight-danger">
-                <span class="kpi-label" data-i18n="prKpiProd">Costo Mensual Prod (20/30 cr)</span>
+                <span class="kpi-label" data-i18n="prKpiProd">Monthly Prod Spend (20/30 cr)</span>
                 <strong id="pr-prod-usd" class="kpi-val mono">USD 4,500 /m</strong>
                 <small id="pr-delta-credits" class="mono text-muted">+900,000 Flex Credits /m</small>
               </div>
               <div class="kpi-box highlight-amber">
-                <span class="kpi-label" data-i18n="prKpiSandbox">Costo Mensual Sandbox (16 cr)</span>
+                <span class="kpi-label" data-i18n="prKpiSandbox">Monthly Sandbox Spend (16 cr)</span>
                 <strong id="pr-sandbox-usd" class="kpi-val mono">USD 1,440 /m</strong>
-                <small id="pr-sandbox-credits" class="mono text-muted">288,000 cr &bull; Invisible en DW</small>
+                <small id="pr-sandbox-credits" class="mono text-muted">288,000 cr &bull; Blind in Digital Wallet</small>
               </div>
               <div class="kpi-box">
-                <span class="kpi-label" data-i18n="prKpiAnnual">Impacto Anual Combinado</span>
+                <span class="kpi-label" data-i18n="prKpiAnnual">Combined Annual Impact</span>
                 <strong id="pr-annual-usd" class="kpi-val mono">USD 71,280 /yr</strong>
-                <small class="mono text-muted" data-i18n="prRateNote">Rate Card 2026 (USD 0.005/cr)</small>
+                <small class="mono text-muted" data-i18n="prRateNote">2026 Rate Card (USD 0.005/cr)</small>
               </div>
               <div class="kpi-box highlight-safe">
-                <span class="kpi-label" data-i18n="prKpiSavings">Ahorro con Remediación MeterWard</span>
+                <span class="kpi-label" data-i18n="prKpiSavings">MeterWard Remediation Savings</span>
                 <strong id="pr-meterward-savings" class="kpi-val mono text-success">USD 48,600 /yr</strong>
-                <small class="mono text-muted" data-i18n="prSavingsSub">Pre-filtro + Guardrail Wrapper</small>
+                <small class="mono text-muted" data-i18n="prSavingsSub">Pre-filter + Guardrail Wrapper</small>
               </div>
             </div>
           </div>
@@ -686,12 +693,12 @@
           <!-- Findings & Code Diff -->
           <div class="cicd-two-col">
             <div class="card">
-              <h3 class="card-title" data-i18n="prFindingsTitle">Hallazgos del Motor Estático (cicd-credit-diff.mjs)</h3>
+              <h3 class="card-title" data-i18n="prFindingsTitle">Static Analyzer Findings (cicd-credit-diff.mjs)</h3>
               <div id="pr-findings-list" class="findings-list"></div>
             </div>
 
             <div class="card">
-              <h3 class="card-title" data-i18n="prDiffTitle">Remediación Exacta Recomendada (Diff)</h3>
+              <h3 class="card-title" data-i18n="prDiffTitle">Exact Recommended Remediation (Diff)</h3>
               <pre id="pr-diff-code" class="code-diff mono"></pre>
             </div>
           </div>
@@ -699,8 +706,8 @@
           <!-- GitHub PR Bot Comment Preview -->
           <div class="card">
             <div class="section-head-row">
-              <h3 class="card-title" data-i18n="prBotTitle">Vista Previa del Comentario Automático en GitHub / Gearset / Copado</h3>
-              <button type="button" id="pr-btn-copy-md" class="btn btn-ghost btn-sm" data-i18n="btnCopyMd">Copiar Markdown PR</button>
+              <h3 class="card-title" data-i18n="prBotTitle">Automated GitHub / Gearset / Copado PR Comment Preview</h3>
+              <button type="button" id="pr-btn-copy-md" class="btn btn-ghost btn-sm" data-i18n="btnCopyMd">Copy PR Markdown</button>
             </div>
             <pre id="pr-md-preview" class="md-preview mono"></pre>
           </div>
@@ -714,18 +721,18 @@
     <section id="panel-cfo" class="tab-panel" role="tabpanel" aria-labelledby="tab-cfo">
       <div class="panel-header">
         <div>
-          <h2 class="panel-title" data-i18n="cfoHeading">CFO Chargeback, Optimizador Contractual &amp; Invoice Dispute Pack</h2>
-          <p class="panel-desc" data-i18n="cfoSubheading">Prorrateo real por centro de costos ERP/FOCUS, comparador independiente Flex vs Profile Pricing vs AELA vs MuleSoft, detector de anomalías de facturación (patrón Mar–Jul 2026) y exportación contable/forense 1-clic.</p>
+          <h2 class="panel-title" data-i18n="cfoHeading">CFO Chargeback, Contract Optimizer &amp; Invoice Dispute Pack</h2>
+          <p class="panel-desc" data-i18n="cfoSubheading">Real cost-center allocation for NetSuite/SAP/FOCUS, independent Flex vs Profile Pricing vs AELA vs MuleSoft optimizer, Mar–Jul 2026 billing anomaly detector, and 1-click CSV + Forensic PDF exports.</p>
         </div>
         <div class="header-export-actions">
           <button type="button" id="cfo-btn-csv-chargeback" class="btn btn-ghost btn-sm">
             <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            <span data-i18n="btnExportCsv">Descargar CSV Contable</span>
+            <span data-i18n="btnExportCsv">Download Accounting CSV</span>
           </button>
-          <button type="button" id="cfo-btn-csv-dispute" class="btn btn-ghost btn-sm" data-i18n="btnExportDisputeCsv">CSV Evidencia Disputa</button>
+          <button type="button" id="cfo-btn-csv-dispute" class="btn btn-ghost btn-sm" data-i18n="btnExportDisputeCsv">Dispute Evidence CSV</button>
           <button type="button" id="cfo-btn-open-report" class="btn btn-primary btn-sm">
             <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-            <span data-i18n="btnPrintReport">Reporte Forense PDF / Imprimir</span>
+            <span data-i18n="btnPrintReport">Forensic PDF / Print Report</span>
           </button>
         </div>
       </div>
@@ -733,19 +740,19 @@
       <!-- KPI Summary Strip -->
       <div class="cfo-kpi-strip">
         <div class="card kpi-card">
-          <span class="kpi-label" data-i18n="cfoKpiCr">Consumo Mensual Total</span>
+          <span class="kpi-label" data-i18n="cfoKpiCr">Total Monthly Consumption</span>
           <strong id="cfo-tot-credits" class="kpi-val mono">0 cr</strong>
         </div>
         <div class="card kpi-card">
-          <span class="kpi-label" data-i18n="cfoKpiMo">Gasto Mensual (Rate Card)</span>
+          <span class="kpi-label" data-i18n="cfoKpiMo">Monthly Spend (Rate Card)</span>
           <strong id="cfo-tot-monthly" class="kpi-val mono text-brand">USD 0</strong>
         </div>
         <div class="card kpi-card">
-          <span class="kpi-label" data-i18n="cfoKpiYr">Run-Rate Anual Proyectado</span>
+          <span class="kpi-label" data-i18n="cfoKpiYr">Projected Annual Run-Rate</span>
           <strong id="cfo-tot-annual" class="kpi-val mono">USD 0</strong>
         </div>
         <div class="card kpi-card">
-          <span class="kpi-label" data-i18n="cfoKpiOver">Departamentos Sobre Presupuesto</span>
+          <span class="kpi-label" data-i18n="cfoKpiOver">Departments Over Budget</span>
           <strong id="cfo-over-count" class="kpi-val mono text-danger">0 / 5</strong>
         </div>
       </div>
@@ -754,25 +761,25 @@
       <div class="card">
         <div class="section-head-row">
           <div>
-            <h3 class="card-title" data-i18n="cfoMatrixTitle">Matriz Editable de Chargeback por Departamento (ERP / NetSuite / SAP / FOCUS)</h3>
-            <p class="card-sub" data-i18n="cfoMatrixSub">Edita volúmenes de acciones Estándar (20 cr), Voz (30 cr), Sandbox (16 cr) o Presupuestos y observa el recálculo instantáneo en toda la suite.</p>
+            <h3 class="card-title" data-i18n="cfoMatrixTitle">Editable Department Chargeback Matrix (ERP / NetSuite / SAP / FOCUS)</h3>
+            <p class="card-sub" data-i18n="cfoMatrixSub">Edit Standard (20 cr), Voice (30 cr), Sandbox (16 cr) volumes or Budgets to recalculate all contracts and exports live.</p>
           </div>
-          <button type="button" id="cfo-btn-reset-depts" class="btn btn-ghost btn-sm" data-i18n="btnResetDefaults">Restaurar Valores</button>
+          <button type="button" id="cfo-btn-reset-depts" class="btn btn-ghost btn-sm" data-i18n="btnResetDefaults">Reset Defaults</button>
         </div>
 
         <div class="table-scroll">
           <table class="data-table">
             <thead>
               <tr>
-                <th data-i18n="thDept">Departamento / BU</th>
+                <th data-i18n="thDept">Department / BU</th>
                 <th data-i18n="thGl">GL Code</th>
-                <th data-i18n="thStd">Acciones Std (20 cr)</th>
-                <th data-i18n="thVoice">Acciones Voz (30 cr)</th>
+                <th data-i18n="thStd">Std Actions (20 cr)</th>
+                <th data-i18n="thVoice">Voice Actions (30 cr)</th>
                 <th data-i18n="thSbx">Sandbox QA (16 cr)</th>
-                <th data-i18n="thBudget">Presupuesto/Mes (USD)</th>
+                <th data-i18n="thBudget">Monthly Budget (USD)</th>
                 <th class="num" data-i18n="thTotCr">Flex Credits</th>
-                <th class="num" data-i18n="thTotUsd">Costo/Mes (USD)</th>
-                <th class="num" data-i18n="thVar">Desviación</th>
+                <th class="num" data-i18n="thTotUsd">Monthly Cost (USD)</th>
+                <th class="num" data-i18n="thVar">Variance</th>
               </tr>
             </thead>
             <tbody id="cfo-dept-tbody"></tbody>
@@ -790,15 +797,15 @@
       <div class="card">
         <div class="section-head-row">
           <div>
-            <h3 class="card-title" data-i18n="optTitle">Optimizador Contractual en Vivo (4 Modelos Salesforce 2026)</h3>
-            <p class="card-sub" data-i18n="optSub">Compara tu demanda real anual contra Flex Credits PayGo, Profile/Seat Pricing, AELA y MuleSoft Agent Fabric (USD 2,000+/mes).</p>
+            <h3 class="card-title" data-i18n="optTitle">Live Salesforce Contract Optimizer (4 Commercial Models)</h3>
+            <p class="card-sub" data-i18n="optSub">Compare your annualized demand across Flex Credits PayGo, Profile/Seat Pricing, AELA, and MuleSoft Agent Fabric (USD 2,000+/mo).</p>
           </div>
         </div>
 
         <div class="opt-controls-grid">
           <div class="control-item compact">
             <div class="control-top">
-              <label for="opt-seats" data-i18n="optSeats">Usuarios / Asientos Agentforce</label>
+              <label for="opt-seats" data-i18n="optSeats">Active Agentforce Users / Seats</label>
               <output id="opt-seats-val" class="mono value-tag">120</output>
             </div>
             <input type="range" id="opt-seats" min="20" max="600" step="10" value="120">
@@ -806,26 +813,26 @@
 
           <div class="control-item compact">
             <div class="control-top">
-              <label for="opt-discount" data-i18n="optDiscount">Descuento Order Form (%)</label>
+              <label for="opt-discount" data-i18n="optDiscount">Order Form Volume Discount (%)</label>
               <output id="opt-discount-val" class="mono value-tag">10%</output>
             </div>
             <input type="range" id="opt-discount" min="0" max="35" step="5" value="10">
           </div>
 
           <div class="control-item compact">
-            <label for="opt-seat-rate" data-i18n="optSeatTier">Tarifa Profile / Seat Pricing</label>
+            <label for="opt-seat-rate" data-i18n="optSeatTier">Profile / Seat Pricing Tier</label>
             <select id="opt-seat-rate" class="select-input">
-              <option value="125" data-i18n="optSeat125">Employee Add-on (USD 125 / usr / mes)</option>
-              <option value="250" data-i18n="optSeat250">Hybrid Profile Tier (USD 250 / usr / mes)</option>
-              <option value="550" data-i18n="optSeat550">Agentforce 1 Edition (USD 550 / usr / mes)</option>
+              <option value="125" data-i18n="optSeat125">Employee Add-on (USD 125 / user / mo)</option>
+              <option value="250" data-i18n="optSeat250">Hybrid Profile Tier (USD 250 / user / mo)</option>
+              <option value="550" data-i18n="optSeat550">Agentforce 1 Edition (USD 550 / user / mo)</option>
             </select>
           </div>
 
           <div class="control-item compact">
-            <label for="opt-aela-floor" data-i18n="optAelaFloor">Compromiso Mínimo AELA</label>
+            <label for="opt-aela-floor" data-i18n="optAelaFloor">AELA Minimum Commitment</label>
             <select id="opt-aela-floor" class="select-input">
-              <option value="250000" data-i18n="optAela250">Mid-Market AELA (USD 250,000 / año)</option>
-              <option value="500000" data-i18n="optAela500">Enterprise AELA (USD 500,000 / año)</option>
+              <option value="250000" data-i18n="optAela250">Mid-Market AELA (USD 250,000 / yr)</option>
+              <option value="500000" data-i18n="optAela500">Enterprise AELA (USD 500,000 / yr)</option>
             </select>
           </div>
         </div>
@@ -838,11 +845,11 @@
       <div class="card">
         <div class="section-head-row">
           <div>
-            <h3 class="card-title" data-i18n="anomTitle">Detector Forense de Anomalías de Facturación (Patrón Regresión Mar–Jul 2026)</h3>
-            <p class="card-sub" data-i18n="anomSub">Cruce independiente entre telemetría verificada (TenantEnrichedUsageEvent__dll) y líneas facturadas en Salesforce Order Form. Selecciona hallazgos para tu Paquete de Disputa.</p>
+            <h3 class="card-title" data-i18n="anomTitle">Forensic Billing Anomaly Detector (Mar–Jul 2026 Regression Pattern)</h3>
+            <p class="card-sub" data-i18n="anomSub">Independent cross-check of verified TenantEnrichedUsageEvent__dll telemetry against Salesforce invoice line items. Select items to compile your Dispute Pack.</p>
           </div>
           <div class="dispute-total-pill">
-            <span data-i18n="disputeRecoverable">Reclamo Recuperable Seleccionado:</span>
+            <span data-i18n="disputeRecoverable">Selected Recoverable Claim:</span>
             <strong id="cfo-dispute-total" class="mono text-success">USD 0</strong>
             <small id="cfo-dispute-credits" class="mono text-muted">(0 cr)</small>
           </div>
@@ -853,13 +860,13 @@
             <table class="data-table">
               <thead>
                 <tr>
-                  <th style="width: 36px;">Sel</th>
-                  <th data-i18n="thPeriod">Período</th>
-                  <th data-i18n="thCategory">Categoría / Hallazgo Forense</th>
-                  <th class="num" data-i18n="thVerified">Verificado (cr)</th>
-                  <th class="num" data-i18n="thBilled">Facturado (cr)</th>
-                  <th class="num" data-i18n="thDeltaUsd">Sobrecargo (USD)</th>
-                  <th data-i18n="thSeverity">Severidad</th>
+                  <th style="width: 36px;" data-i18n="thSel">Sel</th>
+                  <th data-i18n="thPeriod">Period</th>
+                  <th data-i18n="thCategory">Forensic Finding / Category</th>
+                  <th class="num" data-i18n="thVerified">Verified (cr)</th>
+                  <th class="num" data-i18n="thBilled">Billed (cr)</th>
+                  <th class="num" data-i18n="thDeltaUsd">Overcharge (USD)</th>
+                  <th data-i18n="thSeverity">Severity</th>
                 </tr>
               </thead>
               <tbody id="cfo-anomaly-tbody"></tbody>
@@ -867,7 +874,7 @@
           </div>
 
           <div class="anomaly-chart-box">
-            <h4 class="mini-title" data-i18n="anomChartTitle">Telemetría Verificada vs Factura Salesforce (Mar–Jul 2026)</h4>
+            <h4 class="mini-title" data-i18n="anomChartTitle">Verified Telemetry vs Salesforce Invoice (Mar–Jul 2026)</h4>
             <div id="cfo-anomaly-svg" class="svg-host"></div>
           </div>
         </div>
@@ -1000,17 +1007,17 @@
             <path d="M12 2L4 5v6c0 5.55 3.84 10.74 8 12 4.16-1.26 8-6.45 8-12V5l-8-3z"/>
             <path d="M9 12l2 2 4-4"/>
           </svg>
-          <span data-i18n="footerTrust">Arquitectura Zero-Egress: Cero Remote Site Settings &bull; Cero Named Credentials salientes &bull; Cero almacenamiento externo &bull; Herencia total SOC 2 / ISO 27001 / Salesforce Shield.</span>
+          <span data-i18n="footerTrust">Zero-Egress Architecture: Zero Remote Site Settings &bull; Zero Outbound Named Credentials &bull; Zero External Storage &bull; Full SOC 2 / ISO 27001 / Salesforce Shield Inheritance.</span>
         </div>
         <p class="footer-disclaimer" data-i18n="footerDisclaimer">Interactive simulator calibrated to public 2026 Salesforce Rate Card (USD 500 per 100,000 Flex Credits). Runs 100% client-side (CSP connect-src: none).</p>
-        <p class="footer-disclaimer">MeterWard &mdash; a division of Clock &amp; Comet Studio LLC. Independent software built for Salesforce; not affiliated with, sponsored by, or endorsed by Salesforce, Inc.</p>
+        <p class="footer-disclaimer" data-i18n="footerLegal">MeterWard &mdash; a division of Clock &amp; Comet Studio LLC. Independent software built for Salesforce; not affiliated with, sponsored by, or endorsed by Salesforce, Inc.</p>
       </div>
       <div class="footer-cta-card">
         <div>
-          <strong data-i18n="footerCtaTitle">¿Quieres auditar tu propia org en 60 segundos a costo USD 0?</strong>
-          <p data-i18n="footerCtaSub">Ejecuta localmente nuestro escáner Open-Source MIT (read-only, cero acceso externo).</p>
+          <strong data-i18n="footerCtaTitle">Want to audit your own org in 60 seconds at USD 0 cost?</strong>
+          <p data-i18n="footerCtaSub">Run our MIT Open-Source scanner locally (read-only, zero external access).</p>
         </div>
-        <button type="button" id="btn-footer-scanner" class="btn btn-primary btn-sm" data-i18n="footerCtaBtn">Abrir 60s Leak Scanner</button>
+        <button type="button" id="btn-footer-scanner" class="btn btn-primary btn-sm" data-i18n="footerCtaBtn">Open 60s Leak Scanner</button>
       </div>
     </div>
   </footer>
@@ -1022,40 +1029,40 @@
     <div class="modal-dialog modal-lg">
       <div class="modal-head">
         <div>
-          <span class="badge badge-success mono">MIT OPEN-SOURCE &bull; ZERO-EGRESS &bull; USD 0</span>
+          <span class="badge badge-success mono" data-i18n="scanBadge">MIT OPEN-SOURCE &bull; ZERO-EGRESS &bull; USD 0</span>
           <h3 id="modal-scanner-title" class="modal-title" data-i18n="scanModalTitle">60-Second Open-Source Credit Leak Scanner</h3>
         </div>
         <button type="button" id="modal-scanner-close" class="icon-close" aria-label="Close modal">&times;</button>
       </div>
 
       <div class="modal-body">
-        <p class="modal-intro" data-i18n="scanModalIntro">Audita cualquier org Salesforce o repositorio SFDX sin dar credenciales a terceros. Detecta agentes sin guardrail, trampas 10x en Flows/Triggers, alertas Digital Wallet apagadas y Data Streams ociosos.</p>
+        <p class="modal-intro" data-i18n="scanModalIntro">Audit any Salesforce org or local SFDX repo without sharing credentials. Flags unwrapped agents, 10x Flow/Trigger traps, disabled Digital Wallet alerts, and idle Data Streams.</p>
 
-        <div class="mini-tabs">
-          <button type="button" id="scanner-tab-cli" class="mini-tab active">Node.js CLI (sf-credit-leak-scanner.mjs)</button>
-          <button type="button" id="scanner-tab-apex" class="mini-tab">Apex Read-Only (Developer Console)</button>
+        <div class="mini-tabs" role="tablist" aria-label="Scanner Modes">
+          <button type="button" id="scanner-tab-cli" class="mini-tab active" role="tab" tabindex="0" aria-selected="true" aria-controls="scanner-pane-cli" data-i18n="scanTabCli">Node.js CLI (sf-credit-leak-scanner.mjs)</button>
+          <button type="button" id="scanner-tab-apex" class="mini-tab" role="tab" tabindex="-1" aria-selected="false" aria-controls="scanner-pane-apex" data-i18n="scanTabApex">Apex Read-Only (Developer Console)</button>
         </div>
 
-        <div id="scanner-pane-cli" class="scanner-pane">
+        <div id="scanner-pane-cli" class="scanner-pane" role="tabpanel" aria-labelledby="scanner-tab-cli">
           <div class="code-box">
-            <pre class="mono"># 1. Prueba instantánea en modo demo (sin conectar org):
+            <pre id="scanner-cli-code" class="mono"># 1. Instant demo mode (no org connection required):
 node sf-credit-leak-scanner.mjs --demo
 
-# 2. Audita tu repositorio SFDX local (100% offline, Zero-Egress):
+# 2. Audit your local SFDX repository (100% offline, Zero-Egress):
 node sf-credit-leak-scanner.mjs --project-dir ./force-app
 
-# 3. Escaneo read-only vía Salesforce CLI oficial (cero DML):
+# 3. Read-only scan via official Salesforce CLI (zero DML):
 node sf-credit-leak-scanner.mjs --target-org prod-readonly</pre>
             <div class="code-box-actions">
-              <button type="button" id="scanner-btn-copy-cli" class="btn btn-ghost btn-sm" data-i18n="btnCopyCmd">Copiar Comandos</button>
-              <button type="button" id="scanner-btn-run-demo" class="btn btn-primary btn-sm" data-i18n="btnRunLiveDemo">Ejecutar --demo aquí (2s)</button>
+              <button type="button" id="scanner-btn-copy-cli" class="btn btn-ghost btn-sm" data-i18n="btnCopyCmd">Copy Commands</button>
+              <button type="button" id="scanner-btn-run-demo" class="btn btn-primary btn-sm" data-i18n="btnRunLiveDemo">Run --demo Here (2s)</button>
             </div>
           </div>
         </div>
 
-        <div id="scanner-pane-apex" class="scanner-pane hidden">
+        <div id="scanner-pane-apex" class="scanner-pane hidden" role="tabpanel" aria-labelledby="scanner-tab-apex">
           <div class="code-box">
-            <pre class="mono">// FinOpsLeakInspector.apex — 100% Read-Only (0 DML, 0 Callouts, safe on all orgs)
+            <pre id="scanner-apex-code" class="mono">// FinOpsLeakInspector.apex — 100% Read-Only (0 DML, 0 Callouts, safe on all orgs)
 if (Schema.getGlobalDescribe().containsKey('BotVersion')) {
     List&lt;SObject&gt; activeBots = Database.query(
         'SELECT Id, Status FROM BotVersion WHERE Status = \'Active\' WITH USER_MODE LIMIT 200'
@@ -1066,7 +1073,7 @@ if (Schema.getGlobalDescribe().containsKey('BotVersion')) {
 }
 // Also inspect Record-Triggered Flows &amp; TenantConsumptionAlert via scripts/FinOpsLeakInspector.apex</pre>
             <div class="code-box-actions">
-              <button type="button" id="scanner-btn-copy-apex" class="btn btn-ghost btn-sm" data-i18n="btnCopyApex">Copiar Snippet Apex</button>
+              <button type="button" id="scanner-btn-copy-apex" class="btn btn-ghost btn-sm" data-i18n="btnCopyApex">Copy Apex Snippet</button>
             </div>
           </div>
         </div>
@@ -1074,28 +1081,28 @@ if (Schema.getGlobalDescribe().containsKey('BotVersion')) {
         <div id="scanner-demo-output" class="terminal-preview mono hidden"></div>
 
         <div class="trust-pills-row">
-          <span class="trust-chip">0 Remote Site Settings</span>
-          <span class="trust-chip">0 Named Credentials</span>
-          <span class="trust-chip">0 External APIs</span>
-          <span class="trust-chip">Salesforce Code Analyzer v5 Ready</span>
+          <span class="trust-chip" data-i18n="trustChip1">0 Remote Site Settings</span>
+          <span class="trust-chip" data-i18n="trustChip2">0 Named Credentials</span>
+          <span class="trust-chip" data-i18n="trustChip3">0 External APIs</span>
+          <span class="trust-chip" data-i18n="trustChip4">Salesforce Code Analyzer v5 Ready</span>
         </div>
       </div>
     </div>
   </div>
 
   <!-- ===================================================================
-       MODAL 2: PRINTABLE / PDF FORENSIC INVOICE DISPUTE REPORT
+       MODAL 2: PRINTABLE / PDF FORENSIC INVOICE DISPUTE REPORT & CFO MEMO
   =================================================================== -->
   <div id="modal-dispute" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-dispute-title">
     <div class="modal-dialog modal-xl print-sheet-root">
       <div class="modal-head no-print">
         <div>
-          <span class="badge badge-brand mono">FORENSIC AUDIT PACK &bull; ORDER FORM RECONCILIATION</span>
-          <h3 id="modal-dispute-title" class="modal-title" data-i18n="disputeModalTitle">Reporte Forense de Disputa de Factura (Vista Imprimible / PDF)</h3>
+          <span id="modal-dispute-badge" class="badge badge-brand mono">FORENSIC AUDIT PACK &bull; ORDER FORM RECONCILIATION</span>
+          <h3 id="modal-dispute-title" class="modal-title" data-i18n="disputeModalTitle">Forensic Invoice Dispute Report (Printable / PDF View)</h3>
         </div>
         <div class="modal-head-actions">
-          <button type="button" id="dispute-btn-csv-modal" class="btn btn-ghost btn-sm" data-i18n="btnExportDisputeCsv">CSV Evidencia</button>
-          <button type="button" id="dispute-btn-print" class="btn btn-primary btn-sm" data-i18n="btnPrintPdf">Imprimir / Guardar PDF</button>
+          <button type="button" id="dispute-btn-csv-modal" class="btn btn-ghost btn-sm" data-i18n="btnExportDisputeCsv">Dispute Evidence CSV</button>
+          <button type="button" id="dispute-btn-print" class="btn btn-primary btn-sm" data-i18n="btnPrintPdf">Print / Save PDF</button>
           <button type="button" id="modal-dispute-close" class="icon-close" aria-label="Close modal">&times;</button>
         </div>
       </div>
