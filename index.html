@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="dark">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -35,11 +35,11 @@
       <div class="brand-lockup">
         <div class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 36 36" fill="none">
-            <rect x="2" y="2" width="32" height="32" rx="9" fill="url(#c29Grad)"/>
+            <rect x="2" y="2" width="32" height="32" rx="9" fill="url(#mwGrad)"/>
             <path d="M18 7L10 10.5V17.5C10 22.8 13.4 27.6 18 29C22.6 27.6 26 22.8 26 17.5V10.5L18 7Z" stroke="#FFFFFF" stroke-width="2" fill="rgba(255,255,255,0.08)"/>
             <path d="M14.5 18.2L17 20.7L22 15.2" stroke="#34D399" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
             <defs>
-              <linearGradient id="c29Grad" x1="2" y1="2" x2="34" y2="34" gradientUnits="userSpaceOnUse">
+              <linearGradient id="mwGrad" x1="2" y1="2" x2="34" y2="34" gradientUnits="userSpaceOnUse">
                 <stop stop-color="#0176D3"/>
                 <stop offset="1" stop-color="#4F46E5"/>
               </linearGradient>
@@ -57,8 +57,8 @@
 
       <div class="header-actions">
         <div class="segmented-control" role="group" aria-label="Language">
-          <button type="button" id="btn-lang-es" class="seg-btn active" aria-pressed="true">ES</button>
-          <button type="button" id="btn-lang-en" class="seg-btn" aria-pressed="false">EN</button>
+          <button type="button" id="btn-lang-es" class="seg-btn" aria-pressed="false">ES</button>
+          <button type="button" id="btn-lang-en" class="seg-btn active" aria-pressed="true">EN</button>
         </div>
 
         <button type="button" id="btn-theme-toggle" class="btn btn-ghost btn-sm" aria-label="Toggle color theme">
@@ -111,7 +111,7 @@
       <div class="panel-header">
         <div>
           <h2 class="panel-title" data-i18n="simHeading">Bill-Shock &amp; Runaway Loop Simulator (En Vivo)</h2>
-          <p class="panel-desc" data-i18n="simSubheading">Compara en tiempo real cómo Salesforce Digital Wallet factura overages en mora sin freno duro vs. el Circuit-Breaker 2GP de C29 deteniendo la fuga automáticamente.</p>
+          <p class="panel-desc" data-i18n="simSubheading">Compara en tiempo real cómo Salesforce Digital Wallet factura overages en mora sin freno duro vs. el Circuit-Breaker 2GP de MeterWard deteniendo la fuga automáticamente.</p>
         </div>
         <div class="preset-group" role="group" aria-label="Incident Presets">
           <span class="preset-label" data-i18n="presetsLabel">Escenarios reales:</span>
@@ -199,7 +199,7 @@
 
           <div class="control-item">
             <div class="control-top">
-              <label for="sim-cap" data-i18n="lblHardCap">Tope Duro C29 (Hard Cap 72h)</label>
+              <label for="sim-cap" data-i18n="lblHardCap">Tope Duro MeterWard (Hard Cap 72h)</label>
               <output id="sim-cap-val" class="mono value-tag">USD 1,200</output>
             </div>
             <input type="range" id="sim-cap" min="200" max="6000" step="100" value="1200">
@@ -255,11 +255,11 @@
               </div>
             </div>
 
-            <!-- C29 Guarded Org -->
+            <!-- MeterWard Guarded Org -->
             <div class="card compare-card compare-safe">
               <div class="compare-head">
                 <div>
-                  <span class="compare-eyebrow" data-i18n="guardedEyebrow">ORG CON C29 FINOPS GUARD (2GP)</span>
+                  <span class="compare-eyebrow" data-i18n="guardedEyebrow">ORG CON MeterWard FINOPS GUARD (2GP)</span>
                   <h3 class="compare-title" data-i18n="guardedTitle">Circuit-Breaker Activo</h3>
                 </div>
                 <span id="sim-gd-status" class="status-pill success">PROTEGIDO</span>
@@ -283,7 +283,7 @@
                 </div>
                 <div class="savings-right">
                   <span id="sim-gd-saved-pct" class="status-pill success mono">0% evitado</span>
-                  <small class="mono text-muted" data-i18n="zeroExtraCr">0 Flex Credits extra usados por C29</small>
+                  <small class="mono text-muted" data-i18n="zeroExtraCr">0 Flex Credits extra usados por MeterWard</small>
                 </div>
               </div>
 
@@ -302,9 +302,9 @@
               </div>
               <div class="chart-legend">
                 <span class="legend-item"><i class="swatch swatch-danger"></i><span data-i18n="legUnguarded">Sin FinOps Guard</span></span>
-                <span class="legend-item"><i class="swatch swatch-safe"></i><span data-i18n="legGuarded">Con C29 Guard</span></span>
+                <span class="legend-item"><i class="swatch swatch-safe"></i><span data-i18n="legGuarded">Con MeterWard Guard</span></span>
                 <span class="legend-item"><i class="swatch swatch-pool"></i><span data-i18n="legPool">Pool Prepago</span></span>
-                <span class="legend-item"><i class="swatch swatch-cap"></i><span data-i18n="legCap">Hard Cap C29</span></span>
+                <span class="legend-item"><i class="swatch swatch-cap"></i><span data-i18n="legCap">Hard Cap MeterWard</span></span>
               </div>
             </div>
             <div class="svg-wrapper">
@@ -323,7 +323,7 @@
       <div class="panel-header">
         <div>
           <h2 class="panel-title" data-i18n="labHeading">3-Layer Circuit-Breaker Latency Lab (Arquitectura Honesta)</h2>
-          <p class="panel-desc" data-i18n="labSubheading">Sin promesas falsas de "&lt;1s universal". Inyecta un pico real de tráfico y compara las latencias verificadas en Salesforce: Digital Wallet (horas) vs STDM (minutos) vs C29 Capas 1, 2 y 3 (0 Flex Credits extra).</p>
+          <p class="panel-desc" data-i18n="labSubheading">Sin promesas falsas de "&lt;1s universal". Inyecta un pico real de tráfico y compara las latencias verificadas en Salesforce: Digital Wallet (horas) vs STDM (minutos) vs MeterWard Capas 1, 2 y 3 (0 Flex Credits extra).</p>
         </div>
         <div class="preset-group" role="group" aria-label="Spike Scenarios">
           <button type="button" class="chip-btn active" data-lab-scenario="custom" data-i18n="labScenCustom">Tormenta Flow / Invocable Custom</button>
@@ -380,8 +380,8 @@
           <div class="lane-row lane-danger">
             <div class="lane-meta">
               <div class="lane-name-row">
-                <strong>Salesforce Digital Wallet (Nativo)</strong>
-                <span class="badge badge-danger" data-i18n="laneNoHardStop">SIN HARD STOP</span>
+                <strong data-i18n="laneDwTitle">Salesforce Digital Wallet (Native)</strong>
+                <span class="badge badge-danger" data-i18n="laneNoHardStop">NO HARD STOP</span>
               </div>
               <p class="lane-tech" data-i18n="laneDwDesc">Latencia: 2h–24h pipeline &bull; Solo alerta pasiva (50/80/100%) &bull; Ciego en Sandboxes</p>
             </div>
@@ -398,8 +398,8 @@
           <div class="lane-row lane-amber">
             <div class="lane-meta">
               <div class="lane-name-row">
-                <strong>Agentforce Observability / STDM (Nativo)</strong>
-                <span class="badge badge-amber" data-i18n="laneTelemetryOnly">SOLO TELEMETRÍA</span>
+                <strong data-i18n="laneStdmTitle">Agentforce Observability / STDM (Native)</strong>
+                <span class="badge badge-amber" data-i18n="laneTelemetryOnly">TELEMETRY ONLY</span>
               </div>
               <p class="lane-tech" data-i18n="laneStdmDesc">Latencia: ~5 min refresh &bull; Trazas de calidad/RAG/latencia &bull; CERO límite financiero duro</p>
             </div>
@@ -412,12 +412,12 @@
             </div>
           </div>
 
-          <!-- Lane 3: C29 Layer 1 -->
+          <!-- Lane 3: MeterWard Layer 1 -->
           <div class="lane-row lane-emerald">
             <div class="lane-meta">
               <div class="lane-name-row">
-                <strong>C29 Capa 1 — SDK / Subflow Guardrail Wrapper</strong>
-                <span class="badge badge-success mono">&lt;50 ms &bull; 0 cr extra</span>
+                <strong data-i18n="laneL1Title">MeterWard Layer 1 — SDK / Subflow Guardrail Wrapper</strong>
+                <span class="badge badge-success mono" data-i18n="laneL1Badge">&lt;50 ms &bull; 0 extra cr</span>
               </div>
               <p class="lane-tech" data-i18n="laneL1Desc">FinOpsGuardrailService.checkBudget() &bull; 3MB Provider Free Platform Cache (local.FinOpsGuard) + fallback Custom Setting</p>
             </div>
@@ -430,12 +430,12 @@
             </div>
           </div>
 
-          <!-- Lane 4: C29 Layer 2 -->
+          <!-- Lane 4: MeterWard Layer 2 -->
           <div class="lane-row lane-brand">
             <div class="lane-meta">
               <div class="lane-name-row">
-                <strong>C29 Capa 2 — Bot Kill-Switch Autónomo</strong>
-                <span class="badge badge-brand mono">~1–3 s &bull; 0 cr extra</span>
+                <strong data-i18n="laneL2Title">MeterWard Layer 2 — Autonomous Bot Kill-Switch</strong>
+                <span class="badge badge-brand mono" data-i18n="laneL2Badge">~1–3 s &bull; 0 extra cr</span>
               </div>
               <p class="lane-tech" data-i18n="laneL2Desc">FinOps_Circuit_Trip__e &rarr; AgentKillSwitchQueueable &rarr; ConnectApi.BotVersionActivation (InActive)</p>
             </div>
@@ -448,12 +448,12 @@
             </div>
           </div>
 
-          <!-- Lane 5: C29 Layer 3 -->
+          <!-- Lane 5: MeterWard Layer 3 -->
           <div class="lane-row lane-indigo">
             <div class="lane-meta">
               <div class="lane-name-row">
-                <strong>C29 Capa 3 — Conciliación Forense Diaria</strong>
-                <span class="badge badge-indigo mono">Diario &bull; 0 cr extra</span>
+                <strong data-i18n="laneL3Title">MeterWard Layer 3 — Daily Forensic Reconciliation</strong>
+                <span class="badge badge-indigo mono" data-i18n="laneL3Badge">Daily &bull; 0 extra cr</span>
               </div>
               <p class="lane-tech" data-i18n="laneL3Desc">DigitalWalletTelemetryService &bull; sfsqlquery sobre TenantEnrichedUsageEvent__dll + computeConsumption</p>
             </div>
@@ -512,7 +512,7 @@
 
           <div class="honesty-box">
             <strong data-i18n="honestyTitle">Nota de Honestidad Técnica (Anti-Humo vs MuleSoft USD 2,000+/mes):</strong>
-            <p data-i18n="honestyBody">El corte &lt;50ms aplica a acciones/Flows envueltos por nuestro SDK Wrapper. Para bots nativos sin wrapper, C29 usa desactivación autónoma por evento en ~1–3s (y ~1–5m vía telemetría billing). A diferencia de MuleSoft Agent Fabric (USD 2,000+/mes, solo tráfico LLM externo vía Omni Gateway), C29 opera 100% dentro de Salesforce cubriendo Flex Credits nativos a 0 créditos adicionales.</p>
+            <p data-i18n="honestyBody">El corte &lt;50ms aplica a acciones/Flows envueltos por nuestro SDK Wrapper. Para bots nativos sin wrapper, MeterWard usa desactivación autónoma por evento en ~1–3s (y ~1–5m vía telemetría billing). A diferencia de MuleSoft Agent Fabric (USD 2,000+/mes, solo tráfico LLM externo vía Omni Gateway), MeterWard opera 100% dentro de Salesforce cubriendo Flex Credits nativos a 0 créditos adicionales.</p>
           </div>
         </div>
 
@@ -636,8 +636,8 @@
                 <small class="mono text-muted" data-i18n="prRateNote">Rate Card 2026 (USD 0.005/cr)</small>
               </div>
               <div class="kpi-box highlight-safe">
-                <span class="kpi-label" data-i18n="prKpiSavings">Ahorro con Remediación C29</span>
-                <strong id="pr-c29-savings" class="kpi-val mono text-success">USD 48,600 /yr</strong>
+                <span class="kpi-label" data-i18n="prKpiSavings">Ahorro con Remediación MeterWard</span>
+                <strong id="pr-meterward-savings" class="kpi-val mono text-success">USD 48,600 /yr</strong>
                 <small class="mono text-muted" data-i18n="prSavingsSub">Pre-filtro + Guardrail Wrapper</small>
               </div>
             </div>
@@ -898,13 +898,16 @@ node sf-credit-leak-scanner.mjs --target-org prod-readonly</pre>
 
         <div id="scanner-pane-apex" class="scanner-pane hidden">
           <div class="code-box">
-            <pre class="mono">// FinOpsLeakInspector.apex — 100% Read-Only (0 DML, 0 Callouts)
-List&lt;BotVersion&gt; activeBots = [
-    SELECT Id, BotDefinition.DeveloperName, Status
-    FROM BotVersion WHERE Status = 'Active' WITH USER_MODE
-];
-System.debug('ACTIVE_BOTS_UNWRAPPED_CHECK=' + activeBots.size());
-// Verifica también Flows Record-Triggered + TenantConsumptionAlert</pre>
+            <pre class="mono">// FinOpsLeakInspector.apex — 100% Read-Only (0 DML, 0 Callouts, safe on all orgs)
+if (Schema.getGlobalDescribe().containsKey('BotVersion')) {
+    List&lt;SObject&gt; activeBots = Database.query(
+        'SELECT Id, Status FROM BotVersion WHERE Status = \'Active\' WITH USER_MODE LIMIT 200'
+    );
+    System.debug('ACTIVE_BOTS_UNWRAPPED_CHECK=' + activeBots.size());
+} else {
+    System.debug('BOTVERSION_NOT_PROVISIONED_IN_ORG');
+}
+// Also inspect Record-Triggered Flows &amp; TenantConsumptionAlert via scripts/FinOpsLeakInspector.apex</pre>
             <div class="code-box-actions">
               <button type="button" id="scanner-btn-copy-apex" class="btn btn-ghost btn-sm" data-i18n="btnCopyApex">Copiar Snippet Apex</button>
             </div>
