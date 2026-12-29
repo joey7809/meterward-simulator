@@ -1,99 +1,229 @@
 /**
- * MeterWard FinOps Guard — Interactive Live Web Simulator (v2.5.0)
+ * MeterWard FinOps Guard — Interactive Illustrative Web Simulator (v2.5.1-rc1)
  * Vanilla ES6 • Zero external dependencies • Strict CSP (connect-src 'none')
- * Calibrated to Salesforce 2026 Official Flex Credits Rate Card:
+ * Calibrated to Public Salesforce 2026 Flex Credits List Rate Card (Illustrative):
  *   USD 500 per 100,000 Flex Credits = USD 0.005 / credit
  *   Standard Action: 20 credits (USD 0.10) | Voice: 30 credits (USD 0.15)
- *   Sandbox: 16 credits (USD 0.08)         | 10x Trap: USD 0.01 (2 cr) -> USD 0.10 (20 cr)
+ *   Sandbox: 16 credits (USD 0.08) against shared production entitlement
+ * All modeled timings, savings, and projections are illustrative assumptions requiring live org benchmarks.
  */
 
 (function () {
   'use strict';
 
   /* ==========================================================================
-     OFFICIAL RATE CARD CONSTANTS (SALESFORCE 2026)
+     ILLUSTRATIVE RATE CARD CONSTANTS (SALESFORCE 2026 PUBLIC LIST)
      ========================================================================== */
   const RATE = Object.freeze({
-    USD_PER_CREDIT: 0.005,        // USD 500 / 100,000 Flex Credits
-    CREDITS_STANDARD: 20,         // USD 0.10 / action
-    CREDITS_VOICE: 30,            // USD 0.15 / spoken turn
-    CREDITS_SANDBOX: 16,          // USD 0.08 / sandbox test action
-    CREDITS_SIMPLE_PROMPT: 2,     // USD 0.01 / legacy or basic prompt step
-    MULESOFT_MONTHLY_USD: 2000,   // USD 2,000/mo baseline Agent Fabric
-    METERWARD_STARTER_ANNUAL_USD: 5090, // USD 499/mo billed annually
-    METERWARD_PRO_ANNUAL_USD: 15000     // USD 1,250/mo billed annually
+    USD_PER_CREDIT: 0.005,        // USD 500 / 100,000 Flex Credits (public list, unverified contract net)
+    CREDITS_STANDARD: 20,         // USD 0.10 / standard action
+    CREDITS_VOICE: 30,            // USD 0.15 / applicable voice action
+    CREDITS_SANDBOX: 16,          // USD 0.08 / sandbox test action (shared pool)
+    CREDITS_SIMPLE_PROMPT: 2,     // USD 0.01 / eligible simple or registered external action baseline
+    MULESOFT_MONTHLY_USD: 2000,   // USD 2,000/mo illustrative Agent Fabric baseline
+    METERWARD_STARTER_ANNUAL_USD: 5090, // USD 5,090/yr Starter prepaid
+    METERWARD_PRO_ANNUAL_USD: 15000     // USD 15,000/yr Pro Suite
   });
 
   /* ==========================================================================
-     BILINGUAL I18N DICTIONARY (ES / EN)
+     CANONICAL SYNTHETIC DEMO SNAPSHOT (1:1 PARITY WITH samples/shared-demo-snapshot.json)
+     ========================================================================== */
+  const CANONICAL_CLI_LINKS = Object.freeze({
+    scriptUrl: 'https://github.com/joey7809/meterward-sfdx-2gp/blob/fix/mw-audit-remediation/scripts/sf-credit-leak-scanner.mjs',
+    licenseUrl: 'https://github.com/joey7809/meterward-sfdx-2gp/blob/fix/mw-audit-remediation/LICENSE-MIT-CLI.txt',
+    snapshotUrl: 'https://github.com/joey7809/meterward-sfdx-2gp/blob/fix/mw-audit-remediation/samples/shared-demo-snapshot.json'
+  });
+
+  const CANONICAL_DEMO_SNAPSHOT = Object.freeze({
+    schemaVersion: '2.5.1',
+    datasetId: 'meterward-synthetic-demo-v2.5.1',
+    toolVersion: '2.5.1',
+    dataClassification: 'SYNTHETIC_DEMO_ILLUSTRATIVE',
+    evidenceBasis: 'SYNTHETIC_DEMO_ILLUSTRATIVE',
+    rateCardStatus: 'ILLUSTRATIVE_LIST_PRICING_UNVERIFIED',
+    estimateDisclaimer: 'ILLUSTRATIVE_LIST_PRICE_ESTIMATE — Not Actual Org Spend',
+    disclaimer: 'SYNTHETIC_DEMO_ILLUSTRATIVE: Deterministic synthetic mid-market diagnostic sample modeled at published Salesforce list rates (USD 500 per 100,000 Flex Credits = USD 0.005/credit). Not live customer org telemetry, not audited billing data, and not contracted net pricing.',
+    rateCard: {
+      packSizeCredits: 100000,
+      packPriceUsd: 500,
+      usdPerCredit: 0.005,
+      standardActionCredits: 20,
+      voiceActionCredits: 30,
+      sandboxActionCredits: 16,
+      registeredExternalSimpleActionCredits: 2,
+      effectiveDate: '2026-11-30',
+      rateCardStatus: 'ILLUSTRATIVE_LIST_PRICING_UNVERIFIED'
+    },
+    inventory: {
+      sourceType: 'Synthetic Mid-Market Demo Snapshot (--demo, SYNTHETIC_DEMO_ILLUSTRATIVE)',
+      targetLabel: 'Acme Cloud Logistics Inc. (SYNTHETIC_DEMO_ILLUSTRATIVE — 480-Seat Sample + Full Sandbox)',
+      orgName: 'Acme Cloud Logistics (Synthetic Demo Sample)',
+      isSandbox: true,
+      filesScanned: 1284,
+      parseableSfFiles: 1284,
+      resourceCoverage: { protected: 0, unprotected: 10, unverified: 0, exemptFramework: 0, testClasses: 0 }
+    },
+    analysis: {
+      status: 'SYNTHETIC_DEMO_ILLUSTRATIVE',
+      evidenceBasis: 'SYNTHETIC_DEMO_ILLUSTRATIVE',
+      rateCardStatus: 'ILLUSTRATIVE_LIST_PRICING_UNVERIFIED',
+      estimateDisclaimer: 'ILLUSTRATIVE_LIST_PRICE_ESTIMATE — Not Actual Org Spend',
+      riskScore: 92,
+      riskTier: 'CRITICAL',
+      estimatedMonthlyCredits: 1611000,
+      estimatedMonthlyLeakUsd: 8055,
+      estimatedAnnualizedWasteUsd: 96660,
+      runawayIncidentP95Usd: 32416,
+      benchmarkPercentile: null,
+      counts: { critical: 3, high: 3, medium: 0, info: 0, pass: 0, notEvaluated: 0 },
+      findings: [
+        {
+          id: 'FIN-001',
+          severity: 'P0 CRITICAL',
+          category: 'Active Agents Without Per-Resource Guardrail',
+          title: '3 active Agentforce BotVersion / GenAiPlannerBundle(s) running with UNPROTECTED guardrail status (0 protected / 3 unprotected)',
+          estimatedMonthlyCredits: 144000,
+          estimatedMonthlyLeakUsd: 720,
+          p95SpikeUsd: 2736
+        },
+        {
+          id: 'FIN-002',
+          severity: 'P0 CRITICAL',
+          category: 'Unfiltered DML-to-AI Fan-Out Risk',
+          title: '4 Flow / Apex Trigger / Async automation(s) flagged for Unfiltered DML-to-AI Fan-Out Risk (Missing Entry Filter / ISCHANGED Guard)',
+          estimatedMonthlyCredits: 580000,
+          estimatedMonthlyLeakUsd: 2900,
+          p95SpikeUsd: 13050
+        },
+        {
+          id: 'FIN-003',
+          severity: 'P0 CRITICAL',
+          category: 'Digital Wallet Alert Coverage',
+          title: 'Zero TenantConsumptionAlert or Digital Wallet threshold Flows detected in org telemetry',
+          estimatedMonthlyCredits: 160000,
+          estimatedMonthlyLeakUsd: 800,
+          p95SpikeUsd: 4000
+        },
+        {
+          id: 'FIN-004',
+          severity: 'P1 HIGH',
+          category: 'Data 360 Idle & High-Frequency Schedules',
+          title: '2 Data Stream(s) / Calculated Insight(s) running aggressive Full-Refresh or hourly schedules',
+          estimatedMonthlyCredits: 420000,
+          estimatedMonthlyLeakUsd: 2100,
+          p95SpikeUsd: 7350
+        },
+        {
+          id: 'FIN-005',
+          severity: 'P1 HIGH',
+          category: 'Forensic Billing & Telemetry Gap',
+          title: 'TenantEnrichedUsageEvent__dll is NOT mapped to a Data Space in org telemetry',
+          estimatedMonthlyCredits: 75000,
+          estimatedMonthlyLeakUsd: 375,
+          p95SpikeUsd: 1800
+        },
+        {
+          id: 'FIN-006',
+          severity: 'P1 HIGH',
+          category: 'Sandbox Shared-Pool Exposure',
+          title: 'Sandbox Agentforce execution consumes 16 Flex Credits (USD 0.08 list)/action against shared tenant entitlement',
+          estimatedMonthlyCredits: 232000,
+          estimatedMonthlyLeakUsd: 1160,
+          p95SpikeUsd: 3480
+        }
+      ]
+    }
+  });
+
+  /* ==========================================================================
+     BILINGUAL I18N DICTIONARY (ES / EN — HONEST MW-24 / MW-27 ALIGNED)
      ========================================================================== */
   const I18N = {
     es: {
-      trustBadge: '100% Nativo en Salesforce 2GP • 0 Bytes Salen de tu Org • Sin Bloqueo SOC 2',
-      rateCardLabel: 'Tarifario 2026:',
+      skipToMain: 'Saltar al contenido principal',
+      trustBadge: 'Núcleo Zero-Egress (0 Callouts HTTP Salientes en Apex/LWC; Alcance AppExchange Security Review Pendiente)',
+      rateCardLabel: 'Tarifario Lista 2026 (Ilustrativo):',
       rateCardDetails: 'USD 500 / 100k cr (USD 0.005) • 20 cr = USD 0.10 • Voz 30 cr = USD 0.15 • Sandbox 16 cr',
-      brandSubtitle: 'Firewall FinOps Independiente para Agentforce y Data 360, Gate CI/CD Pre-Deploy y Auditor de Facturas',
+      brandSubtitle: 'Guardrails FinOps Independientes para Agentforce y Data 360, Diff CI/CD Pre-Deploy y Revisión de Variaciones',
       ctaGuidedTour: 'Tour Ejecutivo 60s',
-      ctaScannerBtn: 'Escáner de Fugas 60s (MIT)',
+      ctaScannerBtn: 'Muestra Canónica y CLI (MIT)',
       tab1Title: 'Bill-Shock y Bucle Runaway',
       tab2Title: 'Lab Circuit-Breaker 3 Capas',
       tab3Title: 'CI/CD Credit-Diff y Sandbox',
-      tab4Title: 'Chargeback CFO y Disputas',
+      tab4Title: 'Reparto CFO y Variaciones',
       tab5Title: 'ROI CFO y Competencia',
       roiTag: 'ROI',
-      liveTag: 'EN VIVO',
+      liveTag: 'MODELO',
       tourNext: 'Siguiente Paso ->',
       tourFinish: 'Finalizar Tour',
       tourStop: 'Salir del Tour',
-      valPill1Num: '3 min',
-      valPill1: 'Configuración • Subflow Preconstruido • Sin MuleSoft',
-      valPill2: 'Tope Duro • 0 Flex Credits Extra',
-      valPill3: 'Visibilidad Sandbox Ciega',
-      valPill4Num: '<30 días',
-      valPill4: 'Retorno CFO Típico',
-      sfToastTitle: 'Alerta Nativa de Salesforce Enviada',
-      sfToastMsg: '🔔 Notificación Campana Salesforce + Correo Admin enviados vía Messaging.CustomNotification — 0 callouts HTTP, exento BYO-DAST',
+      valPill1Num: 'Configuración Guiada',
+      valPill1: 'Subflow Preconstruido • Observe-Only por Defecto • Sin MuleSoft',
+      valPill2Num: 'Núcleo Zero-Egress',
+      valPill2: '0 Callouts HTTP Salientes en Apex/LWC (Revisión AppExchange Pendiente)',
+      valPill3: 'Pool Compartido de Producción Sin Sub-Cuotas Nativas de Sandbox',
+      valPill4Num: 'Modelo Ilustrativo',
+      valPill4: 'Solo Supuestos Modelados • Requiere Benchmark en Org Real',
+      sfToastTitle: 'Alerta Nativa de Salesforce Simulada',
+      sfToastMsg: 'Notificación Campana Salesforce + Correo Admin vía Messaging.CustomNotification — Núcleo Zero-Egress (0 callouts HTTP en Apex/LWC; alcance AppExchange Security Review pendiente)',
       sfToastDismissAria: 'Cerrar alerta nativa de Salesforce',
 
-      archTitle: 'Destacados de Arquitectura Salesforce 2GP Zero-Touch v2.5.0',
-      archSub: 'Diseñado para activación administrativa en 3 minutos, cero código Apex repetitivo y 100% exención BYO-DAST en AppExchange (0 callouts HTTP).',
-      arch1Title: 'Subflow Preconstruido Arrastrar y Soltar',
-      arch1Desc: 'Arrastra directamente en Flow Builder para activar protección presupuestal Capa 1 en <50 ms — sin programar wrappers Apex.',
-      arch2Title: 'Configuración Automática Post-Instalación',
-      arch2Desc: 'Inicializa automáticamente presupuestos seguros en modo Observe-Only, partición Platform Cache, retención nocturna y pestaña Lightning al instalar el paquete.',
-      arch3Title: 'Alertas Nativas Campana y Correo (Zero-Egress)',
-      arch3Desc: 'Notificación instantánea en Campana Lightning de Salesforce + Correo Admin vía FinOpsAlertDispatcher con 0 callouts HTTP (exento BYO-DAST).',
-      arch4Title: 'Watchdog Zero-Touch Cada 15 Minutos',
-      arch4Desc: 'Detecta incluso agentes sin wrapper cuyo Flow olvidó checkBudget(), disparando Capa 2 en modo Armado o alertando en modo Observe-Only.',
+      simOutputBadge: 'SALIDA DE SIMULACIÓN ILUSTRATIVA',
+      cfoIllustrativeNote: 'Solo supuestos modelados — CSV de reparto estimado (validar esquema y BillingPeriodEnd antes de importar en ERP/FOCUS) y variaciones ilustrativas que requieren revisión contractual humana.',
 
-      roiHeading: 'Caso de Negocio CFO, Calculadora de Retorno y Comparativa Competitiva',
-      roiSubheading: 'Cuantifica el ahorro anual exacto, el riesgo evitado y los días de retorno para tu org Salesforce — y exporta un Memo de Aprobación CFO/Junta en 1 clic.',
-      roiExportMemo: 'Exportar Memo Aprobación CFO (PDF)',
+      archTitle: 'Destacados de Arquitectura Salesforce 2GP v2.5.1-rc1',
+      archSub: 'Configuración Guiada + Subflow Preconstruido con valores seguros Observe-Only y Núcleo Zero-Egress (0 Callouts HTTP Salientes en Apex/LWC; Alcance AppExchange Security Review Pendiente).',
+      arch1Title: 'Subflow Preconstruido Arrastrar y Soltar',
+      arch1Desc: 'Arrastra en Flow Builder para control presupuestal Capa 1 (los tiempos de Platform Cache son Supuestos de Escenario Modelados que requieren benchmark en org real).',
+      arch2Title: 'Configuración Guiada + Valores Post-Instalación',
+      arch2Desc: 'Inicializa valores seguros Observe-Only y retención nocturna al instalar; luego el administrador vincula políticas y umbrales con Configuración Guiada.',
+      arch3Title: 'Alertas Nativas Campana y Correo (Núcleo Zero-Egress)',
+      arch3Desc: 'Envía Campana Lightning + Correo Admin vía FinOpsAlertDispatcher con 0 callouts HTTP salientes en Apex/LWC (alcance AppExchange Security Review pendiente).',
+      arch4Title: 'Cadencia Programada de Watchdog Cada 15 Min',
+      arch4Desc: 'Consulta cada 15 minutos agentes sin wrapper (cadencia cron, NO latencia garantizada — acotada por el rezago de telemetría de Digital Wallet / DLO).',
+
+      roiHeading: 'Modelo de Sensibilidad CFO, Calculadora ROI Honesta y Comparativa Competitiva',
+      roiSubheading: 'Evalúa con transparencia escenarios de ROI positivo y negativo — incluyendo ahorro marginal USD 0 en créditos prepagos sin usar y factor de solapamiento (excluye esfuerzo de implementación).',
+      roiExportMemo: 'Exportar Memo CFO Ilustrativo (PDF)',
       roiInputsTitle: 'Perfil de Tu Org Salesforce',
       roiLblActions: 'Acciones Agentforce / Mes (Prod)',
-      roiLblSandbox: 'Proporción Sandbox QA (16 cr, ciego en DW)',
+      roiLblSandbox: 'Proporción Sandbox QA (16 cr, Pool Compartido)',
       roiLblVoice: 'Proporción Acciones Voz (30 cr vs 20 cr)',
       roiLblIncidents: 'Incidentes Runaway Evitados / Año',
-      roiInc0: '0 — Solo Ahorro Operativo',
-      roiInc1: '1 Bucle / año (USD 28k P95)',
-      roiInc2: '2 Bucles Mayores / año',
+      roiInc0: '0 — Solo Reducción Operativa',
+      roiInc1: '1 Bucle / año (Riesgo de Estrés Modelado)',
+      roiInc2: '2 Bucles Mayores / año (Riesgo de Estrés)',
       roiLblTier: 'Plan MeterWard',
       roiTierStarter: 'Starter — USD 5,090 / año',
       roiTierPro: 'Pro Suite — USD 15,000 / año',
-      roiTierSi: 'SI 5 Orgs — USD 42,000 / año',
-      roiKpiMultiple: 'Retorno Neto Anual (ROI)',
-      roiKpiPayback: 'Período de Retorno (Payback)',
-      roiKpiDirect: 'Ahorro Operativo Directo (-18%)',
-      roiKpiTotal: 'Valor Total Protegido / Año',
+      roiTierSi1: 'SI Partner (1 Org Cliente) — USD 5,400 / año',
+      roiTierSi: 'SI Pod 5 Orgs — USD 42,000 / año',
+      roiLblSpendBasis: 'Exposición de Gasto Marginal en Efectivo',
+      roiSpendMarginal: '100% Gasto Marginal / Overage en Efectivo',
+      roiSpendPartial: '50% Marginal en Efectivo / 50% Pool Prepago',
+      roiSpendPrepaid: '0% Marginal (Créditos Prepagos Sin Usar = USD 0 Ahorro)',
+      roiLblWastePct: 'Reducción Operativa Modelada',
+      roiLblRealization: 'Factor de Solapamiento / Realización',
+      roiIncWasteToggle: 'Incluir Ahorro Operativo Modelado',
+      roiIncWasteSub: 'Desactiva para evaluar protección ante incidentes por separado',
+      roiIncRiskToggle: 'Incluir Riesgo de Incidentes Evitados',
+      roiIncRiskSub: 'Desactiva para evaluar solo reducción de gasto operativo',
+      roiKpiNetValue: 'Valor Neto Anual',
+      roiNetSub: 'Beneficio Bruto − Licencia Anual',
+      roiKpiNetPct: 'ROI Neto Anual (%)',
+      roiKpiPayback: 'Recuperación de Licencia',
+      roiKpiGross: 'Beneficio Bruto Anual Modelado',
+      roiBreakdownTitle: 'Desglose Transparente del ROI Modelado (Excluye Implementación)',
+      roiBreakdownSub: 'Distingue claramente Beneficio Bruto / Licencia vs ROI Neto Anual, y modela explícitamente créditos prepagos sin usar y solapamiento.',
       compTitle: 'Benchmark Competitivo Independiente (Comparativa Honesta)',
-      compSub: 'Por qué VPs de Salesforce, Arquitectos y SIs Boutique eligen MeterWard en lugar de alertas pasivas o pagar USD 24,000+/año por MuleSoft.',
+      compSub: 'Comparación transparente entre MeterWard 2GP, Digital Wallet nativo, MuleSoft Agent Fabric y scripts internos.',
       compColCap: 'Capacidad FinOps',
       compColDiy: 'Flows / Scripts DIY',
 
-      simHeading: 'Simulador de Bill-Shock y Bucle Runaway (En Vivo)',
-      simSubheading: 'Compara en tiempo real cómo Salesforce Digital Wallet factura overages en mora sin freno duro vs. el Circuit-Breaker 2GP de MeterWard deteniendo la fuga automáticamente.',
-      presetsLabel: 'Escenarios reales:',
-      presetCxi: 'Incidente Real r/salesforce CXI (6.2M cr)',
+      simHeading: 'Simulador de Bill-Shock y Bucle Runaway (Escenario Modelado)',
+      simSubheading: 'Compara bajo supuestos transparentes cómo Salesforce Digital Wallet factura overages en mora sin tope duro vs. un tope modelado en MeterWard 2GP (requiere benchmark en org real).',
+      presetsLabel: 'Escenarios ilustrativos:',
+      presetCxi: 'Escenario Estrés CXI (6.2M cr)',
       presetPrompt: 'Bucle Nocturno Prompt Builder',
       presetMidmarket: 'Flota Mid-Market (6 Agentes)',
       btnPlay: 'Iniciar Simulación',
@@ -103,118 +233,129 @@
       simWindow: 'Ventana Operativa (72h):',
       loopIdle: 'Tráfico Normal',
       loopActive: 'BUCLE RUNAWAY ACTIVO',
-      simParamsTitle: 'Parámetros de la Org Salesforce',
+      simParamsTitle: 'Parámetros Modelados de la Org',
       lblAgents: 'Agentes Agentforce Activos',
       lblActionsHr: 'Acciones Base / Hora',
       lblVoiceMix: 'Mix Voz (30 cr vs 20 cr Std)',
-      lblSandboxMix: 'Tráfico Sandbox QA (16 cr, ciego en DW)',
+      lblSandboxMix: 'Tráfico Sandbox QA (16 cr, Pool Compartido)',
       lblPool: 'Pool Prepago Mensual (Flex Credits)',
       lblHardCap: 'Tope Duro MeterWard (Hard Cap 72h)',
-      lblTrap10x: 'Trampa 10x Flow / Trigger Activa',
-      lblTrap10xSub: 'Escala pasos USD 0.01 (2 cr) -> USD 0.10 (20 cr) en cascada',
+      lblInflight: 'Ventana de Lote en Vuelo (Modelo de Exceso)',
+      optInflight0: '0 cr — Tope Exacto en Umbral (USD 0 exceso)',
+      optInflight2000: '2,000 cr — Lote Asíncrono Modelado (USD 10)',
+      optInflight10000: '10,000 cr — Alta Concurrencia Modelada (USD 50)',
+      lblTrap10x: 'Multiplicador Fan-Out DML-a-IA Sin Filtro',
+      lblTrap10xSub: 'Aplica factor explícito 2.0x durante bucles si los Flows/Triggers carecen de filtros de entrada',
       unguardedEyebrow: 'ORG SIN FINOPS GUARD',
       unguardedTitle: 'Digital Wallet Pasivo',
       guardedEyebrow: 'ORG CON METERWARD FINOPS GUARD (2GP)',
-      guardedTitle: 'Circuit-Breaker Activo',
+      guardedTitle: 'Circuit-Breaker Modelado',
       kpiCreditsBurned: 'Flex Credits Quemados',
       kpiTotalCost: 'Costo Acumulado',
       kpiOverage: 'Overage en Mora (Sin Tope Duro):',
-      kpiSandboxBlind: 'Gasto Sandbox Ciego (16 cr):',
-      kpiCreditsCapped: 'Flex Credits (Con Freno)',
-      kpiGuardedCost: 'Costo Protegido',
-      kpiLiveSaved: 'Ahorro en Vivo vs Bill-Shock:',
-      zeroExtraCr: '0 Flex Credits extra usados por MeterWard',
+      kpiSandboxBlind: 'Gasto Sandbox en Pool Compartido (16 cr):',
+      kpiCreditsCapped: 'Flex Credits (Con Tope)',
+      kpiGuardedCost: 'Gasto Protegido Modelado',
+      kpiLiveSaved: 'Ahorro Modelado vs Bill-Shock:',
+      zeroExtraCr: 'Sin invocaciones Agentforce en núcleo guardrail (Supuesto Modelado)',
       chartBurnTitle: 'Curva de Burn Rate Acumulado (USD y Flex Credits — 72 Horas)',
-      chartBurnSub: 'Pasa el cursor sobre la gráfica para inspeccionar cada hora exacta y el punto de disparo del Circuit-Breaker.',
+      chartBurnSub: 'Pasa el cursor sobre la gráfica para inspeccionar cada hora y el punto exacto de corte modelado.',
       legUnguarded: 'Sin FinOps Guard',
       legGuarded: 'Con MeterWard Guard',
       legPool: 'Pool Prepago',
       legCap: 'Tope Duro MeterWard',
 
-      labHeading: 'Lab de Latencia Circuit-Breaker 3 Capas (Arquitectura Honesta)',
-      labSubheading: 'Sin promesas falsas de "<1s universal". Inyecta un pico real de tráfico y compara las latencias verificadas en Salesforce: Digital Wallet (horas) vs STDM (minutos) vs MeterWard Capas 1, 2, Watchdog Zero-Touch 15m y Alertas Nativas (0 Flex Credits extra).',
+      labHeading: 'Lab de Modelado Circuit-Breaker 3 Capas (Supuestos de Escenario)',
+      labSubheading: 'Solo modelado de estrés — NO mediciones en org real. Compara límites arquitectónicos entre Digital Wallet, STDM, Flows con wrapper y la cadencia cron de 15 min del Watchdog (Requiere Benchmark en Org Real).',
       labScenCustom: 'Tormenta Flow / Invocable Custom',
       labScenNative: 'Bucle Bot Nativo Sin Wrapper',
-      labScenWatchdog: 'Agente Sin Wrapper (Watchdog Zero-Touch 15m)',
-      labScenCascade: 'Cascada Bulk Data Loader + 10x',
+      labScenWatchdog: 'Agente Sin Wrapper (Cadencia Watchdog 15m)',
+      labScenCascade: 'Cascada Bulk Data Loader + Fan-Out DML',
       labPolicyMode: 'Modo de Ejecución',
       labModeArmed: 'Armado (Corte Auto)',
       labModeObserve: 'Observe-Only (Alerta)',
       labSpikeRate: 'Intensidad del Pico (Acciones / seg)',
       labActionCost: 'Tipo de Acción Impactada',
+      labTelemetryLag: 'Latencia de Telemetría (Rezago Digital Wallet)',
+      optLag15m: '15m (Cadencia Cron / Telemetría Local — 900s)',
+      optLag1h: '1h (Rezago Digital Wallet — 3,600s)',
+      optLag2h: '2h (Rezago Digital Wallet — 7,200s)',
+      optLag3h: '3h (Rezago Pico Digital Wallet — 10,800s)',
       optStd: 'Agentforce Estándar (20 cr = USD 0.10)',
       optVoice: 'Agentforce Voz (30 cr = USD 0.15)',
-      optTrap: 'Trampa 10x Flow/Trigger (20 cr escalados)',
+      optTrap: 'Fan-Out DML-a-IA Sin Filtro (20 cr/acción)',
       btnInjectSpike: 'Inyectar Pico de Tráfico',
-      labBannerTitle: 'Listo para inyectar pico:',
-      labBannerIdle: 'Presiona "Inyectar Pico de Tráfico" para ver exactamente cuántos créditos se fugan antes de cada mecanismo de control.',
-      labRaceTitle: 'Carrera de Detección y Freno — 5 Capas Comparadas',
-      labScaleNote: 'Escala temporal logarítmica (ms -> seg -> min -> horas)',
+      labBannerTitle: 'Listo para modelar estrés:',
+      labBannerIdle: 'Pulsa "Inyectar Pico de Tráfico" para comparar exposición modelada en las 5 capas. Todos los tiempos son Supuestos de Escenario Modelados (Requieren Benchmark en Org Real); 15m es la cadencia cron del Watchdog, NO latencia garantizada.',
+      labRaceTitle: 'Límites Modelados de Detección y Corte — 5 Capas Comparadas',
+      labScaleNote: 'Supuestos de Escenario Modelados (Requiere Benchmark en Org Real)',
       laneDwTitle: 'Salesforce Digital Wallet (Nativo)',
       laneStdmTitle: 'Agentforce Observability / STDM (Nativo)',
       laneL1Title: 'MeterWard Capa 1 — Wrapper SDK / Subflow Guardrail',
-      laneL1Badge: '<50 ms • 0 cr extra',
-      laneL2Title: 'MeterWard Capa 2 — Bot Kill-Switch Autónomo + Watchdog 15m',
-      laneL2Badge: '~1–3 s / 15m • 0 cr extra',
-      laneL3Title: 'MeterWard Capa 3 — Conciliación Forense Diaria',
-      laneL3Badge: 'Diario • 0 cr extra',
+      laneL1Badge: 'Supuesto Inline (Req. Benchmark)',
+      laneL2Title: 'MeterWard Capa 2 — Kill-Switch Asíncrono + Cron Watchdog 15m',
+      laneL2Badge: 'Async + Cron 15m (Acotado por Lag)',
+      laneL3Title: 'MeterWard Capa 3 — Conciliación Programada',
+      laneL3Badge: 'Programado • Aplican Límites Org',
       laneNoHardStop: 'SIN TOPE DURO',
       laneTelemetryOnly: 'SOLO TELEMETRÍA',
-      laneDwDesc: 'Latencia: 2h–24h pipeline • Solo alerta pasiva (50/80/100%) • Ciego en Sandboxes',
-      laneStdmDesc: 'Latencia: ~5 min refresh • Trazas de calidad/RAG/latencia • CERO límite financiero duro',
-      laneL1Desc: 'MeterWard_Budget_Check_Subflow / FinOpsGuardrailService.checkBudget() • Platform Cache gratuito 3MB (local.FinOpsGuard)',
-      laneL2Desc: 'FinOpsAnomalyWatchdogScheduler (Watchdog 15m) -> FinOps_Circuit_Trip__e -> AgentKillSwitchQueueable -> BotVersionActivation (InActive)',
-      laneL3Desc: 'DigitalWalletTelemetryService • sfsqlquery sobre TenantEnrichedUsageEvent__dll + computeConsumption',
-      pipeTitle: 'Flujo de Ejecución On-Platform 2GP (Sin Callouts Externos)',
+      laneDwDesc: 'Rezago telemetría: pipeline multi-hora • Solo alerta pasiva (50/80/100%) • Pool compartido de producción sin sub-cuotas nativas de Sandbox',
+      laneStdmDesc: 'Supuesto de refresco ~5 min • Trazas de calidad/RAG/latencia • Sin límite financiero duro',
+      laneL1Desc: 'MeterWard_Budget_Check_Subflow / FinOpsGuardrailService.checkBudget() • Platform Cache (local.FinOpsGuard) • Supuesto de Escenario Modelado (Requiere Benchmark en Org Real)',
+      laneL2Desc: 'FinOpsAnomalyWatchdogScheduler (cadencia cron 15m, NO latencia garantizada) -> FinOps_Circuit_Trip__e -> AgentKillSwitchQueueable -> BotVersionActivation (InActive)',
+      laneL3Desc: 'DigitalWalletTelemetryService • Consulta de uso sobre TenantEnrichedUsageEvent__dll + batch de conciliación',
+      pipeTitle: 'Flujo On-Platform 2GP (0 Callouts HTTP Salientes en el Núcleo)',
+      pipeNode1: 'Cache.Org.get(\'local.FinOpsGuard\') — Supuesto de Escenario Modelado (Requiere Benchmark en Org Real)',
       pipeNode2: 'Agregación async sin UNABLE_TO_LOCK_ROW',
       pipeNode3: 'Disparo desacoplado sin MIXED_DML_OPERATION',
+      pipeNode4: 'BotVersionActivationStatus.InActive (Queueable Asíncrono — Supuesto Modelado, Requiere Benchmark en Org Real)',
       pipeNode5Title: 'FinOpsAlertDispatcher + Auditoría + Capa 3',
-      honestyTitle: 'Nota de Honestidad Técnica (Anti-Humo vs MuleSoft USD 2,000+/mes):',
-      honestyBody: 'El corte <50ms aplica a Flows/Apex protegidos con MeterWard_Budget_Check_Subflow o nuestro SDK Guardrail. Incluso si un desarrollador olvida Capa 1 en un agente, FinOpsAnomalyWatchdogScheduler detecta anomalías sin wrapper cada 15 minutos, disparando Capa 2 en modo Armado (o enviando Campana Salesforce + Correo Admin en modo Observe-Only) — 0 callouts HTTP, exento BYO-DAST.',
-      traceTitle: 'Consola de Traza Milisegundo a Milisegundo',
+      honestyTitle: 'Nota de Honestidad Técnica (Supuestos Modelados y Límites de Rezago):',
+      honestyBody: 'El corte inline aplica SOLO a Flows/Apex envueltos con MeterWard_Budget_Check_Subflow o checkBudget() (los tiempos son Supuestos de Escenario Modelados que requieren benchmark en org real). Para agentes sin wrapper, 15 minutos es la cadencia cron de FinOpsAnomalyWatchdogScheduler — NO latencia garantizada; la exposición previa a actuar depende del rezago de telemetría Digital Wallet / DLO (ej. 2h a 60 acciones/s × 20 cr × USD 0.005 = USD 43,200 en escenario de estrés, no un tope garantizado). Núcleo Zero-Egress (0 Callouts HTTP Salientes en Apex/LWC; Alcance AppExchange Security Review Pendiente).',
+      traceTitle: 'Registro de Traza Modelada (Ilustrativo)',
 
       cicdHeading: 'Estimador CI/CD Credit-Diff y Sandbox Pre-Deploy',
-      cicdSubheading: 'Foso #1 Anti-Sherlocking: Digital Wallet es 100% ciego en Sandboxes (que sí queman 16 Flex Credits/acción). Bloquea PRs con trampas 10x y bucles Queueable antes de llegar a producción.',
-      pr418Chip: 'PR #418 (Trampa Flow 10x)',
+      cicdSubheading: 'Análisis estático previo al despliegue para Flows, Triggers y Apex. Los Sandboxes consumen 16 Flex Credits/acción del pool compartido de producción sin sub-cuotas nativas en Digital Wallet.',
+      pr418Chip: 'PR #418 (Fan-Out DML Sin Filtro)',
       pr422Chip: 'PR #422 (Bucle Queueable)',
       pr431Chip: 'PR #431 (Data 360 Ocioso)',
       pr439Chip: 'PR #439 (Protegido PASS)',
       prCustomChip: 'PR Personalizado',
-      prParamsTitle: 'Parámetros del Pull Request (What-If en Vivo)',
+      prParamsTitle: 'Parámetros del Pull Request (What-If Modelado)',
       prInvocations: 'Invocaciones Estimadas / Mes (Prod)',
       prSandboxRuns: 'Ejecuciones QA en Sandbox / Mes (16 cr)',
       prActionType: 'Tipo de Acción Base en PR',
-      prOptPrompt: 'Prompt / Flow Simple (2 cr = USD 0.01)',
+      prOptPrompt: 'Prompt / Acción Simple Elegible (2 cr = USD 0.01)',
       prOptStd: 'Acción Estándar Agentforce (20 cr = USD 0.10)',
       prOptVoice: 'Turno Voz Agentforce (30 cr = USD 0.15)',
-      prTrapToggle: 'Trampa 10x Flow/Trigger Detectada',
-      prTrapSub: 'Escala automatización USD 0.01 -> USD 0.10 sin filtro ISCHANGED()',
+      prTrapToggle: 'Riesgo Fan-Out DML-a-IA Sin Filtro',
+      prTrapSub: 'Automatización disparada por registro invoca acciones IA sin filtro ISCHANGED() / entrada',
       prLoopToggle: 'Riesgo de Bucle Queueable / Recursión',
       prLoopSub: 'Re-encolado sin tope o bucle en Flow sobre Prompt Builder',
       prWrappedToggle: 'Envuelto con FinOpsGuardrailService',
-      prWrappedSub: 'Incluye checkBudget() (<50ms) + filtro determinista',
+      prWrappedSub: 'Incluye checkBudget() (Supuesto Modelado — Req. Benchmark) + pre-filtro determinista',
       prKpiProd: 'Costo Mensual Prod (20/30 cr)',
       prKpiSandbox: 'Costo Mensual Sandbox (16 cr)',
       prKpiAnnual: 'Impacto Anual Combinado',
-      prRateNote: 'Tarifario 2026 (USD 0.005/cr)',
-      prKpiSavings: 'Ahorro con Remediación MeterWard',
+      prRateNote: 'Tarifario Lista 2026 (USD 0.005/cr)',
+      prKpiSavings: 'Ahorro Modelado con Remediación',
       prSavingsSub: 'Pre-filtro + Wrapper Guardrail',
       prFindingsTitle: 'Hallazgos del Motor Estático (cicd-credit-diff.mjs)',
       prDiffTitle: 'Remediación Exacta Recomendada (Diff)',
       prBotTitle: 'Vista Previa del Comentario Automático en GitHub / Gearset / Copado',
       btnCopyMd: 'Copiar Markdown PR',
 
-      cfoHeading: 'Chargeback CFO, Optimizador Contractual y Paquete de Disputa',
-      cfoSubheading: 'Prorrateo real por centro de costos ERP/FOCUS, comparador independiente Flex vs Profile Pricing vs AELA vs MuleSoft, detector de anomalías de facturación (patrón Mar–Jul 2026) y exportación contable/forense 1-clic.',
-      btnExportCsv: 'Descargar CSV Contable',
-      btnExportDisputeCsv: 'CSV Evidencia Disputa',
-      btnPrintReport: 'Reporte Forense PDF / Imprimir',
-      cfoKpiCr: 'Consumo Mensual Total',
-      cfoKpiMo: 'Gasto Mensual (Tarifario)',
+      cfoHeading: 'Reparto Estimado CFO, Sensibilidad Contractual y Revisión de Variaciones',
+      cfoSubheading: 'CSV de reparto estimado por centro de costos (validar esquema y BillingPeriodEnd antes de importar en ERP/FOCUS), sensibilidad contractual, variaciones ilustrativas pendientes de revisión y vistas imprimibles.',
+      btnExportCsv: 'Descargar CSV de Reparto Estimado',
+      btnExportDisputeCsv: 'CSV de Variaciones Potenciales',
+      btnPrintReport: 'Vista Imprimible de Variaciones (PDF)',
+      cfoKpiCr: 'Consumo Mensual Total (Modelo)',
+      cfoKpiMo: 'Gasto Mensual (Tarifario Lista)',
       cfoKpiYr: 'Run-Rate Anual Proyectado',
       cfoKpiOver: 'Departamentos Sobre Presupuesto',
-      cfoMatrixTitle: 'Matriz Editable de Chargeback por Departamento (ERP / NetSuite / SAP / FOCUS)',
-      cfoMatrixSub: 'Edita volúmenes de acciones Estándar (20 cr), Voz (30 cr), Sandbox (16 cr) o Presupuestos y observa el recálculo instantáneo en toda la suite.',
+      cfoMatrixTitle: 'Matriz Editable de Reparto Estimado por Departamento (CSV — Validar Antes de ERP)',
+      cfoMatrixSub: 'Edita volúmenes Estándar (20 cr), Voz (30 cr), Sandbox (16 cr) o Presupuestos para recalcular asignaciones y exportaciones modeladas.',
       btnResetDefaults: 'Restaurar Valores',
       thDept: 'Departamento / BU',
       thGl: 'Código GL',
@@ -225,8 +366,8 @@
       thTotCr: 'Flex Credits',
       thTotUsd: 'Costo/Mes (USD)',
       thVar: 'Desviación',
-      optTitle: 'Optimizador Contractual en Vivo (4 Modelos Salesforce 2026)',
-      optSub: 'Compara tu demanda real anual contra Flex Credits PayGo, Profile/Seat Pricing, AELA y MuleSoft Agent Fabric (USD 2,000+/mes).',
+      optTitle: 'Sensibilidad Contractual en Vivo (4 Modelos Salesforce 2026)',
+      optSub: 'Compara demanda anualizada modelada entre Flex Credits PayGo, Profile/Seat Pricing, AELA y MuleSoft Agent Fabric (tarifas ilustrativas).',
       optSeats: 'Usuarios / Asientos Agentforce',
       optDiscount: 'Descuento Order Form (%)',
       optSeatTier: 'Tarifa Profile / Seat Pricing',
@@ -236,108 +377,130 @@
       optAelaFloor: 'Compromiso Mínimo AELA',
       optAela250: 'Mid-Market AELA (USD 250,000 / año)',
       optAela500: 'Enterprise AELA (USD 500,000 / año)',
-      anomTitle: 'Detector Forense de Anomalías de Facturación (Patrón Regresión Mar–Jul 2026)',
-      anomSub: 'Cruce independiente entre telemetría verificada (TenantEnrichedUsageEvent__dll) y líneas facturadas en Salesforce Order Form. Selecciona hallazgos para tu Paquete de Disputa.',
-      disputeRecoverable: 'Reclamo Recuperable Seleccionado:',
+      anomTitle: 'Revisor Ilustrativo de Posibles Variaciones de Facturación (Muestra)',
+      anomSub: 'Cruce ilustrativo entre telemetría de muestra y líneas facturadas. El uso conjunto de CXI y Agentforce NO prueba doble cobro — requiere conciliación contractual y aprobación humana.',
+      disputeRecoverable: 'Posible Variación Seleccionada (Pendiente de Revisión):',
       thSel: 'Sel',
       thPeriod: 'Período',
-      thCategory: 'Categoría / Hallazgo Forense',
-      thVerified: 'Verificado (cr)',
-      thBilled: 'Facturado (cr)',
-      thDeltaUsd: 'Sobrecargo (USD)',
-      thSeverity: 'Severidad',
-      anomChartTitle: 'Telemetría Verificada vs Factura Salesforce (Mar–Jul 2026)',
+      thCategory: 'Posible Variación Ilustrativa / Categoría',
+      thVerified: 'Uso Muestra (cr)',
+      thBilled: 'Facturado Muestra (cr)',
+      thDeltaUsd: 'Posible Diferencia (USD)',
+      thSeverity: 'Revisión',
+      anomChartTitle: 'Uso Muestra vs Factura Ilustrativa (Mar–Jul 2026)',
 
-      footerTrust: 'Arquitectura Zero-Egress: Cero Remote Site Settings • Cero Named Credentials salientes • Cero almacenamiento externo • Herencia total SOC 2 / ISO 27001 / Salesforce Shield.',
-      footerDisclaimer: 'Simulador interactivo calibrado al Tarifario público Salesforce 2026 (USD 500 por 100,000 Flex Credits). Ejecución 100% local en navegador (CSP connect-src: none).',
+      footerTrust: 'Núcleo Zero-Egress: 0 Remote Site Settings • 0 Named Credentials Salientes • 0 Callouts HTTP Salientes en Apex/LWC (Alcance AppExchange Security Review Pendiente).',
+      footerDisclaimer: 'Simulador interactivo ilustrativo calibrado al tarifario público 2026 de Salesforce (USD 500 por 100,000 Flex Credits). Solo supuestos modelados — ejecución 100% local en navegador (CSP connect-src: none).',
       footerLegal: 'MeterWard — una división de Clock & Comet Studio LLC. Software independiente diseñado para Salesforce; no afiliado, patrocinado ni respaldado por Salesforce, Inc.',
-      footerCtaTitle: '¿Quieres auditar tu propia org en 60 segundos a costo USD 0?',
-      footerCtaSub: 'Ejecuta localmente nuestro escáner Open-Source MIT (solo lectura, cero acceso externo).',
-      footerCtaBtn: 'Abrir Escáner de Fugas 60s',
-      scanBadge: 'MIT OPEN-SOURCE • ZERO-EGRESS • USD 0',
-      scanModalTitle: 'Escáner Open-Source de Fugas de Créditos (60s)',
-      scanModalIntro: 'Audita cualquier org Salesforce o repositorio SFDX sin dar credenciales a terceros. Detecta agentes sin guardrail, trampas 10x en Flows/Triggers, alertas Digital Wallet apagadas y Data Streams ociosos.',
+      footerCtaTitle: 'Inspecciona la muestra sintética canónica o ejecuta el CLI MIT localmente (USD 0)',
+      footerCtaSub: 'Escáner Node.js local de solo lectura con licencia MIT completa y conjunto de muestra versionado.',
+      footerCtaBtn: 'Abrir Muestra Canónica y CLI',
+      scanBadge: 'CLI MIT v2.5.1 • MUESTRA SINTÉTICA ILUSTRATIVA',
+      scanModalTitle: 'Muestra Sintética Canónica y Escáner CLI (MIT)',
+      scanModalIntro: 'Ejecuta el escáner MIT versionado localmente sobre tu repositorio SFDX (solo lectura, 0 callouts HTTP), o inspecciona y descarga el snapshot sintético canónico exacto (samples/shared-demo-snapshot.json) usado por sf-credit-leak-scanner.mjs --demo.',
+      scanLinksLabel: 'Código Versionado y Licencia:',
+      scanExpectedOutput: 'Salida esperada de --demo (paridad exacta con CLI): Riesgo 92/100 • USD 8,055/mes (1,611,000 cr/mes) • 6 hallazgos (3 P0 Críticos, 3 P1 Altos) • Carpeta vacía devuelve NO_DATA (0 hallazgos, USD null).',
       scanTabCli: 'CLI Node.js (sf-credit-leak-scanner.mjs)',
       scanTabApex: 'Apex Solo Lectura (Developer Console)',
       btnCopyCmd: 'Copiar Comandos',
-      btnRunLiveDemo: 'Ejecutar --demo aquí (2s)',
+      btnDownloadSampleJson: 'Descargar JSON Canónico',
+      btnRunLiveDemo: 'Cargar Muestra Sintética Canónica (--demo)',
       btnCopyApex: 'Copiar Snippet Apex',
       trustChip1: '0 Remote Site Settings',
       trustChip2: '0 Named Credentials',
-      trustChip3: '0 APIs Externas',
-      trustChip4: 'Listo para Code Analyzer v5',
-      disputeBadge: 'PAQUETE FORENSE • CONCILIACIÓN ORDER FORM',
-      disputeModalTitle: 'Reporte Forense de Disputa de Factura (Vista Imprimible / PDF)',
-      memoBadge: 'MEMO EJECUTIVO CFO • APROBACIÓN INFOSEC Y FINANZAS',
-      memoModalTitle: 'Memo de Aprobación CFO y Junta Directiva (Vista Imprimible / PDF)',
+      trustChip3: '0 Callouts HTTP Salientes en Núcleo',
+      trustChip4: 'CLI bajo Licencia MIT (LICENSE-MIT-CLI.txt)',
+      disputeBadge: 'SALIDA DE SIMULACIÓN ILUSTRATIVA • SOLO SUPUESTOS MODELADOS',
+      disputeModalTitle: 'Vista Previa Ilustrativa de Posibles Variaciones (Imprimible / PDF)',
+      memoBadge: 'SALIDA DE SIMULACIÓN ILUSTRATIVA • MEMO CFO MODELADO',
+      memoModalTitle: 'Memo CFO Ilustrativo de Sensibilidad (Imprimible / PDF)',
       btnPrintPdf: 'Imprimir / Guardar PDF'
     },
     en: {
-      trustBadge: '100% On-Platform Salesforce 2GP • 0 Bytes Leave Your Org • Zero SOC 2 Blocker',
-      rateCardLabel: '2026 Rate Card:',
+      skipToMain: 'Skip to main content',
+      trustBadge: 'Zero-Egress Core (0 Outbound HTTP Callouts in Apex/LWC; AppExchange Security Review Scope Pending)',
+      rateCardLabel: '2026 List Rate Card (Illustrative):',
       rateCardDetails: 'USD 500 / 100k cr (USD 0.005) • 20 cr = USD 0.10 • Voice 30 cr = USD 0.15 • Sandbox 16 cr',
-      brandSubtitle: 'Independent Agentforce & Data 360 FinOps Firewall, Pre-Deploy CI/CD Gate & Billing Auditor',
+      brandSubtitle: 'Independent Agentforce & Data 360 FinOps Guardrails, Pre-Deploy CI/CD Diff & Billing Variance Analysis',
       ctaGuidedTour: '60s Executive Tour',
-      ctaScannerBtn: '60s Credit Leak Scanner (MIT)',
+      ctaScannerBtn: 'Canonical Sample & CLI (MIT)',
       tab1Title: 'Bill-Shock & Runaway Loop',
       tab2Title: '3-Layer Circuit-Breaker Lab',
       tab3Title: 'CI/CD Credit-Diff & Sandbox',
-      tab4Title: 'CFO Chargeback & Dispute Pack',
+      tab4Title: 'CFO Allocation & Variances',
       tab5Title: 'CFO ROI & vs. Competitors',
       roiTag: 'ROI',
-      liveTag: 'LIVE',
+      liveTag: 'MODEL',
       tourNext: 'Next Step ->',
       tourFinish: 'Finish Tour',
       tourStop: 'Exit Tour',
-      valPill1Num: '3 min',
-      valPill1: 'Setup • Prebuilt Subflow • No MuleSoft',
-      valPill2: 'Hard Cap • 0 Extra Flex Credits',
-      valPill3: 'Blind Sandbox Leak Visibility',
-      valPill4Num: '<30 days',
-      valPill4: 'Typical CFO Payback Period',
-      sfToastTitle: 'Native Salesforce Alert Dispatched',
-      sfToastMsg: '🔔 Salesforce Bell Notification + Admin Email dispatched via Messaging.CustomNotification — 0 HTTP callouts, BYO-DAST exempt',
+      valPill1Num: 'Guided Setup',
+      valPill1: 'Prebuilt Subflow • Observe-Only Default • No MuleSoft',
+      valPill2Num: 'Zero-Egress Core',
+      valPill2: '0 Outbound HTTP Callouts in Apex/LWC (AppExchange Review Pending)',
+      valPill3: 'Shared Production Pool Without Native Sandbox Sub-Quotas',
+      valPill4Num: 'Illustrative Model',
+      valPill4: 'Modeled Assumptions Only • Requires Live Org Benchmark',
+      sfToastTitle: 'Simulated Native Salesforce Alert',
+      sfToastMsg: 'Salesforce Bell Notification + Admin Email via Messaging.CustomNotification — Zero-Egress Core (0 outbound HTTP callouts in Apex/LWC; AppExchange Security Review scope pending)',
       sfToastDismissAria: 'Dismiss Salesforce alert',
 
-      archTitle: 'v2.5.0 Zero-Touch Salesforce 2GP Architecture Highlights',
-      archSub: 'Built for 3-minute admin activation, zero Apex boilerplate, and 100% AppExchange BYO-DAST exemption (0 HTTP callouts).',
-      arch1Title: 'Prebuilt Drag-and-Drop Subflow',
-      arch1Desc: 'Drop directly into any Flow Builder canvas for instant <50ms Layer 1 budget protection — no custom Apex wrappers required.',
-      arch2Title: 'Automatic Post-Install Setup',
-      arch2Desc: 'Auto-seeds safe Observe-Only budgets, Platform Cache partition, retention schedule, and Lightning tab right upon package install.',
-      arch3Title: 'Native Bell & Email Alerts (Zero-Egress)',
-      arch3Desc: 'Instant Salesforce Lightning Bell notification + Admin Email via FinOpsAlertDispatcher with 0 HTTP callouts (BYO-DAST exempt).',
-      arch4Title: 'Zero-Touch 15-Min Watchdog',
-      arch4Desc: 'Catches even unwrapped agents whose Flow forgot checkBudget(), auto-tripping Layer 2 in Armed mode or alerting in Observe-Only.',
+      simOutputBadge: 'ILLUSTRATIVE SIMULATION OUTPUT',
+      cfoIllustrativeNote: 'Modeled assumptions only — Estimated allocation CSV (validate schema & BillingPeriodEnd before ERP/FOCUS import) and illustrative potential billing variances requiring human contractual review.',
 
-      roiHeading: 'CFO Business Case, Payback Calculator & Competitive Benchmark',
-      roiSubheading: 'Quantify exact annual savings, runaway-incident protection, and payback days for your Salesforce org — then export a 1-page CFO/Board Approval Memo in 1 click.',
-      roiExportMemo: 'Export CFO Approval Memo (PDF)',
+      archTitle: 'v2.5.1-rc1 Salesforce 2GP Architecture Highlights',
+      archSub: 'Guided Setup + Prebuilt Subflow with Observe-Only defaults and Zero-Egress Core (0 Outbound HTTP Callouts in Apex/LWC; AppExchange Security Review Scope Pending).',
+      arch1Title: 'Prebuilt Drag-and-Drop Subflow',
+      arch1Desc: 'Drop directly into Flow Builder canvases for inline Layer 1 budget gating (Platform Cache timings are Modeled Scenario Assumptions requiring live org benchmarks).',
+      arch2Title: 'Guided Setup + Post-Install Defaults',
+      arch2Desc: 'Auto-seeds safe Observe-Only defaults and nightly retention scheduling on install; admins then map agent policies and budget thresholds via Guided Setup.',
+      arch3Title: 'Native Bell & Email Alerts (Zero-Egress Core)',
+      arch3Desc: 'Dispatches Salesforce Lightning Bell + Admin Email via FinOpsAlertDispatcher with 0 outbound HTTP callouts in Apex/LWC (AppExchange Security Review scope pending).',
+      arch4Title: 'Scheduled 15-Min Watchdog Cadence',
+      arch4Desc: 'Polls every 15 minutes for unwrapped agents (cron cadence, NOT guaranteed detection latency — bounded by upstream Digital Wallet / DLO telemetry lag).',
+
+      roiHeading: 'CFO Sensitivity Model, Honest ROI Calculator & Competitive Benchmark',
+      roiSubheading: 'Test both positive and negative ROI volumes honestly — including zero marginal cash savings on unused prepaid credits and overlap realization adjustments (excludes implementation effort).',
+      roiExportMemo: 'Export Illustrative CFO Memo (PDF)',
       roiInputsTitle: 'Your Salesforce Org Profile',
       roiLblActions: 'Monthly Agentforce Actions (Prod)',
-      roiLblSandbox: 'Sandbox QA Share (16 cr, DW Blind)',
+      roiLblSandbox: 'Sandbox QA Share (16 cr, Shared Pool)',
       roiLblVoice: 'Voice Action Share (30 cr vs 20 cr)',
       roiLblIncidents: 'Prevented Runaway Incidents / Year',
       roiInc0: '0 — Waste Cut Only',
-      roiInc1: '1 Loop / yr (USD 28k P95)',
-      roiInc2: '2 Major Loops / yr',
+      roiInc1: '1 Loop / yr (Modeled Stress Risk)',
+      roiInc2: '2 Major Loops / yr (Stress Risk)',
       roiLblTier: 'MeterWard Plan Tier',
       roiTierStarter: 'Starter — USD 5,090 / yr',
       roiTierPro: 'Pro Suite — USD 15,000 / yr',
+      roiTierSi1: 'SI Partner (1 Client Org) — USD 5,400 / yr',
       roiTierSi: 'SI 5-Org Pod — USD 42,000 / yr',
-      roiKpiMultiple: 'Net Annual ROI Multiple',
-      roiKpiPayback: 'Payback Period',
-      roiKpiDirect: 'Direct Annual Waste Cut (-18%)',
-      roiKpiTotal: 'Total Annual Protected Value',
+      roiLblSpendBasis: 'Marginal Cash Spend Exposure',
+      roiSpendMarginal: '100% Marginal Cash / Overage Spend',
+      roiSpendPartial: '50% Marginal Cash / 50% Prepaid Pool',
+      roiSpendPrepaid: '0% Marginal (Unused Prepaid Credits = USD 0 Savings)',
+      roiLblWastePct: 'Modeled Operational Waste Cut',
+      roiLblRealization: 'Overlap / Realization Factor',
+      roiIncWasteToggle: 'Include Modeled Waste Savings',
+      roiIncWasteSub: 'Toggle off to model incident protection alone without combining benefits',
+      roiIncRiskToggle: 'Include Modeled Incident Avoidance',
+      roiIncRiskSub: 'Toggle off to model direct operational waste reduction alone',
+      roiKpiNetValue: 'Net Annual Value',
+      roiNetSub: 'Gross Benefit − Annual License',
+      roiKpiNetPct: 'Net Annual ROI (%)',
+      roiKpiPayback: 'License Payback',
+      roiKpiGross: 'Gross Annual Modeled Benefit',
+      roiBreakdownTitle: 'Transparent Modeled ROI Breakdown (Excludes Implementation Effort)',
+      roiBreakdownSub: 'Separates Gross Benefit / License Ratio from Net Annual ROI and explicitly models prepaid unused credits and benefit overlap.',
       compTitle: 'Independent Competitive Benchmark (Honest Feature Comparison)',
-      compSub: 'Why Mid-Market Salesforce VPs, Architects, and SI Boutiques deploy MeterWard instead of waiting on passive alerts or paying USD 24,000+/yr for MuleSoft.',
+      compSub: 'Transparent comparison of MeterWard 2GP vs. native Digital Wallet, MuleSoft Agent Fabric, and DIY internal scripts.',
       compColCap: 'FinOps Capability',
       compColDiy: 'DIY Flows / Scripts',
 
-      simHeading: 'Bill-Shock & Runaway Loop Simulator (Live)',
-      simSubheading: 'Compare side-by-side how Salesforce Digital Wallet bills unguarded overages in arrears vs. MeterWard 2GP Circuit-Breaker automatically stopping runaway credit burn.',
-      presetsLabel: 'Real-World Presets:',
-      presetCxi: 'Real r/salesforce CXI Incident (6.2M cr)',
+      simHeading: 'Bill-Shock & Runaway Loop Simulator (Modeled Scenario)',
+      simSubheading: 'Compare under transparent assumptions how Salesforce Digital Wallet bills unguarded overages in arrears vs. a modeled MeterWard 2GP spend threshold (requires live org benchmark).',
+      presetsLabel: 'Illustrative Presets:',
+      presetCxi: 'CXI Stress Scenario (6.2M cr)',
       presetPrompt: 'Overnight Prompt Builder Loop',
       presetMidmarket: 'Mid-Market Fleet (6 Agents)',
       btnPlay: 'Play Simulation',
@@ -347,118 +510,129 @@
       simWindow: 'Operational Window (72h):',
       loopIdle: 'Normal Traffic',
       loopActive: 'RUNAWAY LOOP ACTIVE',
-      simParamsTitle: 'Salesforce Org Parameters',
+      simParamsTitle: 'Modeled Org Parameters',
       lblAgents: 'Active Agentforce Agents',
       lblActionsHr: 'Baseline Actions / Hour',
       lblVoiceMix: 'Voice Mix (30 cr vs 20 cr Std)',
-      lblSandboxMix: 'Sandbox QA Load (16 cr, DW blind)',
+      lblSandboxMix: 'Sandbox QA Load (16 cr, Shared Prod Pool)',
       lblPool: 'Monthly Prepaid Pool (Flex Credits)',
       lblHardCap: 'MeterWard Hard Spend Cap (72h)',
-      lblTrap10x: '10x Flow / Trigger Trap Active',
-      lblTrap10xSub: 'Escalates USD 0.01 (2 cr) -> USD 0.10 (20 cr) automation cascades',
+      lblInflight: 'In-Flight Batch Window (Overshoot Model)',
+      optInflight0: '0 cr — Exact Threshold Cap (USD 0 overshoot)',
+      optInflight2000: '2,000 cr — Modeled Async Batch (USD 10)',
+      optInflight10000: '10,000 cr — High-Concurrency Lag (USD 50)',
+      lblTrap10x: 'Unfiltered DML-to-AI Fan-Out Multiplier',
+      lblTrap10xSub: 'Applies explicit 2.0x fan-out factor during runaway bursts when Flows/Triggers lack entry filters',
       unguardedEyebrow: 'ORG WITHOUT FINOPS GUARD',
       unguardedTitle: 'Passive Digital Wallet',
       guardedEyebrow: 'ORG WITH METERWARD FINOPS GUARD (2GP)',
-      guardedTitle: 'Active Circuit-Breaker',
+      guardedTitle: 'Modeled Circuit-Breaker',
       kpiCreditsBurned: 'Flex Credits Burned',
       kpiTotalCost: 'Cumulative Cost',
       kpiOverage: 'Arrears Overage (No Hard Stop):',
-      kpiSandboxBlind: 'Blind Sandbox Burn (16 cr):',
-      kpiCreditsCapped: 'Flex Credits (Hard Capped)',
-      kpiGuardedCost: 'Protected Spend',
-      kpiLiveSaved: 'Live Savings vs Bill-Shock:',
-      zeroExtraCr: '0 extra Flex Credits consumed by MeterWard',
+      kpiSandboxBlind: 'Shared-Pool Sandbox Burn (16 cr):',
+      kpiCreditsCapped: 'Flex Credits (Capped)',
+      kpiGuardedCost: 'Modeled Protected Spend',
+      kpiLiveSaved: 'Modeled Savings vs Bill-Shock:',
+      zeroExtraCr: 'No Agentforce action calls in guardrail core (Modeled Assumption)',
       chartBurnTitle: 'Cumulative Burn-Rate Curve (USD & Flex Credits — 72 Hours)',
-      chartBurnSub: 'Hover over the chart to inspect exact hourly burn and the Circuit-Breaker trip marker.',
+      chartBurnSub: 'Hover over the chart to inspect exact hourly burn and the modeled cutoff threshold marker.',
       legUnguarded: 'No FinOps Guard',
       legGuarded: 'With MeterWard Guard',
       legPool: 'Prepaid Pool',
       legCap: 'MeterWard Hard Cap',
 
-      labHeading: '3-Layer Circuit-Breaker Latency Lab (Honest Architecture)',
-      labSubheading: 'No fake "<1s universal kill-switch" claims. Inject a real traffic burst and compare verified Salesforce latencies: Digital Wallet (hours) vs STDM (minutes) vs MeterWard Layers 1, 2, 15-Min Zero-Touch Watchdog & Native Bell/Email Alerts (0 extra Flex Credits).',
+      labHeading: '3-Layer Circuit-Breaker Modeling Lab (Modeled Scenario Assumptions)',
+      labSubheading: 'Stress-test modeling only — NOT live org measurements. Compare modeled architectural cutoff boundaries across Digital Wallet, STDM, wrapped Flows/Apex, and the 15-minute Watchdog cron cadence (Requires Live Org Benchmark).',
       labScenCustom: 'Custom Flow / Invocable Storm',
       labScenNative: 'Unwrapped Native Bot Loop',
-      labScenWatchdog: 'Unwrapped Agent (Zero-Touch 15m Watchdog)',
-      labScenCascade: 'Bulk Data Loader + 10x Cascade',
+      labScenWatchdog: 'Unwrapped Agent (15m Watchdog Cadence)',
+      labScenCascade: 'Bulk Data Loader + DML Fan-Out',
       labPolicyMode: 'Enforcement Mode',
       labModeArmed: 'Armed (Auto-Trip)',
       labModeObserve: 'Observe-Only (Alert)',
       labSpikeRate: 'Spike Intensity (Actions / sec)',
       labActionCost: 'Impacted Action Type',
+      labTelemetryLag: 'Telemetry Latency (Digital Wallet Lag)',
+      optLag15m: '15m (Cron Cadence / Local Telemetry — 900s)',
+      optLag1h: '1h (Digital Wallet Lag — 3,600s)',
+      optLag2h: '2h (Digital Wallet Lag — 7,200s)',
+      optLag3h: '3h (Peak Digital Wallet Lag — 10,800s)',
       optStd: 'Agentforce Standard (20 cr = USD 0.10)',
       optVoice: 'Agentforce Voice (30 cr = USD 0.15)',
-      optTrap: '10x Flow/Trigger Trap (20 cr escalated)',
+      optTrap: 'Unfiltered DML-to-AI Fan-Out (20 cr/action)',
       btnInjectSpike: 'Inject Traffic Spike',
-      labBannerTitle: 'Ready to inject burst:',
-      labBannerIdle: 'Click "Inject Traffic Spike" to watch exact leaked credits across all 5 detection and cutoff layers.',
-      labRaceTitle: 'Detection & Cutoff Race — 5 Layers Compared',
-      labScaleNote: 'Logarithmic time scale (ms -> sec -> min -> hours)',
+      labBannerTitle: 'Ready to run stress model:',
+      labBannerIdle: 'Click "Inject Traffic Spike" to compare modeled exposure across all 5 layers. All timings are Modeled Scenario Assumptions (Requires Live Org Benchmark); 15m Watchdog is cron polling cadence, NOT guaranteed detection latency.',
+      labRaceTitle: 'Modeled Detection & Cutoff Boundaries — 5 Layers Compared',
+      labScaleNote: 'Modeled Scenario Assumptions (Requires Live Org Benchmark)',
       laneDwTitle: 'Salesforce Digital Wallet (Native)',
       laneStdmTitle: 'Agentforce Observability / STDM (Native)',
       laneL1Title: 'MeterWard Layer 1 — SDK / Subflow Guardrail Wrapper',
-      laneL1Badge: '<50 ms • 0 extra cr',
-      laneL2Title: 'MeterWard Layer 2 — Autonomous Bot Kill-Switch + 15m Watchdog',
-      laneL2Badge: '~1–3 s / 15m • 0 extra cr',
-      laneL3Title: 'MeterWard Layer 3 — Daily Forensic Reconciliation',
-      laneL3Badge: 'Daily • 0 extra cr',
+      laneL1Badge: 'Modeled Inline (Benchmark Req.)',
+      laneL2Title: 'MeterWard Layer 2 — Async Bot Kill-Switch + 15m Watchdog Cron',
+      laneL2Badge: 'Async + 15m Cron (Lag Bound)',
+      laneL3Title: 'MeterWard Layer 3 — Scheduled Reconciliation',
+      laneL3Badge: 'Scheduled • Org Limits Apply',
       laneNoHardStop: 'NO HARD STOP',
       laneTelemetryOnly: 'TELEMETRY ONLY',
-      laneDwDesc: 'Latency: 2h–24h pipeline • Passive alerts only (50/80/100%) • Blind in Sandboxes',
-      laneStdmDesc: 'Latency: ~5 min refresh • AI quality/RAG/latency traces • ZERO hard spend cap',
-      laneL1Desc: 'MeterWard_Budget_Check_Subflow / FinOpsGuardrailService.checkBudget() • 3MB Provider Free Platform Cache (local.FinOpsGuard)',
-      laneL2Desc: 'FinOpsAnomalyWatchdogScheduler (15m Zero-Touch) -> FinOps_Circuit_Trip__e -> AgentKillSwitchQueueable -> BotVersionActivation (InActive)',
-      laneL3Desc: 'DigitalWalletTelemetryService • sfsqlquery on TenantEnrichedUsageEvent__dll + computeConsumption',
-      pipeTitle: '100% On-Platform 2GP Execution Pipeline (Zero External Callouts)',
+      laneDwDesc: 'Telemetry lag: multi-hour pipeline • Passive alerts only (50/80/100%) • Shared production pool without native Sandbox sub-quotas',
+      laneStdmDesc: 'Modeled ~5 min refresh assumption • AI quality/RAG/latency traces • No hard spend cap',
+      laneL1Desc: 'MeterWard_Budget_Check_Subflow / FinOpsGuardrailService.checkBudget() • Platform Cache (local.FinOpsGuard) • Modeled Scenario Assumption (Requires Live Org Benchmark)',
+      laneL2Desc: 'FinOpsAnomalyWatchdogScheduler (15m cron polling cadence, NOT guaranteed detection latency) -> FinOps_Circuit_Trip__e -> AgentKillSwitchQueueable -> BotVersionActivation (InActive)',
+      laneL3Desc: 'DigitalWalletTelemetryService • Usage query on TenantEnrichedUsageEvent__dll + reconciliation batch',
+      pipeTitle: 'On-Platform 2GP Execution Pipeline (0 Outbound HTTP Callouts in Core)',
+      pipeNode1: 'Cache.Org.get(\'local.FinOpsGuard\') — Modeled Scenario Assumption (Requires Live Org Benchmark)',
       pipeNode2: 'Async aggregation preventing UNABLE_TO_LOCK_ROW',
       pipeNode3: 'Decoupled trigger preventing MIXED_DML_OPERATION',
+      pipeNode4: 'BotVersionActivationStatus.InActive (Async Queueable — Modeled Assumption, Requires Live Org Benchmark)',
       pipeNode5Title: 'FinOpsAlertDispatcher + Audit Log + Layer 3',
-      honestyTitle: 'Technical Honesty Note (Zero-Hype vs MuleSoft USD 2,000+/mo):',
-      honestyBody: '<50ms inline cutoff applies to Flows/Apex wrapped via MeterWard_Budget_Check_Subflow or our SDK Guardrail. Even if a developer forgets Layer 1 on an agent, FinOpsAnomalyWatchdogScheduler catches unwrapped anomalies every 15 minutes, auto-tripping Layer 2 in Armed mode (or alerting via native Bell + Admin Email in Observe-Only mode) — 0 HTTP callouts, BYO-DAST exempt.',
-      traceTitle: 'Millisecond Execution Trace Console',
+      honestyTitle: 'Technical Honesty Note (Modeled Assumptions & Telemetry Lag Limits):',
+      honestyBody: 'Inline cutoff applies ONLY to Flows/Apex wrapped via MeterWard_Budget_Check_Subflow or checkBudget() (timings are Modeled Scenario Assumptions requiring live org benchmarks). For unwrapped agents, 15 minutes is the FinOpsAnomalyWatchdogScheduler cron polling cadence — NOT guaranteed detection latency; actual pre-action exposure is bounded by upstream Digital Wallet / DLO telemetry lag (e.g., 2h lag at 60 actions/s × 20 cr × USD 0.005 = USD 43,200 stress scenario, not a guaranteed cap). Zero-Egress Core (0 Outbound HTTP Callouts in Apex/LWC; AppExchange Security Review Scope Pending).',
+      traceTitle: 'Modeled Execution Trace Log (Illustrative)',
 
       cicdHeading: 'Pre-Deploy CI/CD Credit-Diff & Sandbox Estimator',
-      cicdSubheading: '#1 Anti-Sherlocking Moat: Digital Wallet does not exist in Sandboxes (even though Sandboxes bill 16 Flex Credits/action). Block 10x traps and Queueable loops right inside Pull Requests.',
-      pr418Chip: 'PR #418 (10x Flow Trap)',
+      cicdSubheading: 'Pre-deploy static analysis for Flows, Triggers, and Apex before promotion. Sandboxes draw 16 Flex Credits/action from the shared production pool without native Sandbox sub-quotas in Digital Wallet.',
+      pr418Chip: 'PR #418 (Unfiltered DML Fan-Out)',
       pr422Chip: 'PR #422 (Queueable Loop)',
       pr431Chip: 'PR #431 (Data 360 Idle)',
       pr439Chip: 'PR #439 (Guarded PASS)',
       prCustomChip: 'Custom PR What-If',
-      prParamsTitle: 'Pull Request Parameters (Live What-If)',
+      prParamsTitle: 'Pull Request Parameters (Modeled What-If)',
       prInvocations: 'Estimated Monthly Invocations (Prod)',
       prSandboxRuns: 'Monthly Sandbox QA Runs (16 cr)',
       prActionType: 'Base Action Type in PR',
-      prOptPrompt: 'Prompt / Simple Flow (2 cr = USD 0.01)',
+      prOptPrompt: 'Prompt / Eligible Simple Action (2 cr = USD 0.01)',
       prOptStd: 'Agentforce Standard Action (20 cr = USD 0.10)',
       prOptVoice: 'Agentforce Voice Turn (30 cr = USD 0.15)',
-      prTrapToggle: '10x Flow/Trigger Trap Detected',
-      prTrapSub: 'Escalates USD 0.01 -> USD 0.10 automation without ISCHANGED() guard',
+      prTrapToggle: 'Unfiltered DML-to-AI Fan-Out Risk',
+      prTrapSub: 'Record-triggered automation invokes AI actions without ISCHANGED() / entry filter',
       prLoopToggle: 'Queueable / Flow Recursion Risk',
       prLoopSub: 'Unbounded re-enqueue or Flow loop calling Prompt Builder',
       prWrappedToggle: 'Wrapped with FinOpsGuardrailService',
-      prWrappedSub: 'Includes checkBudget() (<50ms) + deterministic pre-filter',
+      prWrappedSub: 'Includes checkBudget() (Modeled Assumption — Benchmark Required) + deterministic pre-filter',
       prKpiProd: 'Monthly Prod Spend (20/30 cr)',
       prKpiSandbox: 'Monthly Sandbox Spend (16 cr)',
       prKpiAnnual: 'Combined Annual Impact',
-      prRateNote: '2026 Rate Card (USD 0.005/cr)',
-      prKpiSavings: 'MeterWard Remediation Savings',
+      prRateNote: '2026 List Rate Card (USD 0.005/cr)',
+      prKpiSavings: 'Modeled Remediation Savings',
       prSavingsSub: 'Pre-filter + Guardrail Wrapper',
       prFindingsTitle: 'Static Analyzer Findings (cicd-credit-diff.mjs)',
       prDiffTitle: 'Exact Recommended Remediation (Diff)',
       prBotTitle: 'Automated GitHub / Gearset / Copado PR Comment Preview',
       btnCopyMd: 'Copy PR Markdown',
 
-      cfoHeading: 'CFO Chargeback, Contract Optimizer & Invoice Dispute Pack',
-      cfoSubheading: 'Real cost-center allocation for NetSuite/SAP/FOCUS, independent Flex vs Profile Pricing vs AELA vs MuleSoft optimizer, Mar–Jul 2026 billing anomaly detector, and 1-click CSV + Forensic PDF exports.',
-      btnExportCsv: 'Download Accounting CSV',
-      btnExportDisputeCsv: 'Dispute Evidence CSV',
-      btnPrintReport: 'Forensic PDF / Print Report',
-      cfoKpiCr: 'Total Monthly Consumption',
-      cfoKpiMo: 'Monthly Spend (Rate Card)',
+      cfoHeading: 'CFO Estimated Allocation, Contract Sensitivity & Variance Preview',
+      cfoSubheading: 'Estimated cost-center allocation CSV (validate schema & BillingPeriodEnd before ERP/FOCUS import), contract sensitivity modeling, illustrative potential billing variances, and printable simulation previews.',
+      btnExportCsv: 'Download Estimated Allocation CSV',
+      btnExportDisputeCsv: 'Potential Variance CSV',
+      btnPrintReport: 'Printable Variance Preview (PDF)',
+      cfoKpiCr: 'Total Monthly Consumption (Model)',
+      cfoKpiMo: 'Monthly Spend (List Rate Card)',
       cfoKpiYr: 'Projected Annual Run-Rate',
       cfoKpiOver: 'Departments Over Budget',
-      cfoMatrixTitle: 'Editable Department Chargeback Matrix (ERP / NetSuite / SAP / FOCUS)',
-      cfoMatrixSub: 'Edit Standard (20 cr), Voice (30 cr), Sandbox (16 cr) volumes or Budgets to recalculate all contracts and exports live.',
+      cfoMatrixTitle: 'Editable Department Estimated Allocation Matrix (CSV — Validate Before ERP Import)',
+      cfoMatrixSub: 'Edit Standard (20 cr), Voice (30 cr), Sandbox (16 cr) volumes or Budgets to recalculate modeled allocations and exports live.',
       btnResetDefaults: 'Reset Defaults',
       thDept: 'Department / BU',
       thGl: 'GL Code',
@@ -469,8 +643,8 @@
       thTotCr: 'Flex Credits',
       thTotUsd: 'Monthly Cost (USD)',
       thVar: 'Variance',
-      optTitle: 'Live Salesforce Contract Optimizer (4 Commercial Models)',
-      optSub: 'Compare your annualized demand across Flex Credits PayGo, Profile/Seat Pricing, AELA, and MuleSoft Agent Fabric (USD 2,000+/mo).',
+      optTitle: 'Live Salesforce Contract Sensitivity (4 Commercial Models)',
+      optSub: 'Compare modeled annualized demand across Flex Credits PayGo, Profile/Seat Pricing, AELA, and MuleSoft Agent Fabric (illustrative rates).',
       optSeats: 'Active Agentforce Users / Seats',
       optDiscount: 'Order Form Volume Discount (%)',
       optSeatTier: 'Profile / Seat Pricing Tier',
@@ -480,40 +654,43 @@
       optAelaFloor: 'AELA Minimum Commitment',
       optAela250: 'Mid-Market AELA (USD 250,000 / yr)',
       optAela500: 'Enterprise AELA (USD 500,000 / yr)',
-      anomTitle: 'Forensic Billing Anomaly Detector (Mar–Jul 2026 Regression Pattern)',
-      anomSub: 'Independent cross-check of verified TenantEnrichedUsageEvent__dll telemetry against Salesforce invoice line items. Select items to compile your Dispute Pack.',
-      disputeRecoverable: 'Selected Recoverable Claim:',
+      anomTitle: 'Illustrative Potential Billing Variance Reviewer (Sample Scenario)',
+      anomSub: 'Illustrative comparison of sample usage telemetry against invoice line items. Joint CXI/Agentforce usage is NOT proof of double-billing — requires contractual reconciliation and human review.',
+      disputeRecoverable: 'Selected Potential Variance (Pending Review):',
       thSel: 'Sel',
       thPeriod: 'Period',
-      thCategory: 'Forensic Finding / Category',
-      thVerified: 'Verified (cr)',
-      thBilled: 'Billed (cr)',
-      thDeltaUsd: 'Overcharge (USD)',
-      thSeverity: 'Severity',
-      anomChartTitle: 'Verified Telemetry vs Salesforce Invoice (Mar–Jul 2026)',
+      thCategory: 'Illustrative Variance / Category',
+      thVerified: 'Sample Usage (cr)',
+      thBilled: 'Sample Billed (cr)',
+      thDeltaUsd: 'Potential Variance (USD)',
+      thSeverity: 'Review Flag',
+      anomChartTitle: 'Sample Usage vs Illustrative Invoice (Mar–Jul 2026)',
 
-      footerTrust: 'Zero-Egress Architecture: Zero Remote Site Settings • Zero Outbound Named Credentials • Zero External Storage • Full SOC 2 / ISO 27001 / Salesforce Shield Inheritance.',
-      footerDisclaimer: 'Interactive simulator calibrated to public 2026 Salesforce Rate Card (USD 500 per 100,000 Flex Credits). Runs 100% client-side (CSP connect-src: none).',
+      footerTrust: 'Zero-Egress Core: 0 Remote Site Settings • 0 Outbound Named Credentials • 0 Outbound HTTP Callouts in Apex/LWC (AppExchange Security Review Scope Pending).',
+      footerDisclaimer: 'Illustrative interactive simulator calibrated to public 2026 Salesforce list pricing (USD 500 per 100,000 Flex Credits). Modeled assumptions only — runs 100% client-side (CSP connect-src: none).',
       footerLegal: 'MeterWard — a division of Clock & Comet Studio LLC. Independent software built for Salesforce; not affiliated with, sponsored by, or endorsed by Salesforce, Inc.',
-      footerCtaTitle: 'Want to audit your own org in 60 seconds at USD 0 cost?',
-      footerCtaSub: 'Run our MIT Open-Source scanner locally (read-only, zero external access).',
-      footerCtaBtn: 'Open 60s Leak Scanner',
-      scanBadge: 'MIT OPEN-SOURCE • ZERO-EGRESS • USD 0',
-      scanModalTitle: '60-Second Open-Source Credit Leak Scanner',
-      scanModalIntro: 'Audit any Salesforce org or local SFDX repo without sharing credentials. Flags unwrapped agents, 10x Flow/Trigger traps, disabled Digital Wallet alerts, and idle Data Streams.',
+      footerCtaTitle: 'Inspect the canonical synthetic sample or run the MIT CLI locally (USD 0)',
+      footerCtaSub: 'Read-only local Node.js scanner with full MIT license and versioned sample dataset.',
+      footerCtaBtn: 'Open Canonical Sample & CLI',
+      scanBadge: 'MIT CLI v2.5.1 • SYNTHETIC ILLUSTRATIVE SAMPLE',
+      scanModalTitle: 'Canonical Synthetic Sample & MIT Credit Leak Scanner',
+      scanModalIntro: 'Run the versioned MIT scanner locally against your own SFDX repo (read-only, zero outbound HTTP calls), or inspect and download the exact canonical synthetic demo snapshot (samples/shared-demo-snapshot.json) used by sf-credit-leak-scanner.mjs --demo.',
+      scanLinksLabel: 'Versioned Source & License:',
+      scanExpectedOutput: 'Expected --demo output (exact CLI parity): Risk Score 92/100 • USD 8,055/mo (1,611,000 cr/mo) • 6 findings (3 P0 Critical, 3 P1 High) • Empty dir returns NO_DATA (0 findings, null USD).',
       scanTabCli: 'Node.js CLI (sf-credit-leak-scanner.mjs)',
       scanTabApex: 'Apex Read-Only (Developer Console)',
       btnCopyCmd: 'Copy Commands',
-      btnRunLiveDemo: 'Run --demo Here (2s)',
+      btnDownloadSampleJson: 'Download Canonical JSON',
+      btnRunLiveDemo: 'Load Canonical Synthetic Sample (--demo)',
       btnCopyApex: 'Copy Apex Snippet',
       trustChip1: '0 Remote Site Settings',
       trustChip2: '0 Named Credentials',
-      trustChip3: '0 External APIs',
-      trustChip4: 'Salesforce Code Analyzer v5 Ready',
-      disputeBadge: 'FORENSIC AUDIT PACK • ORDER FORM RECONCILIATION',
-      disputeModalTitle: 'Forensic Invoice Dispute Report (Printable / PDF View)',
-      memoBadge: 'EXECUTIVE CFO MEMO • INFOSEC & FINANCE APPROVAL',
-      memoModalTitle: 'CFO & Board Approval Memo (Printable / PDF View)',
+      trustChip3: '0 Outbound HTTP Callouts in Core',
+      trustChip4: 'MIT Licensed CLI (LICENSE-MIT-CLI.txt)',
+      disputeBadge: 'ILLUSTRATIVE SIMULATION OUTPUT • MODELED ASSUMPTIONS ONLY',
+      disputeModalTitle: 'Illustrative Potential Billing Variance Preview (Printable / PDF)',
+      memoBadge: 'ILLUSTRATIVE SIMULATION OUTPUT • MODELED CFO MEMO',
+      memoModalTitle: 'Illustrative CFO Sensitivity Memo (Printable / PDF)',
       btnPrintPdf: 'Print / Save PDF'
     }
   };
@@ -527,8 +704,10 @@
 
   function fmtUsd(n, decimals) {
     const val = Number(n) || 0;
-    const d = typeof decimals === 'number' ? decimals : (Math.abs(val) < 100 ? 2 : 0);
-    return 'USD ' + val.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const neg = val < 0;
+    const abs = Math.abs(val);
+    const d = typeof decimals === 'number' ? decimals : (abs < 100 && abs > 0 ? 2 : 0);
+    return (neg ? '-USD ' : 'USD ') + abs.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
   }
 
   function escapeHtml(str) {
@@ -683,10 +862,13 @@
     });
   }
 
-  function openModal(id) {
+  function openModal(id, triggerEl) {
     const overlay = document.getElementById(id);
     if (!overlay) return;
-    state.lastFocusEl = document.activeElement;
+    hideSfAlertToast();
+    state.lastFocusEl = (triggerEl && typeof triggerEl.focus === 'function')
+      ? triggerEl
+      : (document.activeElement && document.activeElement !== document.body ? document.activeElement : null);
     overlay.classList.remove('hidden');
     document.body.classList.add('modal-open');
     const focusables = getFocusableElements(overlay);
@@ -763,6 +945,7 @@
   };
 
   function getSimParams() {
+    const inFlightEl = document.getElementById('sim-inflight');
     return {
       agents: Number(document.getElementById('sim-agents').value),
       actionsHr: Number(document.getElementById('sim-actions').value),
@@ -770,14 +953,17 @@
       sandboxPct: Number(document.getElementById('sim-sandbox').value),
       poolCredits: Number(document.getElementById('sim-pool').value),
       hardCapUsd: Number(document.getElementById('sim-cap').value),
+      inFlightCredits: inFlightEl ? Number(inFlightEl.value) : 0,
       trap10x: document.getElementById('sim-trap10x').checked,
-      loopMultiplier: (SIM_PRESETS[sim.preset] && SIM_PRESETS[sim.preset].loopMultiplier) || 11.0,
+      fanOutMultiplier: document.getElementById('sim-trap10x').checked ? 2.0 : 1.0,
+      loopMultiplier: (SIM_PRESETS[sim.preset] && SIM_PRESETS[sim.preset].loopMultiplier) || 9.15,
       autoLoopHour: (SIM_PRESETS[sim.preset] && SIM_PRESETS[sim.preset].autoLoopHour) || 14
     };
   }
 
   function syncSimReadouts() {
     const p = getSimParams();
+    const isEn = state.lang === 'en';
     document.getElementById('sim-agents-val').textContent = String(p.agents);
     document.getElementById('sim-actions-val').textContent = fmtInt(p.actionsHr) + ' /h';
     document.getElementById('sim-voice-val').textContent = p.voicePct + '%';
@@ -787,6 +973,16 @@
       : Math.round(p.poolCredits / 1000) + 'k cr';
     document.getElementById('sim-pool-val').textContent = poolCompact + ' (' + fmtUsd(p.poolCredits * RATE.USD_PER_CREDIT, 0) + ')';
     document.getElementById('sim-cap-val').textContent = fmtUsd(p.hardCapUsd, 0);
+
+    const formulaEl = document.getElementById('sim-formula-box');
+    if (formulaEl) {
+      const avgProdCr = (1 - p.voicePct / 100) * RATE.CREDITS_STANDARD + (p.voicePct / 100) * RATE.CREDITS_VOICE;
+      const capCr = Math.round(p.hardCapUsd / RATE.USD_PER_CREDIT);
+      const inFlightUsd = p.inFlightCredits * RATE.USD_PER_CREDIT;
+      formulaEl.textContent = isEn
+        ? 'Formula: hourlyProdCr = baseActions × ' + avgProdCr.toFixed(1) + ' cr × (1 + (' + p.loopMultiplier.toFixed(2) + ' - 1) × ramp) × fanOut(' + p.fanOutMultiplier.toFixed(1) + 'x) | Modeled Cap = ' + fmtInt(capCr) + ' cr (' + fmtUsd(p.hardCapUsd, 0) + ') + In-Flight (' + fmtInt(p.inFlightCredits) + ' cr = ' + fmtUsd(inFlightUsd, 0) + ')'
+        : 'Fórmula: crProdHora = accionesBase × ' + avgProdCr.toFixed(1) + ' cr × (1 + (' + p.loopMultiplier.toFixed(2) + ' - 1) × rampa) × fanOut(' + p.fanOutMultiplier.toFixed(1) + 'x) | Tope Modelado = ' + fmtInt(capCr) + ' cr (' + fmtUsd(p.hardCapUsd, 0) + ') + En Vuelo (' + fmtInt(p.inFlightCredits) + ' cr = ' + fmtUsd(inFlightUsd, 0) + ')';
+    }
   }
 
   function applySimPreset(presetKey, seedHours) {
@@ -903,13 +1099,12 @@
     const sbxActions = baseProdActions * (p.sandboxPct / 100);
     const hourlySbxCredits = sbxActions * RATE.CREDITS_SANDBOX;
 
-    // Runaway loop & 10x Flow/Trigger Trap amplification
-    let loopFactor = 1;
+    // Runaway loop & explicit Unfiltered DML-to-AI Fan-Out Multiplier (no opaque fudge constant)
+    let loopFactor = 1.0;
     if (sim.loopTriggeredAt !== null && sim.hour >= sim.loopTriggeredAt) {
       const hoursInLoop = sim.hour - sim.loopTriggeredAt;
       const ramp = Math.min(1, (hoursInLoop + 1) / 3);
-      const trapBoost = p.trap10x ? 1.55 : 1.0;
-      loopFactor = 1 + (p.loopMultiplier - 1) * ramp * trapBoost;
+      loopFactor = (1 + (p.loopMultiplier - 1) * ramp) * p.fanOutMultiplier;
     }
 
     const hourlyProdCredits = baseProdActions * avgProdCr * loopFactor;
@@ -919,14 +1114,13 @@
     sim.unCredits += totalHourlyUnCredits;
     sim.sbxCredits += hourlySbxCredits;
 
-    // MeterWard Guarded Org: enforces hardCapUsd (converted to credits) cleanly via Layer 1 + Layer 2
+    // MeterWard Guarded Org: stops cleanly at exact threshold + user-configured in-flight batch window (default 0 cr)
     const hardCapCredits = p.hardCapUsd / RATE.USD_PER_CREDIT;
+    const configuredInFlight = Math.min(totalHourlyUnCredits, p.inFlightCredits);
     let justTripped = false;
     if (sim.trippedAt === null) {
       if (sim.gdCredits + totalHourlyUnCredits >= hardCapCredits) {
-        // Circuit breaker trips with tiny bounded overshoot (<0.8% for unwrapped native bots)
-        const tinyBuffer = Math.min(totalHourlyUnCredits, 1800);
-        sim.gdCredits = Math.min(sim.unCredits, hardCapCredits + tinyBuffer);
+        sim.gdCredits = Math.min(sim.unCredits, hardCapCredits + configuredInFlight);
         sim.trippedAt = sim.hour;
         justTripped = true;
       } else {
@@ -1026,23 +1220,29 @@
     const gdStatus = document.getElementById('sim-gd-status');
     const gdLog = document.getElementById('sim-gd-log');
     if (sim.trippedAt !== null) {
-      gdStatus.textContent = state.lang === 'en' ? 'CIRCUIT TRIPPED (SAFE)' : 'CIRCUITO DISPARADO';
+      const inFlightNoteEn = p.inFlightCredits > 0
+        ? ' (+ ' + fmtInt(p.inFlightCredits) + ' cr configured in-flight window)'
+        : ' (exact threshold cap; 0 cr overshoot)';
+      const inFlightNoteEs = p.inFlightCredits > 0
+        ? ' (+ ' + fmtInt(p.inFlightCredits) + ' cr ventana en vuelo configurada)'
+        : ' (tope exacto en umbral; 0 cr de exceso)';
+      gdStatus.textContent = state.lang === 'en' ? 'CIRCUIT TRIPPED (MODELED)' : 'CIRCUITO DISPARADO (MODELO)';
       gdStatus.className = 'status-pill success';
       gdLog.textContent = state.lang === 'en'
-        ? '[T+' + String(sim.trippedAt).padStart(2, '0') + 'h] Layer 1 checkBudget() tripped in 34ms -> FinOps_Circuit_Trip__e -> BotVersionActivationStatus.InActive (1.8s). Zero extra burn.'
-        : '[T+' + String(sim.trippedAt).padStart(2, '0') + 'h] Capa 1 checkBudget() disparada en 34ms -> FinOps_Circuit_Trip__e -> BotVersionActivationStatus.InActive (1.8s). Fuga frenada.';
+        ? '[T+' + String(sim.trippedAt).padStart(2, '0') + 'h] Modeled Layer 1 checkBudget() threshold reached at ' + fmtUsd(p.hardCapUsd, 0) + inFlightNoteEn + ' -> FinOps_Circuit_Trip__e -> BotVersionActivationStatus.InActive. Timings are Modeled Scenario Assumptions (Requires Live Org Benchmark).'
+        : '[T+' + String(sim.trippedAt).padStart(2, '0') + 'h] Umbral Capa 1 checkBudget() alcanzado en ' + fmtUsd(p.hardCapUsd, 0) + inFlightNoteEs + ' -> FinOps_Circuit_Trip__e -> BotVersionActivationStatus.InActive. Los tiempos son Supuestos de Escenario Modelados (Requiere Benchmark en Org Real).';
     } else if (gdUsd >= p.hardCapUsd * 0.8) {
       gdStatus.textContent = state.lang === 'en' ? 'NEAR HARD CAP' : 'CERCA DEL TOPE';
       gdStatus.className = 'status-pill amber';
       gdLog.textContent = state.lang === 'en'
-        ? '[T+' + hh + 'h] Approaching MeterWard hard cap (' + fmtUsd(p.hardCapUsd, 0) + '). Platform Cache local.FinOpsGuard armed (<50ms).'
-        : '[T+' + hh + 'h] Aproximándose al Tope Duro MeterWard (' + fmtUsd(p.hardCapUsd, 0) + '). Platform Cache local.FinOpsGuard armado (<50ms).';
+        ? '[T+' + hh + 'h] Approaching modeled MeterWard cap (' + fmtUsd(p.hardCapUsd, 0) + '). Platform Cache local.FinOpsGuard armed (Modeled Scenario Assumption — Requires Live Org Benchmark).'
+        : '[T+' + hh + 'h] Aproximándose al tope modelado MeterWard (' + fmtUsd(p.hardCapUsd, 0) + '). Platform Cache local.FinOpsGuard armado (Supuesto de Escenario Modelado — Requiere Benchmark en Org Real).';
     } else {
-      gdStatus.textContent = state.lang === 'en' ? 'PROTECTED' : 'PROTEGIDO';
+      gdStatus.textContent = state.lang === 'en' ? 'PROTECTED (MODELED)' : 'PROTEGIDO (MODELO)';
       gdStatus.className = 'status-pill success';
       gdLog.textContent = state.lang === 'en'
-        ? '[T+' + hh + 'h] FinOpsGuardrailService armed in 3MB Provider Free Platform Cache (local.FinOpsGuard). 0 extra Flex Credits.'
-        : '[T+' + hh + 'h] FinOpsGuardrailService activo en Platform Cache 3MB (local.FinOpsGuard). 0 Flex Credits extra.';
+        ? '[T+' + hh + 'h] FinOpsGuardrailService armed in Platform Cache (local.FinOpsGuard). No Agentforce action calls in guardrail core; timings require live org benchmark.'
+        : '[T+' + hh + 'h] FinOpsGuardrailService activo en Platform Cache (local.FinOpsGuard). Sin invocaciones Agentforce en núcleo guardrail; tiempos requieren benchmark en org real.';
     }
 
     renderSimChart(p);
@@ -1193,7 +1393,7 @@
   }
 
   /* ==========================================================================
-     MODULE 2: 3-LAYER CIRCUIT-BREAKER LATENCY LAB (v2.5.0 + 15M WATCHDOG)
+     MODULE 2: 3-LAYER CIRCUIT-BREAKER MODELING LAB (MODELED ASSUMPTIONS)
      ========================================================================== */
   const LAB_SCENARIOS = {
     custom: {
@@ -1201,39 +1401,43 @@
       actionType: 'standard',
       l1Applicable: true,
       isWatchdog: false,
-      l1Ms: 32,
-      l2Ms: 1750,
+      defaultLagSec: 7200,
+      l1ModeledMs: 32,
+      l2ModeledMs: 1750,
       stdmSec: 300,
       dwSec: 7200
     },
     native: {
       rate: 45,
       actionType: 'voice',
-      l1Applicable: false, // Honest: unwrapped native bot relies on Layer 2!
+      l1Applicable: false, // Unwrapped native bot cannot use inline Layer 1 wrapper
       isWatchdog: false,
-      l1Ms: null,
-      l2Ms: 2200,
+      defaultLagSec: 10800,
+      l1ModeledMs: null,
+      l2ModeledMs: 2200,
       stdmSec: 300,
       dwSec: 10800
     },
     watchdog: {
       rate: 60,
       actionType: 'standard',
-      l1Applicable: false, // Flow forgot Layer 1 checkBudget() -> caught by 15m Zero-Touch Watchdog!
+      l1Applicable: false, // Unwrapped agent -> 15m cron polling cadence bounded by upstream telemetry lag
       isWatchdog: true,
-      l1Ms: null,
-      watchdogSec: 900,    // 15-minute scheduled sweep (FinOpsAnomalyWatchdogScheduler)
-      l2Ms: 901800,        // 15 min + 1.8s Layer 2 BotVersionActivation auto-trip
+      defaultLagSec: 7200, // 2h Digital Wallet lag stress scenario (60/s x 20 cr x USD 0.005 = USD 43,200)
+      l1ModeledMs: null,
+      watchdogCronSec: 900,
+      l2ModeledMs: null,
       stdmSec: 300,
-      dwSec: 10800         // 3h Digital Wallet lag
+      dwSec: 10800
     },
     cascade: {
       rate: 140,
       actionType: 'trap10x',
       l1Applicable: true,
       isWatchdog: false,
-      l1Ms: 41,
-      l2Ms: 1950,
+      defaultLagSec: 10800,
+      l1ModeledMs: 41,
+      l2ModeledMs: 1950,
       stdmSec: 300,
       dwSec: 14400
     }
@@ -1254,7 +1458,61 @@
   function getLabActionCredits() {
     const type = document.getElementById('lab-action-type').value;
     if (type === 'voice') return RATE.CREDITS_VOICE;
-    return RATE.CREDITS_STANDARD; // standard or 10x-escalated Flow/Trigger (20 cr)
+    return RATE.CREDITS_STANDARD;
+  }
+
+  function getLabTelemetryLagSec() {
+    const el = document.getElementById('lab-telemetry-lag');
+    return el ? Number(el.value) : 7200;
+  }
+
+  function formatLagLabel(sec) {
+    if (sec < 3600) return Math.round(sec / 60) + 'm';
+    const hrs = sec / 3600;
+    return (Number.isInteger(hrs) ? String(hrs) : hrs.toFixed(1)) + 'h';
+  }
+
+  function buildLabPayload() {
+    const cfg = LAB_SCENARIOS[lab.scenario];
+    const mode = lab.mode;
+    const rate = Number(document.getElementById('lab-rate').value);
+    const crPerAction = getLabActionCredits();
+    const crPerSec = rate * crPerAction;
+    const telemetryLagSec = getLabTelemetryLagSec();
+    const dwSec = Math.max(cfg.dwSec, telemetryLagSec);
+
+    const l1LeakedCr = cfg.l1Applicable ? Math.round((cfg.l1ModeledMs / 1000) * crPerSec) : null;
+    const l2LeakedCr = cfg.isWatchdog
+      ? Math.round(telemetryLagSec * crPerSec)
+      : Math.round((cfg.l2ModeledMs / 1000) * crPerSec);
+    const stdmLeakedCr = Math.round(cfg.stdmSec * crPerSec);
+    const dwLeakedCr = Math.round(dwSec * crPerSec);
+
+    return {
+      isWatchdog: Boolean(cfg.isWatchdog),
+      mode: mode,
+      rate: rate,
+      crPerAction: crPerAction,
+      crPerSec: crPerSec,
+      telemetryLagSec: telemetryLagSec,
+      l1Applicable: cfg.l1Applicable,
+      l1ModeledMs: cfg.l1ModeledMs,
+      l2ModeledMs: cfg.l2ModeledMs,
+      stdmLeakedCr: stdmLeakedCr,
+      dwSec: dwSec,
+      l1LeakedCr: l1LeakedCr,
+      l2LeakedCr: l2LeakedCr,
+      dwLeakedCr: dwLeakedCr
+    };
+  }
+
+  function recomputeLabIfActive() {
+    if (lab.completedData) {
+      lab.completedData = buildLabPayload();
+      renderLabCompletedState(lab.completedData, false);
+    } else if (lab.timers.length === 0) {
+      resetLab();
+    }
   }
 
   function setLabMode(mode) {
@@ -1270,7 +1528,7 @@
       obsBtn.setAttribute('aria-pressed', String(lab.mode === 'observe'));
     }
     if (lab.completedData) {
-      lab.completedData.mode = lab.mode;
+      lab.completedData = buildLabPayload();
       renderLabCompletedState(lab.completedData, true);
     } else if (lab.timers.length === 0) {
       resetLab();
@@ -1283,13 +1541,19 @@
     const isEn = state.lang === 'en';
     const isWatchdog = lab.scenario === 'watchdog';
     const isObserve = lab.mode === 'observe';
+    const lagSec = getLabTelemetryLagSec();
+    const lagLabel = formatLagLabel(lagSec);
+    const rate = Number(document.getElementById('lab-rate')?.value || 60);
+    const crPerAction = getLabActionCredits();
+    const stressExposureUsd = rate * crPerAction * lagSec * RATE.USD_PER_CREDIT;
+
     document.getElementById('lab-clock').textContent = 'T+0 ms';
     const banner = document.getElementById('lab-summary-banner');
     banner.className = isObserve ? 'callout callout-amber' : 'callout callout-info';
     if (isWatchdog) {
       banner.innerHTML = isEn
-        ? '<strong>Zero-Touch 15m Watchdog Preset (' + (isObserve ? 'Observe-Only' : 'Armed') + '):</strong> <span>Simulates an agent whose Flow forgot Layer 1 <code>checkBudget()</code>. Click "Inject Traffic Spike" to watch <code>FinOpsAnomalyWatchdogScheduler</code> ' + (isObserve ? 'alert via native Bell + Admin Email while leaving the bot Active.' : 'automatically trip Layer 2 and dispatch native Bell + Admin Email.') + '</span>'
-        : '<strong>Escenario Watchdog Zero-Touch 15m (' + (isObserve ? 'Observe-Only' : 'Armado') + '):</strong> <span>Simula un agente cuyo Flow olvidó Capa 1 <code>checkBudget()</code>. Pulsa "Inyectar Pico de Tráfico" para ver a <code>FinOpsAnomalyWatchdogScheduler</code> ' + (isObserve ? 'alertar vía Campana + Correo Admin dejando el bot Activo.' : 'disparar Capa 2 automáticamente y enviar Campana + Correo Admin.') + '</span>';
+        ? '<strong>Unwrapped Agent — 15m Watchdog Cron Cadence (' + (isObserve ? 'Observe-Only' : 'Armed') + '):</strong> <span><strong>15 minutes is the cron polling cadence, NOT guaranteed detection latency.</strong> At selected <strong>' + lagLabel + ' telemetry lag</strong> (' + rate + ' actions/s &times; ' + crPerAction + ' cr &times; USD 0.005 = ' + fmtUsd(rate * crPerAction * RATE.USD_PER_CREDIT, 2) + '/s), modeled pre-action exposure is <strong>' + fmtUsd(stressExposureUsd, 0) + '</strong> (stress scenario, NOT a guaranteed cap). Click "Inject Traffic Spike" to run the model.</span>'
+        : '<strong>Agente Sin Wrapper — Cadencia Cron Watchdog 15m (' + (isObserve ? 'Observe-Only' : 'Armado') + '):</strong> <span><strong>15 minutos es la cadencia cron de sondeo, NO latencia garantizada de detección.</strong> Con <strong>rezago de telemetría ' + lagLabel + '</strong> (' + rate + ' acciones/s &times; ' + crPerAction + ' cr &times; USD 0.005 = ' + fmtUsd(rate * crPerAction * RATE.USD_PER_CREDIT, 2) + '/s), la exposición previa a actuar es <strong>' + fmtUsd(stressExposureUsd, 0) + '</strong> (escenario de estrés, NO tope garantizado). Pulsa "Inyectar Pico de Tráfico" para ejecutar el modelo.</span>';
     } else {
       banner.innerHTML = '<strong>' + escapeHtml(t('labBannerTitle')) + '</strong> <span>' + escapeHtml(t('labBannerIdle')) + '</span>';
     }
@@ -1297,7 +1561,7 @@
     ['dw', 'stdm', 'l1', 'l2', 'l3'].forEach(function (k) {
       document.getElementById('lane-' + k + '-bar').style.width = '0%';
       document.getElementById('lane-' + k + '-state').textContent = isEn ? 'Standby' : 'En espera';
-      document.getElementById('lane-' + k + '-leaked').textContent = k === 'l3' ? (isEn ? '0 extra cr' : '0 cr extra') : '0 cr';
+      document.getElementById('lane-' + k + '-leaked').textContent = k === 'l3' ? (isEn ? 'Org limits apply' : 'Aplican límites org') : '0 cr';
       document.getElementById('lane-' + k + '-usd').textContent = 'USD 0.00';
     });
 
@@ -1308,8 +1572,8 @@
     document.getElementById('lab-trace-log').innerHTML =
       '<div class="trace-line muted">[' + (isEn ? 'READY' : 'LISTO') + '] ' +
       (isWatchdog
-        ? (isEn ? 'Watchdog scenario armed (' + (isObserve ? 'Observe-Only' : 'Armed Auto-Trip') + '). Waiting for unwrapped agent burst...' : 'Escenario Watchdog listo (' + (isObserve ? 'Observe-Only' : 'Corte Automático Armado') + '). Esperando pico en agente sin wrapper...')
-        : (isEn ? 'Waiting for traffic spike injection...' : 'Esperando inyección de pico de tráfico...')) +
+        ? (isEn ? 'Watchdog stress model ready (15m cron cadence; selected telemetry lag ' + lagLabel + ' -> ' + fmtUsd(stressExposureUsd, 0) + ' pre-action exposure). Modeled Scenario Assumption — Requires Live Org Benchmark.' : 'Modelo de estrés Watchdog listo (cadencia cron 15m; rezago de telemetría ' + lagLabel + ' -> ' + fmtUsd(stressExposureUsd, 0) + ' exposición previa). Supuesto de Escenario Modelado — Requiere Benchmark en Org Real.')
+        : (isEn ? 'Waiting for stress scenario injection (All timings are Modeled Scenario Assumptions requiring live org benchmark)...' : 'Esperando inyección de escenario de estrés (Todos los tiempos son Supuestos Modelados que requieren benchmark en org real)...')) +
       '</div>';
   }
 
@@ -1324,29 +1588,30 @@
 
   function triggerLabAlertToast(d) {
     const isObserve = d.mode === 'observe';
+    const lagLabel = formatLagLabel(d.telemetryLagSec);
     if (d.isWatchdog) {
       showSfAlertToast({
         variant: isObserve ? 'observe' : 'armed',
-        badgeEn: isObserve ? 'WATCHDOG 15M • OBSERVE-ONLY' : 'WATCHDOG 15M • AUTO-TRIP',
-        badgeEs: isObserve ? 'WATCHDOG 15M • OBSERVE-ONLY' : 'WATCHDOG 15M • CORTE AUTO',
+        badgeEn: isObserve ? 'WATCHDOG 15M CRON • OBSERVE-ONLY' : 'WATCHDOG 15M CRON • MODELED TRIP',
+        badgeEs: isObserve ? 'CRON WATCHDOG 15M • OBSERVE-ONLY' : 'CRON WATCHDOG 15M • CORTE MODELADO',
         metaEn: isObserve
-          ? 'FinOpsAnomalyWatchdogScheduler • Unwrapped agent caught @ T+15m • Alert only (Bot left Active)'
-          : 'FinOpsAnomalyWatchdogScheduler -> Layer 2 BotVersionActivation = InActive @ T+15m 1.8s',
+          ? 'FinOpsAnomalyWatchdogScheduler • Telemetry lag ' + lagLabel + ' (15m cron cadence) • Alert only (Bot Active)'
+          : 'FinOpsAnomalyWatchdogScheduler -> Layer 2 InActive after ' + lagLabel + ' telemetry lag (Modeled Stress Scenario)',
         metaEs: isObserve
-          ? 'FinOpsAnomalyWatchdogScheduler • Agente sin wrapper detectado @ T+15m • Solo alerta (Bot sigue Activo)'
-          : 'FinOpsAnomalyWatchdogScheduler -> Capa 2 BotVersionActivation = InActive @ T+15m 1.8s'
+          ? 'FinOpsAnomalyWatchdogScheduler • Rezago telemetría ' + lagLabel + ' (cadencia cron 15m) • Solo alerta (Bot Activo)'
+          : 'FinOpsAnomalyWatchdogScheduler -> Capa 2 InActive tras rezago ' + lagLabel + ' (Escenario de Estrés Modelado)'
       });
     } else {
       showSfAlertToast({
         variant: isObserve ? 'observe' : 'safe',
-        badgeEn: isObserve ? 'OBSERVE-ONLY ALERT' : 'CIRCUIT BREAKER TRIPPED',
-        badgeEs: isObserve ? 'ALERTA OBSERVE-ONLY' : 'CIRCUIT BREAKER ACTIVADO',
+        badgeEn: isObserve ? 'OBSERVE-ONLY ALERT (MODELED)' : 'MODELED CIRCUIT TRIP',
+        badgeEs: isObserve ? 'ALERTA OBSERVE-ONLY (MODELO)' : 'CORTE DE CIRCUITO MODELADO',
         metaEn: isObserve
           ? 'FinOpsAlertDispatcher • Threshold crossed • Logged to FinOps_Audit_Log__c (Bot left Active)'
-          : 'FinOpsAlertDispatcher • Layer 1/2 hard cap enforced (' + (d.l1Applicable ? d.l1Ms + 'ms inline + ' : '') + (d.l2Ms / 1000).toFixed(2) + 's Layer 2)',
+          : 'FinOpsAlertDispatcher • Modeled Layer 1/2 assumption (Requires Live Org Benchmark)',
         metaEs: isObserve
           ? 'FinOpsAlertDispatcher • Umbral superado • Registrado en FinOps_Audit_Log__c (Bot sigue Activo)'
-          : 'FinOpsAlertDispatcher • Tope duro Capa 1/2 ejecutado (' + (d.l1Applicable ? d.l1Ms + 'ms inline + ' : '') + (d.l2Ms / 1000).toFixed(2) + 's Capa 2)'
+          : 'FinOpsAlertDispatcher • Supuesto modelado Capa 1/2 (Requiere Benchmark en Org Real)'
       });
     }
   }
@@ -1354,78 +1619,89 @@
   function renderLabCompletedState(d, popToast) {
     const isEn = state.lang === 'en';
     const isObserve = d.mode === 'observe';
-    const hrs = Math.round(d.dwSec / 3600);
-    document.getElementById('lab-clock').textContent = 'T+' + hrs + 'h / 24h';
+    const dwLabel = formatLagLabel(d.dwSec);
+    const lagLabel = formatLagLabel(d.telemetryLagSec);
+    const exposureUsd = d.l2LeakedCr * RATE.USD_PER_CREDIT;
+    document.getElementById('lab-clock').textContent = 'T+' + dwLabel + ' (Model)';
 
     if (d.isWatchdog) {
       document.getElementById('lane-l1-bar').style.width = '12%';
       document.getElementById('lane-l1-state').textContent = isEn
-        ? 'Skipped (Flow omitted checkBudget() -> Watchdog catches)'
-        : 'Omitido (Flow olvidó checkBudget() -> Watchdog lo detecta)';
+        ? 'Not Wrapped (Flow omitted checkBudget() -> Watchdog depends on telemetry lag)'
+        : 'Sin Wrapper (Flow omitió checkBudget() -> Watchdog depende del rezago de telemetría)';
       document.getElementById('lane-l1-leaked').textContent = isEn ? 'Unwrapped' : 'Sin Wrapper';
-      document.getElementById('lane-l1-usd').textContent = isEn ? 'Watchdog fallback' : 'Respaldo Watchdog';
+      document.getElementById('lane-l1-usd').textContent = isEn ? 'No inline cap' : 'Sin corte inline';
 
-      document.getElementById('lane-l2-bar').style.width = isObserve ? '72%' : '100%';
+      document.getElementById('lane-l2-bar').style.width = isObserve ? '72%' : '90%';
       document.getElementById('lane-l2-state').textContent = isObserve
-        ? (isEn ? 'WATCHDOG ALERT @ 15m (Observe-Only — Bot Active)' : 'ALERTA WATCHDOG @ 15m (Observe-Only — Bot Activo)')
-        : (isEn ? 'WATCHDOG AUTO-TRIP @ 15m 1.8s (BOT INACTIVE)' : 'CORTE AUTO WATCHDOG @ 15m 1.8s (BOT INACTIVO)');
+        ? (isEn ? 'WATCHDOG ALERT after ' + lagLabel + ' lag (15m cron; Observe-Only — Bot Active)' : 'ALERTA WATCHDOG tras rezago ' + lagLabel + ' (cron 15m; Observe-Only — Bot Activo)')
+        : (isEn ? 'WATCHDOG TRIP after ' + lagLabel + ' telemetry lag (15m cron — stress scenario, not guaranteed cap)' : 'CORTE WATCHDOG tras rezago ' + lagLabel + ' (cron 15m — escenario de estrés, no tope garantizado)');
       document.getElementById('lane-l2-leaked').textContent = fmtInt(d.l2LeakedCr) + ' cr';
-      document.getElementById('lane-l2-usd').textContent = fmtUsd(d.l2LeakedCr * RATE.USD_PER_CREDIT, 0);
+      document.getElementById('lane-l2-usd').textContent = fmtUsd(exposureUsd, 0);
     } else {
       if (d.l1Applicable) {
         document.getElementById('lane-l1-bar').style.width = isObserve ? '58%' : '100%';
         document.getElementById('lane-l1-state').textContent = isObserve
-          ? (isEn ? 'OBSERVED @ ' + d.l1Ms + ' ms (Alert Only — Bot Active)' : 'OBSERVADO @ ' + d.l1Ms + ' ms (Solo Alerta — Bot Activo)')
-          : ((isEn ? 'BLOCKED INLINE in ' : 'BLOQUEADO INLINE en ') + d.l1Ms + ' ms');
+          ? (isEn ? 'OBSERVED — Modeled Inline Assumption (Requires Live Org Benchmark; Bot Active)' : 'OBSERVADO — Supuesto Inline Modelado (Req. Benchmark en Org Real; Bot Activo)')
+          : (isEn ? 'MODELED INLINE GATE (Assumed ' + d.l1ModeledMs + ' ms — Requires Live Org Benchmark)' : 'CORTE INLINE MODELADO (Supuesto ' + d.l1ModeledMs + ' ms — Req. Benchmark en Org Real)');
         document.getElementById('lane-l1-leaked').textContent = fmtInt(d.l1LeakedCr) + ' cr';
         document.getElementById('lane-l1-usd').textContent = fmtUsd(d.l1LeakedCr * RATE.USD_PER_CREDIT, 2);
       } else {
         document.getElementById('lane-l1-bar').style.width = '18%';
-        document.getElementById('lane-l1-state').textContent = isEn ? 'N/A (Native bot unwrapped -> Layer 2)' : 'N/A (Bot nativo sin wrapper -> Capa 2)';
+        document.getElementById('lane-l1-state').textContent = isEn ? 'N/A (Native bot unwrapped -> Async Layer 2)' : 'N/A (Bot nativo sin wrapper -> Capa 2 Asíncrona)';
         document.getElementById('lane-l1-leaked').textContent = isEn ? 'Fallback L2' : 'Respaldo C2';
-        document.getElementById('lane-l1-usd').textContent = isEn ? 'USD 0.00 extra' : 'USD 0.00 adicional';
+        document.getElementById('lane-l1-usd').textContent = isEn ? 'No inline cap' : 'Sin corte inline';
       }
       document.getElementById('lane-l2-bar').style.width = isObserve ? '65%' : '100%';
       document.getElementById('lane-l2-state').textContent = isObserve
-        ? (isEn ? 'ALERT ONLY @ ' + (d.l2Ms / 1000).toFixed(2) + ' s (Observe-Only)' : 'SOLO ALERTA @ ' + (d.l2Ms / 1000).toFixed(2) + ' s (Observe-Only)')
-        : ((isEn ? 'BOT INACTIVE in ' : 'BOT INACTIVO en ') + (d.l2Ms / 1000).toFixed(2) + ' s');
+        ? (isEn ? 'ALERT ONLY — Modeled Async Assumption (' + (d.l2ModeledMs / 1000).toFixed(2) + 's; Benchmark Req.)' : 'SOLO ALERTA — Supuesto Async Modelado (' + (d.l2ModeledMs / 1000).toFixed(2) + 's; Req. Benchmark)')
+        : (isEn ? 'MODELED ASYNC BOT INACTIVE (Assumed ' + (d.l2ModeledMs / 1000).toFixed(2) + 's — Requires Live Org Benchmark)' : 'BOT INACTIVO ASYNC MODELADO (Supuesto ' + (d.l2ModeledMs / 1000).toFixed(2) + 's — Req. Benchmark)');
       document.getElementById('lane-l2-leaked').textContent = fmtInt(d.l2LeakedCr) + ' cr';
       document.getElementById('lane-l2-usd').textContent = fmtUsd(d.l2LeakedCr * RATE.USD_PER_CREDIT, 2);
     }
 
-    document.getElementById('lane-stdm-state').textContent = isEn ? 'Trace visible @ 5m (NO STOP)' : 'Traza visible a 5m (SIN FRENO)';
-    document.getElementById('lane-dw-state').textContent = (isEn ? 'Passive Email @ ' : 'Correo Pasivo a ') + hrs + 'h (' + (isEn ? 'NO STOP' : 'SIN FRENO') + ')';
-    document.getElementById('lane-l3-state').textContent = isEn ? 'Reconciled (0 extra cr)' : 'Conciliado (0 cr extra)';
-    document.getElementById('lane-l3-leaked').textContent = isEn ? '0 extra cr' : '0 cr extra';
+    document.getElementById('lane-stdm-bar').style.width = '78%';
+    document.getElementById('lane-stdm-leaked').textContent = fmtInt(d.stdmLeakedCr) + ' cr';
+    document.getElementById('lane-stdm-usd').textContent = fmtUsd(d.stdmLeakedCr * RATE.USD_PER_CREDIT, 0);
+    document.getElementById('lane-stdm-state').textContent = isEn ? 'Modeled ~5m refresh (NO STOP)' : 'Supuesto refresco ~5m (SIN FRENO)';
+
+    document.getElementById('lane-dw-bar').style.width = '100%';
+    document.getElementById('lane-dw-leaked').textContent = fmtInt(d.dwLeakedCr) + ' cr';
+    document.getElementById('lane-dw-usd').textContent = fmtUsd(d.dwLeakedCr * RATE.USD_PER_CREDIT, 0);
+    document.getElementById('lane-dw-state').textContent = (isEn ? 'Passive Alert @ ' : 'Alerta Pasiva a ') + dwLabel + ' (' + (isEn ? 'NO HARD STOP' : 'SIN TOPE DURO') + ')';
+
+    document.getElementById('lane-l3-bar').style.width = '100%';
+    document.getElementById('lane-l3-state').textContent = isEn ? 'Scheduled Reconciliation (Org limits apply)' : 'Conciliación Programada (Aplican límites org)';
+    document.getElementById('lane-l3-leaked').textContent = isEn ? 'Org limits apply' : 'Aplican límites org';
+    document.getElementById('lane-l3-usd').textContent = 'USD 0.00';
 
     const bestMwCr = d.l1Applicable ? d.l1LeakedCr : d.l2LeakedCr;
     const preventedUsd = Math.max(0, (d.dwLeakedCr - bestMwCr) * RATE.USD_PER_CREDIT);
-    const rawPct = d.dwLeakedCr > 0 ? (1 - bestMwCr / d.dwLeakedCr) * 100 : 99.9;
-    const pct = (bestMwCr > 0 ? Math.min(99.99, rawPct) : rawPct).toFixed(2);
     const banner = document.getElementById('lab-summary-banner');
 
     if (d.isWatchdog) {
+      const rateFormula = d.rate + ' actions/s &times; ' + d.crPerAction + ' cr &times; USD 0.005 = ' + fmtUsd(d.crPerSec * RATE.USD_PER_CREDIT, 2) + '/s';
       if (isObserve) {
         banner.className = 'callout callout-amber';
         banner.innerHTML = isEn
-          ? '<strong>Zero-Touch 15m Watchdog Alerted (Observe-Only):</strong> Even though the Flow omitted Layer 1 <code>checkBudget()</code>, <code>FinOpsAnomalyWatchdogScheduler</code> caught the anomaly at T+15m and sent a native Salesforce Bell + Admin Email (0 HTTP callouts) while leaving the bot Active. Switch to <strong>Armed</strong> to auto-save ' + fmtUsd(preventedUsd, 0) + '!'
-          : '<strong>Alerta Watchdog Zero-Touch 15m (Observe-Only):</strong> Aunque el Flow omitió Capa 1 <code>checkBudget()</code>, <code>FinOpsAnomalyWatchdogScheduler</code> detectó la anomalía en T+15m y envió Campana Salesforce + Correo Admin (0 callouts HTTP) dejando el bot Activo. ¡Cambia a <strong>Armado</strong> para ahorrar automáticamente ' + fmtUsd(preventedUsd, 0) + '!';
+          ? '<strong>Unwrapped Agent Stress Scenario (Observe-Only):</strong> 15m is the Watchdog cron polling cadence, NOT guaranteed detection latency. At <strong>' + lagLabel + ' telemetry lag</strong> (' + rateFormula + '), pre-action exposure reaches <strong>' + fmtUsd(exposureUsd, 0) + '</strong> (' + fmtInt(d.l2LeakedCr) + ' cr) while the bot remains Active (stress scenario, not guaranteed cap).'
+          : '<strong>Escenario de Estrés Agente Sin Wrapper (Observe-Only):</strong> 15m es la cadencia cron del Watchdog, NO latencia garantizada. Con <strong>rezago de telemetría ' + lagLabel + '</strong> (' + rateFormula + '), la exposición previa alcanza <strong>' + fmtUsd(exposureUsd, 0) + '</strong> (' + fmtInt(d.l2LeakedCr) + ' cr) con el bot Activo (escenario de estrés, no tope garantizado).';
       } else {
-        banner.className = 'callout callout-success';
+        banner.className = 'callout callout-amber';
         banner.innerHTML = isEn
-          ? '<strong>Zero-Touch 15m Watchdog Auto-Trip Verified:</strong> Even with Layer 1 <code>checkBudget()</code> forgotten, <code>FinOpsAnomalyWatchdogScheduler</code> automatically tripped Layer 2 at T+15m 1.8s — stopping ' + pct + '% of the ' + hrs + 'h leak (' + fmtUsd(preventedUsd, 0) + ' saved) + dispatched native Bell &amp; Admin Email (0 HTTP callouts).'
-          : '<strong>Corte Automático Watchdog 15m Verificado:</strong> Incluso habiendo olvidado Capa 1 <code>checkBudget()</code>, <code>FinOpsAnomalyWatchdogScheduler</code> disparó Capa 2 automáticamente en T+15m 1.8s — frenando el ' + pct + '% de la fuga de ' + hrs + 'h (' + fmtUsd(preventedUsd, 0) + ' ahorrados) + envió Campana y Correo Admin (0 callouts HTTP).';
+          ? '<strong>Unwrapped Agent Stress Scenario (15m Watchdog Cron — Armed):</strong> 15m is the polling cadence, NOT guaranteed detection latency. At <strong>' + lagLabel + ' Digital Wallet telemetry lag</strong> (' + rateFormula + '), modeled pre-action exposure is <strong>' + fmtUsd(exposureUsd, 0) + '</strong> (' + fmtInt(d.l2LeakedCr) + ' cr) before Watchdog trips Layer 2 — stress scenario, NOT a guaranteed cap (Requires Live Org Benchmark).'
+          : '<strong>Escenario de Estrés Agente Sin Wrapper (Cron Watchdog 15m — Armado):</strong> 15m es la cadencia de sondeo, NO latencia garantizada. Con <strong>rezago Digital Wallet de ' + lagLabel + '</strong> (' + rateFormula + '), la exposición previa modelada es <strong>' + fmtUsd(exposureUsd, 0) + '</strong> (' + fmtInt(d.l2LeakedCr) + ' cr) antes del disparo Capa 2 — escenario de estrés, NO tope garantizado (Requiere Benchmark en Org Real).';
       }
     } else if (isObserve) {
       banner.className = 'callout callout-amber';
       banner.innerHTML = isEn
-        ? '<strong>Observe-Only Mode Verified (Safe Rollout):</strong> Threshold breach logged &amp; native Salesforce Bell + Admin Email dispatched (0 HTTP callouts), with zero disruption to active bots. Switch to <strong>Armed</strong> to enforce hard caps and save ' + fmtUsd(preventedUsd, 0) + '.'
-        : '<strong>Modo Observe-Only Verificado (Despliegue Seguro):</strong> Incumplimiento registrado y Campana Salesforce + Correo Admin enviados (0 callouts HTTP), sin detener bots activos. Cambia a <strong>Armado</strong> para aplicar topes duros y ahorrar ' + fmtUsd(preventedUsd, 0) + '.';
+        ? '<strong>Modeled Observe-Only Scenario:</strong> Threshold breach logged &amp; native Salesforce Bell + Admin Email simulated (0 outbound HTTP callouts in core) with bot left Active. All timings are Modeled Scenario Assumptions (Requires Live Org Benchmark).'
+        : '<strong>Escenario Observe-Only Modelado:</strong> Incumplimiento registrado y Campana Salesforce + Correo Admin simulados (0 callouts HTTP salientes en núcleo) dejando el bot Activo. Todos los tiempos son Supuestos de Escenario Modelados (Requiere Benchmark en Org Real).';
     } else {
       banner.className = 'callout callout-success';
       banner.innerHTML = isEn
-        ? '<strong>Cutoff Verified:</strong> MeterWard stopped ' + pct + '% of the spike (' + fmtUsd(preventedUsd, 0) + ' saved vs Digital Wallet ' + hrs + 'h delay) using <strong>0 extra Flex Credits</strong> + dispatched native Bell &amp; Admin Email.'
-        : '<strong>Freno Verificado:</strong> MeterWard detuvo el ' + pct + '% del pico (' + fmtUsd(preventedUsd, 0) + ' ahorrados frente al retraso de ' + hrs + 'h de Digital Wallet) usando <strong>0 Flex Credits adicionales</strong> + envió Campana y Correo Admin.';
+        ? '<strong>Modeled Cutoff Scenario (Requires Live Org Benchmark):</strong> Under modeled assumptions, avoided ' + fmtUsd(preventedUsd, 0) + ' vs passive ' + dwLabel + ' Digital Wallet window (no Agentforce action calls in guardrail core; Apex/Platform Cache org limits apply).'
+        : '<strong>Escenario de Corte Modelado (Requiere Benchmark en Org Real):</strong> Bajo supuestos modelados, evitó ' + fmtUsd(preventedUsd, 0) + ' frente a la ventana pasiva de ' + dwLabel + ' de Digital Wallet (sin llamadas Agentforce en el núcleo guardrail; aplican límites org de Apex/Cache).';
     }
 
     if (popToast) {
@@ -1435,132 +1711,104 @@
 
   function injectLabSpike() {
     resetLab();
-    const cfg = LAB_SCENARIOS[lab.scenario];
-    const mode = lab.mode;
-    const isObserve = mode === 'observe';
-    const rate = Number(document.getElementById('lab-rate').value);
-    const crPerAction = getLabActionCredits();
-    const crPerSec = rate * crPerAction;
-
-    // Exact leaked credits before each lane reacts (honest math!)
-    const l1LeakedCr = cfg.l1Applicable ? Math.round((cfg.l1Ms / 1000) * crPerSec) : null;
-    const l2LeakedCr = Math.round((cfg.l2Ms / 1000) * crPerSec);
-    const stdmLeakedCr = Math.round(cfg.stdmSec * crPerSec);
-    const dwLeakedCr = Math.round(cfg.dwSec * crPerSec);
-
+    const completedPayload = buildLabPayload();
+    const isObserve = completedPayload.mode === 'observe';
+    const lagLabel = formatLagLabel(completedPayload.telemetryLagSec);
+    const dwLabel = formatLagLabel(completedPayload.dwSec);
     const logEl = document.getElementById('lab-trace-log');
     logEl.innerHTML = '';
 
-    const completedPayload = {
-      isWatchdog: Boolean(cfg.isWatchdog),
-      mode: mode,
-      l1Applicable: cfg.l1Applicable,
-      l1Ms: cfg.l1Ms,
-      l2Ms: cfg.l2Ms,
-      dwSec: cfg.dwSec,
-      l1LeakedCr: l1LeakedCr,
-      l2LeakedCr: l2LeakedCr,
-      dwLeakedCr: dwLeakedCr
-    };
-
-    const steps = cfg.isWatchdog ? [
+    const steps = completedPayload.isWatchdog ? [
       {
         delay: 50,
         fn: function () {
           const isEn = state.lang === 'en';
           document.getElementById('lab-clock').textContent = 'T+0 ms';
           appendLabTrace('crit', isEn
-            ? '[T+0 ms] UNWRAPPED AGENT BURST: ' + rate + ' actions/sec x ' + crPerAction + ' cr = ' + fmtInt(crPerSec) + ' cr/sec (' + fmtUsd(crPerSec * RATE.USD_PER_CREDIT, 2) + '/sec) — Flow omitted Layer 1 checkBudget()!'
-            : '[T+0 ms] PICO EN AGENTE SIN WRAPPER: ' + rate + ' acciones/seg × ' + crPerAction + ' cr = ' + fmtInt(crPerSec) + ' cr/seg (' + fmtUsd(crPerSec * RATE.USD_PER_CREDIT, 2) + '/seg) — ¡El Flow olvidó Capa 1 checkBudget()!');
-          document.getElementById('lane-dw-state').textContent = isEn ? 'Blind (pipeline lag)...' : 'Ciego (retraso pipeline)...';
-          document.getElementById('lane-stdm-state').textContent = isEn ? 'Waiting 5m refresh...' : 'Esperando refresco 5m...';
+            ? '[STRESS MODEL T+0] UNWRAPPED AGENT BURST: ' + completedPayload.rate + ' actions/s x ' + completedPayload.crPerAction + ' cr = ' + fmtInt(completedPayload.crPerSec) + ' cr/s (' + fmtUsd(completedPayload.crPerSec * RATE.USD_PER_CREDIT, 2) + '/s) — Flow omitted Layer 1 checkBudget()!'
+            : '[MODELO ESTRÉS T+0] PICO EN AGENTE SIN WRAPPER: ' + completedPayload.rate + ' acciones/s × ' + completedPayload.crPerAction + ' cr = ' + fmtInt(completedPayload.crPerSec) + ' cr/s (' + fmtUsd(completedPayload.crPerSec * RATE.USD_PER_CREDIT, 2) + '/s) — ¡El Flow omitió Capa 1 checkBudget()!');
+          document.getElementById('lane-dw-state').textContent = isEn ? 'Pipeline lag (' + dwLabel + ')...' : 'Rezago pipeline (' + dwLabel + ')...';
+          document.getElementById('lane-stdm-state').textContent = isEn ? 'Modeled ~5m refresh...' : 'Supuesto refresco ~5m...';
         }
       },
       {
-        delay: 420,
+        delay: 380,
         fn: function () {
           const isEn = state.lang === 'en';
-          document.getElementById('lab-clock').textContent = 'T+45 ms';
           document.getElementById('lane-l1-bar').style.width = '12%';
           document.getElementById('lane-l1-state').textContent = isEn
-            ? 'Skipped (Flow omitted checkBudget() -> Watchdog catches)'
-            : 'Omitido (Flow olvidó checkBudget() -> Watchdog lo detecta)';
+            ? 'Not Wrapped (Flow omitted checkBudget() -> Watchdog depends on telemetry lag)'
+            : 'Sin Wrapper (Flow omitió checkBudget() -> Watchdog depende del rezago)';
           document.getElementById('lane-l1-leaked').textContent = isEn ? 'Unwrapped' : 'Sin Wrapper';
-          document.getElementById('lane-l1-usd').textContent = isEn ? 'Watchdog fallback' : 'Respaldo Watchdog';
+          document.getElementById('lane-l1-usd').textContent = isEn ? 'No inline cap' : 'Sin corte inline';
           appendLabTrace('warn', isEn
-            ? '[T+45 ms] LAYER 1 BYPASSED: Developer forgot MeterWard_Budget_Check_Subflow / checkBudget() in Flow Builder -> Zero-Touch 15m Watchdog safety net stands guard.'
-            : '[T+45 ms] CAPA 1 OMITIDA: El desarrollador olvidó MeterWard_Budget_Check_Subflow / checkBudget() en Flow Builder -> la red de seguridad Watchdog Zero-Touch 15m permanece vigilante.');
+            ? '[MODELED] LAYER 1 BYPASSED: Flow lacks MeterWard_Budget_Check_Subflow. Note: 15m Watchdog is cron polling cadence ONLY, NOT guaranteed detection latency.'
+            : '[MODELADO] CAPA 1 OMITIDA: El Flow carece de MeterWard_Budget_Check_Subflow. Nota: Watchdog 15m es SOLO cadencia cron, NO latencia garantizada.');
         }
       },
       {
-        delay: 1000,
+        delay: 900,
         fn: function () {
           const isEn = state.lang === 'en';
-          document.getElementById('lab-clock').textContent = 'T+5 min';
+          document.getElementById('lab-clock').textContent = 'T+5m (Model)';
           document.getElementById('lane-stdm-bar').style.width = '78%';
-          document.getElementById('lane-stdm-state').textContent = isEn ? 'Trace visible @ 5m (NO STOP)' : 'Traza visible a 5m (SIN FRENO)';
-          document.getElementById('lane-stdm-leaked').textContent = fmtInt(stdmLeakedCr) + ' cr';
-          document.getElementById('lane-stdm-usd').textContent = fmtUsd(stdmLeakedCr * RATE.USD_PER_CREDIT, 0);
+          document.getElementById('lane-stdm-state').textContent = isEn ? 'Modeled ~5m refresh (NO STOP)' : 'Supuesto refresco ~5m (SIN FRENO)';
+          document.getElementById('lane-stdm-leaked').textContent = fmtInt(completedPayload.stdmLeakedCr) + ' cr';
+          document.getElementById('lane-stdm-usd').textContent = fmtUsd(completedPayload.stdmLeakedCr * RATE.USD_PER_CREDIT, 0);
           appendLabTrace('warn', isEn
-            ? '[T+5 min] Native STDM refreshed (' + fmtInt(stdmLeakedCr) + ' cr burned) — telemetry only, zero circuit breaker.'
-            : '[T+5 min] STDM nativo actualizado (' + fmtInt(stdmLeakedCr) + ' cr quemados) — solo telemetría, cero circuit breaker.');
+            ? '[MODELED T+5m] STDM Observability refreshed (' + fmtInt(completedPayload.stdmLeakedCr) + ' cr burned) — telemetry only, no hard cap.'
+            : '[MODELADO T+5m] STDM Observability refrescado (' + fmtInt(completedPayload.stdmLeakedCr) + ' cr quemados) — solo telemetría, sin tope duro.');
         }
       },
       {
-        delay: 1700,
+        delay: 1550,
         fn: function () {
           const isEn = state.lang === 'en';
-          document.getElementById('lab-clock').textContent = isObserve ? 'T+15 min' : 'T+15m 1.8s';
+          const exposureUsd = completedPayload.l2LeakedCr * RATE.USD_PER_CREDIT;
+          document.getElementById('lab-clock').textContent = 'T+' + lagLabel + ' (Lag)';
           document.getElementById('pipe-node-2').classList.add('active');
           document.getElementById('pipe-node-5').classList.add('active');
-          document.getElementById('lane-l2-leaked').textContent = fmtInt(l2LeakedCr) + ' cr';
-          document.getElementById('lane-l2-usd').textContent = fmtUsd(l2LeakedCr * RATE.USD_PER_CREDIT, 0);
+          document.getElementById('lane-l2-leaked').textContent = fmtInt(completedPayload.l2LeakedCr) + ' cr';
+          document.getElementById('lane-l2-usd').textContent = fmtUsd(exposureUsd, 0);
 
           if (isObserve) {
             document.getElementById('lane-l2-bar').style.width = '72%';
             document.getElementById('lane-l2-state').textContent = isEn
-              ? 'WATCHDOG ALERT @ 15m (Observe-Only — Bot Active)'
-              : 'ALERTA WATCHDOG @ 15m (Observe-Only — Bot Activo)';
+              ? 'WATCHDOG ALERT after ' + lagLabel + ' lag (15m cron; Observe-Only — Bot Active)'
+              : 'ALERTA WATCHDOG tras rezago ' + lagLabel + ' (cron 15m; Observe-Only — Bot Activo)';
             appendLabTrace('warn', isEn
-              ? '[T+15 min] WATCHDOG SCAN: FinOpsAnomalyWatchdogScheduler detected unwrapped agent spike (' + fmtInt(l2LeakedCr) + ' cr). Mode=OBSERVE_ONLY -> Bot left Active.'
-              : '[T+15 min] ESCANEO WATCHDOG: FinOpsAnomalyWatchdogScheduler detectó pico en agente sin wrapper (' + fmtInt(l2LeakedCr) + ' cr). Modo=OBSERVE_ONLY -> Bot sigue Activo.');
+              ? '[STRESS MODEL T+' + lagLabel + '] WATCHDOG POLL (15m cron cadence): Upstream telemetry arrived after ' + lagLabel + ' lag -> pre-action exposure ' + fmtInt(completedPayload.l2LeakedCr) + ' cr (' + fmtUsd(exposureUsd, 0) + '). Mode=OBSERVE_ONLY -> Bot left Active.'
+              : '[MODELO ESTRÉS T+' + lagLabel + '] SONDEO WATCHDOG (cadencia cron 15m): Telemetría origen llegó tras rezago ' + lagLabel + ' -> exposición previa ' + fmtInt(completedPayload.l2LeakedCr) + ' cr (' + fmtUsd(exposureUsd, 0) + '). Modo=OBSERVE_ONLY -> Bot Activo.');
             appendLabTrace('info', isEn
-              ? '[T+15m 0.2s] FinOpsAlertDispatcher -> Messaging.CustomNotification (Bell) + Admin Email dispatched (0 HTTP callouts, BYO-DAST exempt).'
-              : '[T+15m 0.2s] FinOpsAlertDispatcher -> Messaging.CustomNotification (Campana) + Correo Admin enviados (0 callouts HTTP, exento BYO-DAST).');
+              ? '[MODELED] FinOpsAlertDispatcher -> Messaging.CustomNotification (Bell) + Admin Email (0 outbound HTTP callouts in core; AppExchange review pending).'
+              : '[MODELADO] FinOpsAlertDispatcher -> Messaging.CustomNotification (Campana) + Correo Admin (0 callouts HTTP salientes en núcleo; revisión AppExchange pendiente).');
           } else {
             document.getElementById('pipe-node-3').classList.add('active');
             document.getElementById('pipe-node-4').classList.add('active');
-            document.getElementById('lane-l2-bar').style.width = '100%';
+            document.getElementById('lane-l2-bar').style.width = '90%';
             document.getElementById('lane-l2-state').textContent = isEn
-              ? 'WATCHDOG AUTO-TRIP @ 15m 1.8s (BOT INACTIVE)'
-              : 'CORTE AUTO WATCHDOG @ 15m 1.8s (BOT INACTIVO)';
+              ? 'WATCHDOG TRIP after ' + lagLabel + ' telemetry lag (15m cron — stress scenario, not guaranteed cap)'
+              : 'CORTE WATCHDOG tras rezago ' + lagLabel + ' (cron 15m — escenario de estrés, no tope garantizado)';
+            appendLabTrace('warn', isEn
+              ? '[STRESS MODEL T+' + lagLabel + '] WATCHDOG POLL (15m cron cadence): Upstream telemetry arrived after ' + lagLabel + ' lag -> pre-action exposure = ' + fmtInt(completedPayload.l2LeakedCr) + ' cr (' + fmtUsd(exposureUsd, 0) + ', stress scenario NOT guaranteed cap) -> published FinOps_Circuit_Trip__e.'
+              : '[MODELO ESTRÉS T+' + lagLabel + '] SONDEO WATCHDOG (cadencia cron 15m): Telemetría origen llegó tras rezago ' + lagLabel + ' -> exposición previa = ' + fmtInt(completedPayload.l2LeakedCr) + ' cr (' + fmtUsd(exposureUsd, 0) + ', escenario de estrés NO tope garantizado) -> publicó FinOps_Circuit_Trip__e.');
             appendLabTrace('ok', isEn
-              ? '[T+15 min] WATCHDOG SCAN: FinOpsAnomalyWatchdogScheduler caught unwrapped agent burn (' + fmtInt(l2LeakedCr) + ' cr) -> published FinOps_Circuit_Trip__e!'
-              : '[T+15 min] ESCANEO WATCHDOG: FinOpsAnomalyWatchdogScheduler detectó fuga sin wrapper (' + fmtInt(l2LeakedCr) + ' cr) -> ¡publicó FinOps_Circuit_Trip__e!');
-            appendLabTrace('ok', isEn
-              ? '[T+15m 1.8s] LAYER 2 AUTO-TRIP: AgentKillSwitchQueueable -> BotVersionActivationStatus.InActive + FinOpsAlertDispatcher (Bell + Email, 0 HTTP callouts).'
-              : '[T+15m 1.8s] CORTE AUTO CAPA 2: AgentKillSwitchQueueable -> BotVersionActivationStatus.InActive + FinOpsAlertDispatcher (Campana + Correo, 0 callouts HTTP).');
+              ? '[MODELED ASYNC] AgentKillSwitchQueueable -> BotVersionActivationStatus.InActive (Queueable handoff timing is a Modeled Scenario Assumption — Requires Live Org Benchmark).'
+              : '[MODELADO ASYNC] AgentKillSwitchQueueable -> BotVersionActivationStatus.InActive (El tiempo de ejecución Queueable es un Supuesto Modelado — Requiere Benchmark en Org Real).');
           }
           triggerLabAlertToast(completedPayload);
         }
       },
       {
-        delay: 2550,
+        delay: 2300,
         fn: function () {
           const isEn = state.lang === 'en';
-          const hrs = Math.round(cfg.dwSec / 3600);
-          document.getElementById('lane-dw-bar').style.width = '100%';
-          document.getElementById('lane-dw-leaked').textContent = fmtInt(dwLeakedCr) + ' cr';
-          document.getElementById('lane-dw-usd').textContent = fmtUsd(dwLeakedCr * RATE.USD_PER_CREDIT, 0);
-          document.getElementById('lane-l3-bar').style.width = '100%';
-          document.getElementById('lane-l3-usd').textContent = 'USD 0.00';
-
           appendLabTrace('crit', isEn
-            ? '[T+' + hrs + 'h] Native Digital Wallet passive email arrived AFTER ' + fmtInt(dwLeakedCr) + ' cr (' + fmtUsd(dwLeakedCr * RATE.USD_PER_CREDIT, 0) + ') leaked without a hard stop.'
-            : '[T+' + hrs + 'h] El correo pasivo de Digital Wallet llegó DESPUÉS de fugar ' + fmtInt(dwLeakedCr) + ' cr (' + fmtUsd(dwLeakedCr * RATE.USD_PER_CREDIT, 0) + ') sin tope duro.');
+            ? '[STRESS MODEL T+' + dwLabel + '] Native Digital Wallet passive email arrived AFTER ' + fmtInt(completedPayload.dwLeakedCr) + ' cr (' + fmtUsd(completedPayload.dwLeakedCr * RATE.USD_PER_CREDIT, 0) + ') with NO hard stop.'
+            : '[MODELO ESTRÉS T+' + dwLabel + '] Correo pasivo Digital Wallet llegó DESPUÉS de ' + fmtInt(completedPayload.dwLeakedCr) + ' cr (' + fmtUsd(completedPayload.dwLeakedCr * RATE.USD_PER_CREDIT, 0) + ') sin tope duro.');
           appendLabTrace('ok', isEn
-            ? '[T+24h] LAYER 3 FORENSIC: DigitalWalletTelemetryService reconciled TenantEnrichedUsageEvent__dll + wrote FinOps_Audit_Log__c (0 extra credits).'
-            : '[T+24h] CAPA 3 FORENSE: DigitalWalletTelemetryService concilió TenantEnrichedUsageEvent__dll y registró FinOps_Audit_Log__c (0 créditos extra).');
+            ? '[MODELED] LAYER 3 RECONCILIATION: DigitalWalletTelemetryService scheduled query on TenantEnrichedUsageEvent__dll (standard org limits apply).'
+            : '[MODELADO] CAPA 3 CONCILIACIÓN: DigitalWalletTelemetryService consulta programada en TenantEnrichedUsageEvent__dll (aplican límites org estándar).');
 
           lab.completedData = completedPayload;
           renderLabCompletedState(lab.completedData, false);
@@ -1573,10 +1821,10 @@
           const isEn = state.lang === 'en';
           document.getElementById('lab-clock').textContent = 'T+0 ms';
           appendLabTrace('crit', isEn
-            ? '[T+0 ms] BURST INJECTED: ' + rate + ' actions/sec x ' + crPerAction + ' cr = ' + fmtInt(crPerSec) + ' Flex Credits/sec (' + fmtUsd(crPerSec * RATE.USD_PER_CREDIT, 2) + '/sec)'
-            : '[T+0 ms] PICO INYECTADO: ' + rate + ' acciones/seg × ' + crPerAction + ' cr = ' + fmtInt(crPerSec) + ' Flex Credits/seg (' + fmtUsd(crPerSec * RATE.USD_PER_CREDIT, 2) + '/seg)');
-          document.getElementById('lane-dw-state').textContent = isEn ? 'Blind (pipeline lag)...' : 'Ciego (retraso pipeline)...';
-          document.getElementById('lane-stdm-state').textContent = isEn ? 'Waiting 5m refresh...' : 'Esperando refresco 5m...';
+            ? '[STRESS MODEL T+0] BURST INJECTED: ' + completedPayload.rate + ' actions/s x ' + completedPayload.crPerAction + ' cr = ' + fmtInt(completedPayload.crPerSec) + ' cr/s (' + fmtUsd(completedPayload.crPerSec * RATE.USD_PER_CREDIT, 2) + '/s) — All timings are Modeled Scenario Assumptions (Requires Live Org Benchmark).'
+            : '[MODELO ESTRÉS T+0] PICO INYECTADO: ' + completedPayload.rate + ' acciones/s × ' + completedPayload.crPerAction + ' cr = ' + fmtInt(completedPayload.crPerSec) + ' cr/s (' + fmtUsd(completedPayload.crPerSec * RATE.USD_PER_CREDIT, 2) + '/s) — Todos los tiempos son Supuestos Modelados (Requiere Benchmark en Org Real).');
+          document.getElementById('lane-dw-state').textContent = isEn ? 'Pipeline lag (' + dwLabel + ')...' : 'Rezago pipeline (' + dwLabel + ')...';
+          document.getElementById('lane-stdm-state').textContent = isEn ? 'Modeled ~5m refresh...' : 'Supuesto refresco ~5m...';
         }
       },
       {
@@ -1584,108 +1832,100 @@
         fn: function () {
           const isEn = state.lang === 'en';
           document.getElementById('pipe-node-1').classList.add('active');
-          if (cfg.l1Applicable) {
-            document.getElementById('lab-clock').textContent = 'T+' + cfg.l1Ms + ' ms';
+          if (completedPayload.l1Applicable) {
+            document.getElementById('lab-clock').textContent = 'Modeled L1';
             document.getElementById('lane-l1-bar').style.width = isObserve ? '58%' : '100%';
             document.getElementById('lane-l1-state').textContent = isObserve
-              ? (isEn ? 'OBSERVED @ ' + cfg.l1Ms + ' ms (Alert Only — Bot Active)' : 'OBSERVADO @ ' + cfg.l1Ms + ' ms (Solo Alerta — Bot Activo)')
-              : ((isEn ? 'BLOCKED INLINE in ' : 'BLOQUEADO INLINE en ') + cfg.l1Ms + ' ms');
-            document.getElementById('lane-l1-leaked').textContent = fmtInt(l1LeakedCr) + ' cr';
-            document.getElementById('lane-l1-usd').textContent = fmtUsd(l1LeakedCr * RATE.USD_PER_CREDIT, 2);
+              ? (isEn ? 'OBSERVED — Modeled Inline Assumption (Requires Live Org Benchmark; Bot Active)' : 'OBSERVADO — Supuesto Inline Modelado (Req. Benchmark; Bot Activo)')
+              : (isEn ? 'MODELED INLINE GATE (Assumed ' + completedPayload.l1ModeledMs + ' ms — Requires Live Org Benchmark)' : 'CORTE INLINE MODELADO (Supuesto ' + completedPayload.l1ModeledMs + ' ms — Req. Benchmark)');
+            document.getElementById('lane-l1-leaked').textContent = fmtInt(completedPayload.l1LeakedCr) + ' cr';
+            document.getElementById('lane-l1-usd').textContent = fmtUsd(completedPayload.l1LeakedCr * RATE.USD_PER_CREDIT, 2);
             appendLabTrace(isObserve ? 'warn' : 'ok', isObserve
               ? (isEn
-                ? '[T+' + cfg.l1Ms + ' ms] LAYER 1 OBSERVE-ONLY: MeterWard_Budget_Check_Subflow detected OVER_CAP -> allowed execution & queued native alert.'
-                : '[T+' + cfg.l1Ms + ' ms] CAPA 1 OBSERVE-ONLY: MeterWard_Budget_Check_Subflow detectó OVER_CAP -> permitió ejecución y encoló alerta nativa.')
+                ? '[MODELED L1 ASSUMPTION] MeterWard_Budget_Check_Subflow observed OVER_CAP -> allowed execution & queued native alert (Requires Live Org Benchmark).'
+                : '[SUPUESTO MODELADO C1] MeterWard_Budget_Check_Subflow observó OVER_CAP -> permitió ejecución y encoló alerta nativa (Requiere Benchmark en Org Real).')
               : (isEn
-                ? '[T+' + cfg.l1Ms + ' ms] LAYER 1 TRIP: FinOpsGuardrailService.checkBudget() -> Cache.Org.get(local.FinOpsGuard) = OVER_CAP. Action short-circuited! 0 extra Flex Credits.'
-                : '[T+' + cfg.l1Ms + ' ms] CORTE CAPA 1: FinOpsGuardrailService.checkBudget() -> Cache.Org.get(local.FinOpsGuard) = OVER_CAP. ¡Acción cortocircuitada! 0 Flex Credits extra.'));
+                ? '[MODELED L1 ASSUMPTION] FinOpsGuardrailService.checkBudget() -> Cache.Org.get(local.FinOpsGuard) = OVER_CAP (Assumed ' + completedPayload.l1ModeledMs + ' ms — Requires Live Org Benchmark).'
+                : '[SUPUESTO MODELADO C1] FinOpsGuardrailService.checkBudget() -> Cache.Org.get(local.FinOpsGuard) = OVER_CAP (Supuesto ' + completedPayload.l1ModeledMs + ' ms — Requiere Benchmark en Org Real).'));
           } else {
-            document.getElementById('lab-clock').textContent = 'T+48 ms';
+            document.getElementById('lab-clock').textContent = 'Unwrapped';
             document.getElementById('lane-l1-bar').style.width = '18%';
-            document.getElementById('lane-l1-state').textContent = isEn ? 'N/A (Native bot unwrapped -> Layer 2)' : 'N/A (Bot nativo sin wrapper -> Capa 2)';
+            document.getElementById('lane-l1-state').textContent = isEn ? 'N/A (Native bot unwrapped -> Async Layer 2)' : 'N/A (Bot nativo sin wrapper -> Capa 2 Asíncrona)';
             document.getElementById('lane-l1-leaked').textContent = isEn ? 'Fallback L2' : 'Respaldo C2';
-            document.getElementById('lane-l1-usd').textContent = isEn ? 'USD 0.00 extra' : 'USD 0.00 adicional';
+            document.getElementById('lane-l1-usd').textContent = isEn ? 'No inline cap' : 'Sin corte inline';
             appendLabTrace('warn', isEn
-              ? '[T+48 ms] LAYER 1 HONEST HANDOFF: Unwrapped native Agentforce bot bypassed SDK wrapper -> escalating immediately to Layer 2 Event Kill-Switch.'
-              : '[T+48 ms] RELEVO HONESTO CAPA 1: Bot nativo Agentforce sin wrapper SDK -> escalando inmediatamente al Kill-Switch por Evento Capa 2.');
+              ? '[MODELED] LAYER 1 NOT APPLICABLE: Unwrapped native Agentforce bot bypasses inline wrapper -> escalates to async Layer 2.'
+              : '[MODELADO] CAPA 1 NO APLICA: Bot nativo sin wrapper omite el control inline -> escala a Capa 2 asíncrona.');
           }
           document.getElementById('pipe-node-2').classList.add('active');
           appendLabTrace('info', isEn
-            ? '[T+49 ms] EventBus.publish(FinOps_Usage_Pulse__e) -> async aggregation (zero UNABLE_TO_LOCK_ROW).'
-            : '[T+49 ms] EventBus.publish(FinOps_Usage_Pulse__e) -> agregación asíncrona (cero UNABLE_TO_LOCK_ROW).');
+            ? '[MODELED] EventBus.publish(FinOps_Usage_Pulse__e) -> async aggregation (avoids synchronous row locks).'
+            : '[MODELADO] EventBus.publish(FinOps_Usage_Pulse__e) -> agregación asíncrona (evita bloqueos síncronos de fila).');
         }
       },
       {
-        delay: 850,
+        delay: 820,
         fn: function () {
           const isEn = state.lang === 'en';
           document.getElementById('pipe-node-3').classList.add('active');
-          document.getElementById('lab-clock').textContent = 'T+320 ms';
+          document.getElementById('lab-clock').textContent = 'Async Event';
           document.getElementById('lane-l2-bar').style.width = '48%';
           document.getElementById('lane-l2-state').textContent = isObserve
             ? (isEn ? 'Dispatching native alert...' : 'Enviando alerta nativa...')
-            : (isEn ? 'Queueable enqueued...' : 'Queueable encolado...');
+            : (isEn ? 'Queueable enqueued (modeled)...' : 'Queueable encolado (modelado)...');
           appendLabTrace('info', isEn
-            ? '[T+320 ms] FinOps_Circuit_Trip__e -> FinOpsCircuitTripTrigger ' + (isObserve ? 'invoked FinOpsAlertDispatcher (Observe-Only).' : 'enqueued AgentKillSwitchQueueable (no MIXED_DML_OPERATION).')
-            : '[T+320 ms] FinOps_Circuit_Trip__e -> FinOpsCircuitTripTrigger ' + (isObserve ? 'invocó FinOpsAlertDispatcher (Observe-Only).' : 'encoló AgentKillSwitchQueueable (sin MIXED_DML_OPERATION).'));
+            ? '[MODELED] FinOps_Circuit_Trip__e -> FinOpsCircuitTripTrigger ' + (isObserve ? 'invoked FinOpsAlertDispatcher (Observe-Only).' : 'enqueued AgentKillSwitchQueueable (decoupled from MIXED_DML_OPERATION).')
+            : '[MODELADO] FinOps_Circuit_Trip__e -> FinOpsCircuitTripTrigger ' + (isObserve ? 'invocó FinOpsAlertDispatcher (Observe-Only).' : 'encoló AgentKillSwitchQueueable (desacoplado de MIXED_DML_OPERATION).'));
         }
       },
       {
-        delay: 1450,
+        delay: 1400,
         fn: function () {
           const isEn = state.lang === 'en';
           if (!isObserve) document.getElementById('pipe-node-4').classList.add('active');
           document.getElementById('pipe-node-5').classList.add('active');
-          document.getElementById('lab-clock').textContent = 'T+' + (cfg.l2Ms / 1000).toFixed(2) + ' s';
+          document.getElementById('lab-clock').textContent = 'Modeled L2';
           document.getElementById('lane-l2-bar').style.width = isObserve ? '65%' : '100%';
           document.getElementById('lane-l2-state').textContent = isObserve
-            ? (isEn ? 'ALERT ONLY @ ' + (cfg.l2Ms / 1000).toFixed(2) + ' s (Observe-Only)' : 'SOLO ALERTA @ ' + (cfg.l2Ms / 1000).toFixed(2) + ' s (Observe-Only)')
-            : ((isEn ? 'BOT INACTIVE in ' : 'BOT INACTIVO en ') + (cfg.l2Ms / 1000).toFixed(2) + ' s');
-          document.getElementById('lane-l2-leaked').textContent = fmtInt(l2LeakedCr) + ' cr';
-          document.getElementById('lane-l2-usd').textContent = fmtUsd(l2LeakedCr * RATE.USD_PER_CREDIT, 2);
+            ? (isEn ? 'ALERT ONLY — Modeled Async Assumption (' + (completedPayload.l2ModeledMs / 1000).toFixed(2) + 's; Benchmark Req.)' : 'SOLO ALERTA — Supuesto Async Modelado (' + (completedPayload.l2ModeledMs / 1000).toFixed(2) + 's; Req. Benchmark)')
+            : (isEn ? 'MODELED ASYNC BOT INACTIVE (Assumed ' + (completedPayload.l2ModeledMs / 1000).toFixed(2) + 's — Requires Live Org Benchmark)' : 'BOT INACTIVO ASYNC MODELADO (Supuesto ' + (completedPayload.l2ModeledMs / 1000).toFixed(2) + 's — Req. Benchmark)');
+          document.getElementById('lane-l2-leaked').textContent = fmtInt(completedPayload.l2LeakedCr) + ' cr';
+          document.getElementById('lane-l2-usd').textContent = fmtUsd(completedPayload.l2LeakedCr * RATE.USD_PER_CREDIT, 2);
           appendLabTrace(isObserve ? 'warn' : 'ok', isObserve
             ? (isEn
-              ? '[T+' + cfg.l2Ms + ' ms] OBSERVE-ONLY ALERT: Messaging.CustomNotification (Bell) + Admin Email dispatched (0 HTTP callouts, BYO-DAST exempt). Bot left Active.'
-              : '[T+' + cfg.l2Ms + ' ms] ALERTA OBSERVE-ONLY: Messaging.CustomNotification (Campana) + Correo Admin enviados (0 callouts HTTP, exento BYO-DAST). Bot sigue Activo.')
+              ? '[MODELED L2 ASSUMPTION] OBSERVE-ONLY ALERT: Messaging.CustomNotification (Bell) + Admin Email (0 outbound HTTP callouts in core; AppExchange review pending). Bot left Active.'
+              : '[SUPUESTO MODELADO C2] ALERTA OBSERVE-ONLY: Messaging.CustomNotification (Campana) + Correo Admin (0 callouts HTTP en núcleo; revisión AppExchange pendiente). Bot Activo.')
             : (isEn
-              ? '[T+' + cfg.l2Ms + ' ms] LAYER 2 KILL-SWITCH: BotVersionActivation = InActive + FinOpsAlertDispatcher (Bell + Admin Email, 0 HTTP callouts).'
-              : '[T+' + cfg.l2Ms + ' ms] KILL-SWITCH CAPA 2: BotVersionActivation = InActive + FinOpsAlertDispatcher (Campana + Correo Admin, 0 callouts HTTP).'));
+              ? '[MODELED L2 ASSUMPTION] KILL-SWITCH: BotVersionActivation = InActive (Assumed ' + (completedPayload.l2ModeledMs / 1000).toFixed(2) + 's Queueable handoff — Requires Live Org Benchmark) + FinOpsAlertDispatcher (0 outbound HTTP callouts in core).'
+              : '[SUPUESTO MODELADO C2] KILL-SWITCH: BotVersionActivation = InActive (Supuesto ' + (completedPayload.l2ModeledMs / 1000).toFixed(2) + 's Queueable — Requiere Benchmark en Org Real) + FinOpsAlertDispatcher (0 callouts HTTP en núcleo).'));
           triggerLabAlertToast(completedPayload);
         }
       },
       {
-        delay: 2100,
+        delay: 1950,
         fn: function () {
           const isEn = state.lang === 'en';
-          document.getElementById('lab-clock').textContent = 'T+5 min';
+          document.getElementById('lab-clock').textContent = 'T+5m (Model)';
           document.getElementById('lane-stdm-bar').style.width = '78%';
-          document.getElementById('lane-stdm-state').textContent = isEn ? 'Trace visible @ 5m (NO STOP)' : 'Traza visible a 5m (SIN FRENO)';
-          document.getElementById('lane-stdm-leaked').textContent = fmtInt(stdmLeakedCr) + ' cr';
-          document.getElementById('lane-stdm-usd').textContent = fmtUsd(stdmLeakedCr * RATE.USD_PER_CREDIT, 0);
+          document.getElementById('lane-stdm-state').textContent = isEn ? 'Modeled ~5m refresh (NO STOP)' : 'Supuesto refresco ~5m (SIN FRENO)';
+          document.getElementById('lane-stdm-leaked').textContent = fmtInt(completedPayload.stdmLeakedCr) + ' cr';
+          document.getElementById('lane-stdm-usd').textContent = fmtUsd(completedPayload.stdmLeakedCr * RATE.USD_PER_CREDIT, 0);
           appendLabTrace('warn', isEn
-            ? '[T+5 min] Native STDM Observability refreshed. Without MeterWard, ' + fmtInt(stdmLeakedCr) + ' cr (' + fmtUsd(stdmLeakedCr * RATE.USD_PER_CREDIT, 0) + ') already burned — still NO hard stop.'
-            : '[T+5 min] Observabilidad STDM nativa actualizada. Sin MeterWard ya se quemaron ' + fmtInt(stdmLeakedCr) + ' cr (' + fmtUsd(stdmLeakedCr * RATE.USD_PER_CREDIT, 0) + ') — aún SIN tope duro.');
+            ? '[MODELED T+5m] Native STDM Observability refreshed (' + fmtInt(completedPayload.stdmLeakedCr) + ' cr burned) — telemetry only, no hard cap.'
+            : '[MODELADO T+5m] STDM Observability refrescado (' + fmtInt(completedPayload.stdmLeakedCr) + ' cr quemados) — solo telemetría, sin tope duro.');
         }
       },
       {
-        delay: 2750,
+        delay: 2500,
         fn: function () {
           const isEn = state.lang === 'en';
           document.getElementById('pipe-node-5').classList.add('active');
-          const hrs = Math.round(cfg.dwSec / 3600);
-          document.getElementById('lane-dw-bar').style.width = '100%';
-          document.getElementById('lane-dw-leaked').textContent = fmtInt(dwLeakedCr) + ' cr';
-          document.getElementById('lane-dw-usd').textContent = fmtUsd(dwLeakedCr * RATE.USD_PER_CREDIT, 0);
-
-          document.getElementById('lane-l3-bar').style.width = '100%';
-          document.getElementById('lane-l3-usd').textContent = 'USD 0.00';
-
           appendLabTrace('crit', isEn
-            ? '[T+' + hrs + 'h] Native Digital Wallet alert fired AFTER ' + fmtInt(dwLeakedCr) + ' cr (' + fmtUsd(dwLeakedCr * RATE.USD_PER_CREDIT, 0) + ') leaked into arrears overages.'
-            : '[T+' + hrs + 'h] Alerta nativa de Digital Wallet disparada DESPUÉS de fugar ' + fmtInt(dwLeakedCr) + ' cr (' + fmtUsd(dwLeakedCr * RATE.USD_PER_CREDIT, 0) + ') en overages.');
+            ? '[STRESS MODEL T+' + dwLabel + '] Native Digital Wallet passive alert fired AFTER ' + fmtInt(completedPayload.dwLeakedCr) + ' cr (' + fmtUsd(completedPayload.dwLeakedCr * RATE.USD_PER_CREDIT, 0) + ') with NO hard stop.'
+            : '[MODELO ESTRÉS T+' + dwLabel + '] Alerta pasiva Digital Wallet disparada DESPUÉS de ' + fmtInt(completedPayload.dwLeakedCr) + ' cr (' + fmtUsd(completedPayload.dwLeakedCr * RATE.USD_PER_CREDIT, 0) + ') sin tope duro.');
           appendLabTrace('ok', isEn
-            ? '[T+24h] LAYER 3 FORENSIC: DigitalWalletTelemetryService reconciled TenantEnrichedUsageEvent__dll + wrote FinOps_Audit_Log__c (WITH USER_MODE, 0 extra credits).'
-            : '[T+24h] CAPA 3 FORENSE: DigitalWalletTelemetryService concilió TenantEnrichedUsageEvent__dll y registró FinOps_Audit_Log__c (WITH USER_MODE, 0 créditos extra).');
+            ? '[MODELED] LAYER 3 RECONCILIATION: DigitalWalletTelemetryService scheduled reconciliation on TenantEnrichedUsageEvent__dll (standard org limits apply).'
+            : '[MODELADO] CAPA 3 CONCILIACIÓN: DigitalWalletTelemetryService conciliación programada en TenantEnrichedUsageEvent__dll (aplican límites org estándar).');
 
           lab.completedData = completedPayload;
           renderLabCompletedState(lab.completedData, false);
@@ -1716,7 +1956,7 @@
       diff: [
         '@@ Auto_Enrich_Lead_On_Save.flow-meta.xml @@',
         '- <triggerType>RecordAfterSave</triggerType>',
-        '- <filterFormula>TRUE</filterFormula> <!-- Fires on EVERY Lead edit! 10x Trap -->',
+        '- <filterFormula>TRUE</filterFormula> <!-- Fires on EVERY Lead edit! Unfiltered DML fan-out -->',
         '+ <filterFormula>ISNEW() || ISCHANGED({!$Record.Company})</filterFormula>',
         '+ <subflows><flowName>MeterWard_Budget_Check_Subflow</flowName></subflows>',
         '@@ LeadTriggerHandler.cls @@',
@@ -1770,12 +2010,12 @@
         '@@ Orders_RealTime_Sync.dataStream-meta.xml @@',
         '- <refreshFrequency>EVERY_15_MINUTES</refreshFrequency> <!-- 64% off-hours idle burn -->',
         '+ <refreshFrequency>BUSINESS_HOURS_HOURLY</refreshFrequency>',
-        '+ <sandboxThrottleCap>2500</sandboxThrottleCap> <!-- Prevents USD 2,000 blind Sandbox leak -->'
+        '+ <sandboxThrottleCap>2500</sandboxThrottleCap> <!-- Caps shared-pool Sandbox QA burn -->'
       ]
     },
     pr439: {
-      titleEs: 'PR #439 — Acción consulta de pedidos con Guardrail <50ms y pre-filtro',
-      titleEn: 'PR #439 — Guarded Order Status action with <50ms wrapper & deterministic pre-filter',
+      titleEs: 'PR #439 — Acción consulta de pedidos con Guardrail inline y pre-filtro',
+      titleEn: 'PR #439 — Guarded Order Status action with inline wrapper & deterministic pre-filter',
       branch: 'feat/order-status-guarded-action',
       files: 'OrderStatusGuardAction.cls, OrderStatusGuardActionTest.cls',
       invocations: 18000,
@@ -1786,7 +2026,7 @@
       wrapped: true,
       diff: [
         '@@ OrderStatusGuardAction.cls @@',
-        '+ // Verified FinOps Compliant (Exit Code 0)',
+        '+ // Guardrail Pattern Detected (Exit Code 0)',
         '+ FinOpsGuardrailService.GuardrailRequest gReq = new FinOpsGuardrailService.GuardrailRequest();',
         '+ gReq.botApiName = \'Order_Bot\';',
         '+ gReq.actionUnits = ids.size();',
@@ -1813,7 +2053,7 @@
         '+ gReq.botApiName = AGENT_API_NAME;',
         '+ gReq.actionUnits = 1;',
         '+ if (FinOpsGuardrailService.checkBudget(gReq).allowed) {',
-        '+     // Execute metered Agentforce action inside hard cap (<50ms cache check)',
+        '+     // Execute metered Agentforce action inside configured cap (Modeled Assumption — Benchmark Required)',
         '+ }'
       ]
     }
@@ -1904,23 +2144,23 @@
     document.getElementById('pr-prod-usd').textContent = fmtUsd(prodUsdMo, 0) + perMo;
     document.getElementById('pr-delta-credits').textContent = '+' + fmtInt(prodCreditsMo) + ' Flex Credits' + perMo;
     document.getElementById('pr-sandbox-usd').textContent = fmtUsd(sbxUsdMo, 0) + perMo;
-    document.getElementById('pr-sandbox-credits').textContent = fmtInt(sbxCreditsMo) + (isEn ? ' cr • Blind in Digital Wallet' : ' cr • Invisible en Digital Wallet');
+    document.getElementById('pr-sandbox-credits').textContent = fmtInt(sbxCreditsMo) + (isEn ? ' cr • Shared Prod Pool (No Native Sub-Quota)' : ' cr • Pool Compartido (Sin Sub-Cuota Nativa)');
     document.getElementById('pr-annual-usd').textContent = fmtUsd(combinedAnnualUsd, 0) + perYr;
     document.getElementById('pr-meterward-savings').textContent =
       savingsAnnualUsd > 0
         ? fmtUsd(savingsAnnualUsd, 0) + perYr
-        : (isEn ? 'Optimal (-28%)' : 'Óptimo (-28%)');
+        : (isEn ? 'Optimal (-28% modeled)' : 'Óptimo (-28% modelado)');
 
     // Findings
     const findings = [];
     if (trap10x) {
       findings.push({
         sev: 'critical',
-        code: 'MeterWard-FLOW-10X',
-        title: isEn ? '10x Flow / Trigger Cost Escalation Trap' : 'Trampa 10x de Escalación Flow / Trigger',
+        code: 'MeterWard-DML-FANOUT',
+        title: isEn ? 'Unfiltered DML-to-AI Fan-Out Risk (Missing Entry Filter / ISCHANGED Guard)' : 'Riesgo Fan-Out DML-a-IA Sin Filtro (Sin Condición de Entrada / ISCHANGED)',
         body: isEn
-          ? 'Automation escalates USD 0.01 (2 cr) record updates into USD 0.10 (20 cr) metered Agentforce actions without ISCHANGED() entry guard.'
-          : 'La automatización escala actualizaciones de USD 0.01 (2 cr) a acciones Agentforce de USD 0.10 (20 cr) sin filtro ISCHANGED().'
+          ? 'Record-triggered automation invokes metered Agentforce actions (20 cr list) on bulk/routine DML updates without an ISCHANGED() entry guard.'
+          : 'La automatización disparada por registro invoca acciones Agentforce (20 cr lista) en cambios masivos/rutinarios sin filtro ISCHANGED().'
       });
     }
     if (loopRisk) {
@@ -1929,18 +2169,18 @@
         code: 'MeterWard-APEX-LOOP',
         title: isEn ? 'Unbounded Queueable / Recursion Burn Risk' : 'Riesgo de Bucle Queueable / Recursión Sin Tope',
         body: isEn
-          ? 'Async retry or Flow loop lacks max-retry ceiling and FinOps circuit check. Single error spike multiplies monthly burn >3x.'
-          : 'Reintento asíncrono o bucle en Flow sin techo de reintentos ni verificación de circuito FinOps. Un fallo multiplica el consumo >3x.'
+          ? 'Async retry or Flow loop lacks max-retry ceiling and FinOps circuit check. Error retries can amplify monthly consumption significantly.'
+          : 'Reintento asíncrono o bucle en Flow sin techo de reintentos ni verificación de circuito FinOps. Los reintentos pueden amplificar el consumo mensual.'
       });
     }
     if (sbxUsdMo >= 500) {
       findings.push({
         sev: 'warn',
-        code: 'MeterWard-SBX-BLIND',
-        title: isEn ? 'Unmonitored Sandbox Flex Credit Leak (16 cr/action)' : 'Fuga de Flex Credits en Sandbox (16 cr/acción)',
+        code: 'MeterWard-SBX-POOL',
+        title: isEn ? 'Unthrottled Shared-Pool Sandbox Burn (16 cr/action)' : 'Consumo Sandbox en Pool Compartido Sin Tope (16 cr/acción)',
         body: isEn
-          ? fmtInt(sbxRuns) + ' QA runs burn ' + fmtUsd(sbxUsdMo, 0) + '/mo (' + fmtInt(sbxCreditsMo) + ' cr). Salesforce Digital Wallet is 100% blind in Sandboxes.'
-          : fmtInt(sbxRuns) + ' pruebas QA queman ' + fmtUsd(sbxUsdMo, 0) + '/mes (' + fmtInt(sbxCreditsMo) + ' cr). Digital Wallet no opera en Sandboxes.'
+          ? fmtInt(sbxRuns) + ' QA runs consume ' + fmtUsd(sbxUsdMo, 0) + '/mo (' + fmtInt(sbxCreditsMo) + ' cr list) from the shared production pool without native Sandbox sub-quotas.'
+          : fmtInt(sbxRuns) + ' pruebas QA consumen ' + fmtUsd(sbxUsdMo, 0) + '/mes (' + fmtInt(sbxCreditsMo) + ' cr lista) del pool compartido de producción sin sub-cuotas nativas de Sandbox.'
       });
     }
     if (!wrapped) {
@@ -1949,18 +2189,18 @@
         code: 'MeterWard-NO-GUARD',
         title: isEn ? 'Missing FinOpsGuardrailService.checkBudget() Wrapper' : 'Falta Wrapper FinOpsGuardrailService.checkBudget()',
         body: isEn
-          ? 'Action cannot be short-circuited in <50ms by Layer 1 Platform Cache. Add 2-line guardrail before production deploy.'
-          : 'La acción no puede frenarse en <50ms desde Platform Cache Capa 1. Añade el wrapper de 2 líneas antes de desplegar.'
+          ? 'Action cannot be gated inline by Layer 1 Platform Cache (timings require live org benchmark). Add the prebuilt subflow or wrapper before production deploy.'
+          : 'La acción no puede filtrarse en línea desde Platform Cache Capa 1 (los tiempos requieren benchmark en org real). Añade el subflow o wrapper antes de producción.'
       });
     }
     if (findings.length === 0) {
       findings.push({
         sev: 'pass',
         code: 'MeterWard-PASS-2GP',
-        title: isEn ? 'FinOps Guardrails & Deterministic Pre-Filter Verified' : 'Guardrails FinOps y Pre-Filtro Determinista Verificados',
+        title: isEn ? 'Per-Resource Guardrail & Deterministic Pre-Filter Detected' : 'Guardrail Por Recurso y Pre-Filtro Determinista Detectados',
         body: isEn
-          ? 'Layer 1 checkBudget() present (<50ms, 0 extra Flex Credits), WITH USER_MODE enforced, Sandbox load bounded. Safe to merge.'
-          : 'Capa 1 checkBudget() presente (<50ms, 0 Flex Credits extra), WITH USER_MODE aplicado y carga Sandbox acotada. Aprobado para merge.'
+          ? 'Layer 1 checkBudget() present (no Agentforce action calls in guardrail core; org limits apply), WITH USER_MODE enforced, Sandbox load bounded.'
+          : 'Capa 1 checkBudget() presente (sin invocaciones Agentforce en el núcleo guardrail; aplican límites org), WITH USER_MODE aplicado y carga Sandbox acotada.'
       });
     }
 
@@ -1983,29 +2223,29 @@
 
     // GitHub PR Bot Markdown comment (EN & ES)
     const md = isEn ? [
-      '### MeterWard FinOps Guard — Pre-Deploy Credit-Diff Report',
-      '| Metric | Sandbox (16 cr) | Production (' + effectiveProdCrPerCall + ' cr) | Verdict |',
+      '### MeterWard FinOps Guard — Pre-Deploy Credit-Diff Preview (ILLUSTRATIVE SIMULATION OUTPUT)',
+      '| Metric | Sandbox (16 cr list) | Production (' + effectiveProdCrPerCall + ' cr list) | Verdict |',
       '| :--- | ---: | ---: | :---: |',
-      '| Monthly Flex Credits | ' + fmtInt(sbxCreditsMo) + ' cr | ' + fmtInt(prodCreditsMo) + ' cr | **' + verdict + '** |',
-      '| Estimated Monthly Spend | ' + fmtUsd(sbxUsdMo, 0) + ' | ' + fmtUsd(prodUsdMo, 0) + ' | Exit `' + exitCode + '` |',
-      '| Annualized Impact | ' + fmtUsd(sbxUsdMo * 12, 0) + ' | ' + fmtUsd(prodUsdMo * 12, 0) + ' | ' + fmtUsd(combinedAnnualUsd, 0) + '/yr |',
+      '| Modeled Monthly Flex Credits | ' + fmtInt(sbxCreditsMo) + ' cr | ' + fmtInt(prodCreditsMo) + ' cr | **' + verdict + '** |',
+      '| Illustrative Monthly List Estimate | ' + fmtUsd(sbxUsdMo, 0) + ' | ' + fmtUsd(prodUsdMo, 0) + ' | Exit `' + exitCode + '` |',
+      '| Illustrative Annualized Impact | ' + fmtUsd(sbxUsdMo * 12, 0) + ' | ' + fmtUsd(prodUsdMo * 12, 0) + ' | ' + fmtUsd(combinedAnnualUsd, 0) + '/yr |',
       '',
       '**Detected Rules:** ' + findings.map(function (f) { return '`' + f.code + '`'; }).join(', '),
       '**Recommended Action:** ' + (verdict === 'PASS'
-        ? 'All FinOps guardrails verified. Ready to merge.'
-        : 'Wrap action with `FinOpsGuardrailService.checkBudget()` and eliminate 10x/loop triggers to save up to ' + fmtUsd(savingsAnnualUsd, 0) + '/yr.')
+        ? 'Per-resource guardrails detected. Validate real volume with `--monthly-volume` and contracted rates via `--rate-card`.'
+        : 'Wrap action with `FinOpsGuardrailService.checkBudget()` and eliminate unfiltered DML fan-out / recursion loops (modeled list delta: ' + fmtUsd(savingsAnnualUsd, 0) + '/yr; actual savings depend on contracted rates & org volume).')
     ].join('\n') : [
-      '### MeterWard FinOps Guard — Reporte CI/CD Credit-Diff Pre-Deploy',
-      '| Métrica | Sandbox (16 cr) | Producción (' + effectiveProdCrPerCall + ' cr) | Veredicto |',
+      '### MeterWard FinOps Guard — Vista Previa CI/CD Credit-Diff (SALIDA DE SIMULACIÓN ILUSTRATIVA)',
+      '| Métrica | Sandbox (16 cr lista) | Producción (' + effectiveProdCrPerCall + ' cr lista) | Veredicto |',
       '| :--- | ---: | ---: | :---: |',
-      '| Flex Credits Mensuales | ' + fmtInt(sbxCreditsMo) + ' cr | ' + fmtInt(prodCreditsMo) + ' cr | **' + verdict + '** |',
-      '| Gasto Mensual Estimado | ' + fmtUsd(sbxUsdMo, 0) + ' | ' + fmtUsd(prodUsdMo, 0) + ' | Salida `' + exitCode + '` |',
-      '| Impacto Anualizado | ' + fmtUsd(sbxUsdMo * 12, 0) + ' | ' + fmtUsd(prodUsdMo * 12, 0) + ' | ' + fmtUsd(combinedAnnualUsd, 0) + '/año |',
+      '| Flex Credits Mensuales Modelados | ' + fmtInt(sbxCreditsMo) + ' cr | ' + fmtInt(prodCreditsMo) + ' cr | **' + verdict + '** |',
+      '| Estimación Lista Mensual Ilustrativa | ' + fmtUsd(sbxUsdMo, 0) + ' | ' + fmtUsd(prodUsdMo, 0) + ' | Salida `' + exitCode + '` |',
+      '| Impacto Anualizado Ilustrativo | ' + fmtUsd(sbxUsdMo * 12, 0) + ' | ' + fmtUsd(prodUsdMo * 12, 0) + ' | ' + fmtUsd(combinedAnnualUsd, 0) + '/año |',
       '',
       '**Reglas Detectadas:** ' + findings.map(function (f) { return '`' + f.code + '`'; }).join(', '),
       '**Acción Recomendada:** ' + (verdict === 'PASS'
-        ? 'Todos los guardrails FinOps verificados. Aprobado para merge.'
-        : 'Envuelve la acción con `FinOpsGuardrailService.checkBudget()` y elimina trampas 10x/bucles para ahorrar hasta ' + fmtUsd(savingsAnnualUsd, 0) + '/año.')
+        ? 'Guardrails por recurso detectados. Valida el volumen real con `--monthly-volume` y tarifas contratadas vía `--rate-card`.'
+        : 'Envuelve la acción con `FinOpsGuardrailService.checkBudget()` y elimina fan-out DML sin filtro / bucles (delta lista modelado: ' + fmtUsd(savingsAnnualUsd, 0) + '/año; el ahorro real depende de tarifas contratadas y volumen).')
     ].join('\n');
     document.getElementById('pr-md-preview').textContent = md;
   }
@@ -2024,43 +2264,43 @@
   const DEFAULT_ANOMALIES = [
     {
       id: 'mar26', periodEn: 'Mar 2026', periodEs: 'Mar 2026', selected: false,
-      catEs: 'Consumo Normal Conciliado (Order Form OK)',
-      catEn: 'Normal Reconciled Usage (Matches Order Form)',
+      catEs: 'Consumo Dentro de Tolerancia (Muestra)',
+      catEn: 'Usage Within Tolerance (Sample)',
       verifiedCr: 3420000, billedCr: 3425000, sev: 'ok',
-      evidenceEn: 'TenantEnrichedUsageEvent__dll delta <0.15% (rounding tolerance).',
-      evidenceEs: 'Delta en TenantEnrichedUsageEvent__dll <0.15% (tolerancia de redondeo).'
+      evidenceEn: 'Illustrative sample delta <0.15% (rounding tolerance).',
+      evidenceEs: 'Delta ilustrativo de muestra <0.15% (tolerancia de redondeo).'
     },
     {
       id: 'apr26', periodEn: 'Apr 2026', periodEs: 'Abr 2026', selected: false,
-      catEs: 'Variación Menor de Propagación de Tags (24h)',
-      catEn: 'Minor Tag Propagation Lag Variance (24h)',
+      catEs: 'Variación Menor de Propagación de Etiquetas (Muestra)',
+      catEn: 'Minor Tag Propagation Lag Variance (Sample)',
       verifiedCr: 3610000, billedCr: 3630000, sev: 'low',
-      evidenceEn: 'Custom Consumption Tag retroactive delay (within 0.55% SLA).',
-      evidenceEs: 'Retraso retroactivo de etiqueta de consumo (dentro de SLA 0.55%).'
+      evidenceEn: 'Illustrative custom tag delay (0.55% variance; review against invoice cutoff).',
+      evidenceEs: 'Retraso ilustrativo de etiquetas (variación 0.55%; revisar corte de factura).'
     },
     {
       id: 'may26', periodEn: 'May 2026', periodEs: 'May 2026', selected: true,
-      catEs: 'Regresión Doble Cobro CXI / Data 360 Metering',
-      catEn: 'CXI / Data 360 Double-Metering Billing Regression',
+      catEs: 'Posible Diferencia CXI / Data 360 — Pendiente de Revisión',
+      catEn: 'Potential CXI / Data 360 Metering Variance — Pending Review',
       verifiedCr: 3890000, billedCr: 4310000, sev: 'critical',
-      evidenceEn: 'Duplicate UsageEvent batch IDs in TenantEnrichedUsageEvent__dll (+420,000 cr billed twice).',
-      evidenceEs: 'IDs de lote UsageEvent duplicados en TenantEnrichedUsageEvent__dll (+420,000 cr cobrados dos veces).'
+      evidenceEn: 'Sample +420,000 cr delta flagged for human review; joint CXI and Agentforce usage alone does NOT prove double-billing.',
+      evidenceEs: 'Delta de muestra +420,000 cr marcado para revisión humana; el uso conjunto de CXI y Agentforce NO prueba doble facturación.'
     },
     {
       id: 'jun26', periodEn: 'Jun 2026', periodEs: 'Jun 2026', selected: true,
-      catEs: 'Cascada Trampa 10x Flow Sin Desglose en Factura',
-      catEn: 'Unitemized 10x Flow Trigger Escalation Charge',
+      catEs: 'Pico de Volumen por Fan-Out DML-a-IA — Pendiente de Revisión',
+      catEn: 'Unfiltered DML-to-AI Fan-Out Volume Variance — Pending Review',
       verifiedCr: 4050000, billedCr: 4730000, sev: 'critical',
-      evidenceEn: 'Record-triggered Flow billed at 20 cr vs contracted 2 cr prompt rate (+680,000 cr variance).',
-      evidenceEs: 'Flow disparado por registro cobrado a 20 cr vs tarifa contratada de 2 cr (+680,000 cr de desviación).'
+      evidenceEn: 'Sample +680,000 cr variance requires Order Form rate-card reconciliation before any vendor inquiry.',
+      evidenceEs: 'Variación de muestra +680,000 cr requiere conciliación con el Order Form antes de cualquier consulta al proveedor.'
     },
     {
       id: 'jul26', periodEn: 'Jul 2026', periodEs: 'Jul 2026', selected: true,
-      catEs: 'Sandbox QA Facturado a Tarifa Prod (20 cr vs 16 cr)',
-      catEn: 'Sandbox QA Billed at Prod Rate (20 cr vs 16 cr)',
+      catEs: 'Posible Diferencia de Tarifa Sandbox (20 cr vs 16 cr) — Pendiente',
+      catEn: 'Potential Sandbox Rate Variance (20 cr vs 16 cr) — Pending Review',
       verifiedCr: 4120000, billedCr: 4310000, sev: 'warn',
-      evidenceEn: 'Sandbox org IDs billed at 20 cr instead of contracted 16 cr Sandbox discount (+190,000 cr).',
-      evidenceEs: 'IDs de org Sandbox facturados a 20 cr en lugar del descuento contratado de 16 cr (+190,000 cr).'
+      evidenceEn: 'Illustrative +190,000 cr variance — verify Sandbox entitlement terms on signed Order Form.',
+      evidenceEs: 'Variación ilustrativa +190,000 cr — verificar términos de Sandbox en el Order Form firmado.'
     }
   ];
 
@@ -2162,11 +2402,11 @@
       {
         id: 'flex_mw',
         title: 'Flex Credits + MeterWard Guard',
-        badge: isEn ? 'PROTECTED & AUDITED' : 'PROTEGIDO Y AUDITADO',
+        badge: isEn ? 'MODELED SENSITIVITY' : 'SENSIBILIDAD MODELADA',
         cost: flexWithMwAnnual,
         note: isEn
-          ? 'Includes ' + discountPct + '% Order Form discount, -18% leak elimination & MeterWard 2GP (' + fmtUsd(mwLicense, 0) + '/yr). Hard spend caps included.'
-          : 'Incluye ' + discountPct + '% dto. Order Form, -18% fugas eliminadas y MeterWard 2GP (' + fmtUsd(mwLicense, 0) + '/año). Topes duros incluidos.',
+          ? 'Illustrative model: ' + discountPct + '% Order Form discount, -18% modeled waste assumption & MeterWard 2GP (' + fmtUsd(mwLicense, 0) + '/yr). Does not reduce committed unused prepaid pools.'
+          : 'Modelo ilustrativo: ' + discountPct + '% dto. Order Form, supuesto -18% de reducción operativa y MeterWard 2GP (' + fmtUsd(mwLicense, 0) + '/año). No reduce pools prepagos ya comprometidos.',
         warn: false
       },
       {
@@ -2228,8 +2468,8 @@
     const savingsVsWorst = Math.max(0, maxCost - bestModel.cost);
     const bannerEl = document.getElementById('cfo-opt-banner');
     bannerEl.innerHTML = isEn
-      ? '<strong>CFO Recommendation:</strong> <strong>' + escapeHtml(bestModel.title) + '</strong> is optimal at <strong>' + fmtUsd(bestModel.cost, 0) + '/yr</strong> — saving up to <strong>' + fmtUsd(savingsVsWorst, 0) + '/yr</strong> vs highest option and <strong>' + fmtUsd(savingsVsMule, 0) + '/yr</strong> vs Flex + MuleSoft Agent Fabric.'
-      : '<strong>Recomendación CFO:</strong> <strong>' + escapeHtml(bestModel.title) + '</strong> es la opción óptima con <strong>' + fmtUsd(bestModel.cost, 0) + '/año</strong> — ahorrando hasta <strong>' + fmtUsd(savingsVsWorst, 0) + '/año</strong> frente a la alternativa más costosa y <strong>' + fmtUsd(savingsVsMule, 0) + '/año</strong> frente a Flex + MuleSoft Agent Fabric.';
+      ? '<strong>Illustrative Sensitivity Summary:</strong> Under these modeled assumptions, <strong>' + escapeHtml(bestModel.title) + '</strong> models lowest at <strong>' + fmtUsd(bestModel.cost, 0) + '/yr</strong> (delta up to <strong>' + fmtUsd(savingsVsWorst, 0) + '/yr</strong> vs highest option and <strong>' + fmtUsd(savingsVsMule, 0) + '/yr</strong> vs Flex + MuleSoft; validate against your signed Order Form &amp; committed minimums).'
+      : '<strong>Resumen Ilustrativo de Sensibilidad:</strong> Bajo estos supuestos modelados, <strong>' + escapeHtml(bestModel.title) + '</strong> resulta menor con <strong>' + fmtUsd(bestModel.cost, 0) + '/año</strong> (diferencia de hasta <strong>' + fmtUsd(savingsVsWorst, 0) + '/año</strong> vs opción más alta y <strong>' + fmtUsd(savingsVsMule, 0) + '/año</strong> vs Flex + MuleSoft; validar con tu Order Form firmado y mínimos comprometidos).';
   }
 
   function renderAnomalies() {
@@ -2322,41 +2562,43 @@
 
   function exportChargebackCsv() {
     const header = [
-      'Cost_Center_GL', 'Department_BU', 'Std_Actions_20cr', 'Voice_Actions_30cr', 'Sandbox_Actions_16cr',
-      'Total_Flex_Credits', 'Unit_Rate_USD', 'Monthly_Cost_USD', 'Annual_RunRate_USD', 'Monthly_Budget_USD',
-      'Budget_Variance_USD', 'FOCUS_Provider', 'FOCUS_Meter_Category'
+      'Simulation_Basis', 'Cost_Center_GL', 'Department_BU', 'Std_Actions_20cr', 'Voice_Actions_30cr', 'Sandbox_Actions_16cr',
+      'Total_Flex_Credits', 'List_Unit_Rate_USD', 'Estimated_Monthly_Cost_USD', 'Projected_Annual_RunRate_USD', 'Monthly_Budget_USD',
+      'Budget_Variance_USD', 'ERP_Schema_Note'
     ];
     const rows = [header.map(csvCell).join(',')];
     cfoDepts.forEach(function (d) {
       const m = computeDeptMetrics(d);
       rows.push([
+        'ILLUSTRATIVE_SIMULATION_MODELED_ASSUMPTIONS_ONLY',
         d.gl, deptName(d), d.std, d.voice, d.sbx, m.totalCr,
         RATE.USD_PER_CREDIT.toFixed(3), m.monthlyUsd.toFixed(2), (m.monthlyUsd * 12).toFixed(2),
-        d.budget.toFixed(2), m.varianceUsd.toFixed(2), 'Salesforce', 'Agentforce_and_Data360_Flex_Credits'
+        d.budget.toFixed(2), m.varianceUsd.toFixed(2), 'Validate_Schema_And_BillingPeriodEnd_Before_ERP_or_FOCUS_Import'
       ].map(csvCell).join(','));
     });
     const csv = '\uFEFF' + rows.join('\r\n');
-    downloadBlob('MeterWard-cfo-chargeback-focus-2026.csv', csv, 'text/csv;charset=utf-8;');
-    showToast(state.lang === 'en' ? 'Accounting CSV downloaded (NetSuite/SAP/FOCUS ready).' : 'CSV contable descargado (listo para NetSuite/SAP/FOCUS).');
+    downloadBlob('MeterWard-illustrative-estimated-allocation-2026.csv', csv, 'text/csv;charset=utf-8;');
+    showToast(state.lang === 'en' ? 'Illustrative Estimated Allocation CSV downloaded (validate schema before ERP/FOCUS import).' : 'CSV ilustrativo de reparto estimado descargado (validar esquema antes de importar a ERP/FOCUS).');
   }
 
   function exportDisputeCsv() {
     const selected = cfoAnomalies.filter(function (a) { return a.selected; });
     const header = [
-      'Billing_Period', 'Forensic_Category', 'Verified_Telemetry_Credits', 'Salesforce_Billed_Credits',
-      'Disputed_Delta_Credits', 'Contract_Rate_USD', 'Claimable_Credit_Memo_USD', 'Evidence_Source'
+      'Simulation_Basis', 'Billing_Period', 'Illustrative_Variance_Category', 'Sample_Usage_Credits', 'Sample_Billed_Credits',
+      'Potential_Delta_Credits', 'List_Rate_USD', 'Potential_Variance_Pending_Review_USD', 'Review_Note'
     ];
     const rows = [header.map(csvCell).join(',')];
     selected.forEach(function (a) {
       const delta = Math.max(0, a.billedCr - a.verifiedCr);
       rows.push([
+        'ILLUSTRATIVE_SIMULATION_MODELED_ASSUMPTIONS_ONLY',
         anomPeriod(a), state.lang === 'en' ? a.catEn : a.catEs, a.verifiedCr, a.billedCr,
         delta, RATE.USD_PER_CREDIT.toFixed(3), (delta * RATE.USD_PER_CREDIT).toFixed(2), anomEvidence(a)
       ].map(csvCell).join(','));
     });
     const csv = '\uFEFF' + rows.join('\r\n');
-    downloadBlob('MeterWard-invoice-dispute-evidence-2026.csv', csv, 'text/csv;charset=utf-8;');
-    showToast(state.lang === 'en' ? 'Dispute Evidence CSV downloaded.' : 'CSV de Evidencia Forense descargado.');
+    downloadBlob('MeterWard-illustrative-potential-variance-2026.csv', csv, 'text/csv;charset=utf-8;');
+    showToast(state.lang === 'en' ? 'Illustrative Potential Variance CSV downloaded (modeled assumptions only).' : 'CSV ilustrativo de posibles variaciones descargado (solo supuestos modelados).');
   }
 
   function renderForensicDisputeHtml() {
@@ -2379,7 +2621,7 @@
           '<td class="mono"><strong>' + fmtUsd(delta * RATE.USD_PER_CREDIT, 2) + '</strong></td>' +
           '</tr>';
       }).join('')
-      : '<tr><td colspan="6">' + (isEn ? 'No disputed periods selected.' : 'No hay períodos seleccionados.') + '</td></tr>';
+      : '<tr><td colspan="6">' + (isEn ? 'No sample variance periods selected.' : 'No hay períodos de muestra seleccionados.') + '</td></tr>';
 
     const deptRowsHtml = cfoDepts.map(function (d) {
       const m = computeDeptMetrics(d);
@@ -2393,189 +2635,268 @@
     }).join('');
 
     return [
+      '<div class="paper-illustrative-banner mono">' + (isEn
+        ? 'ILLUSTRATIVE SIMULATION OUTPUT — Modeled Assumptions Only (Not Live Customer Org Data; Potential Variances Require Contractual Reconciliation &amp; Human Review)'
+        : 'SALIDA DE SIMULACIÓN ILUSTRATIVA — Solo Supuestos Modelados (No Son Datos Reales de Cliente; Las Posibles Diferencias Requieren Conciliación Contractual y Revisión Humana)') + '</div>',
       '<div class="paper-header">',
       '  <div>',
-      '    <div class="mono" style="font-size:11px;color:#0159A3;font-weight:700;">' + (isEn ? 'METERWARD FINOPS GUARD • INDEPENDENT BILLING RECONCILIATION PACK' : 'METERWARD FINOPS GUARD • PAQUETE INDEPENDIENTE DE CONCILIACIÓN') + '</div>',
-      '    <h2 style="margin:4px 0 2px;font-size:20px;">' + (isEn ? 'Salesforce Flex Credits Forensic Invoice Dispute & CFO Chargeback Dossier' : 'Reporte Forense de Disputa de Factura Salesforce Flex Credits y Chargeback CFO') + '</h2>',
-      '    <div style="font-size:12px;color:#475569;">' + (isEn ? 'Telemetry Source: Salesforce On-Platform 2GP (TenantEnrichedUsageEvent__dll • Zero-Egress Verified)' : 'Fuente de Telemetría: Salesforce On-Platform 2GP (TenantEnrichedUsageEvent__dll • Zero-Egress Verificado)') + '</div>',
+      '    <div class="mono" style="font-size:11px;color:#0159A3;font-weight:700;">' + (isEn ? 'METERWARD FINOPS GUARD v2.5.1-rc1 • ILLUSTRATIVE VARIANCE PREVIEW' : 'METERWARD FINOPS GUARD v2.5.1-rc1 • VISTA PREVIA ILUSTRATIVA DE VARIACIONES') + '</div>',
+      '    <h2 style="margin:4px 0 2px;font-size:20px;">' + (isEn ? 'Illustrative Potential Billing Variance &amp; Estimated Allocation Preview' : 'Vista Previa Ilustrativa de Posibles Variaciones y Reparto Estimado') + '</h2>',
+      '    <div style="font-size:12px;color:#475569;">' + (isEn ? 'Zero-Egress Core (0 Outbound HTTP Callouts in Apex/LWC; AppExchange Security Review Scope Pending)' : 'Núcleo Zero-Egress (0 Callouts HTTP Salientes en Apex/LWC; Alcance AppExchange Security Review Pendiente)') + '</div>',
       '  </div>',
       '  <div class="mono paper-header-meta">',
       '    <div><strong>' + (isEn ? 'Date:' : 'Fecha:') + '</strong> ' + today + '</div>',
-      '    <div><strong>' + (isEn ? 'Rate Card:' : 'Tarifario:') + '</strong> USD 500 / 100k cr</div>',
-      '    <div><strong>' + (isEn ? 'Ref ID:' : 'ID Ref:') + '</strong> MW-DISP-' + today.slice(0, 7) + '</div>',
+      '    <div><strong>' + (isEn ? 'List Rate:' : 'Tarifa Lista:') + '</strong> USD 500 / 100k cr</div>',
+      '    <div><strong>' + (isEn ? 'Status:' : 'Estado:') + '</strong> ' + (isEn ? 'SIMULATION SAMPLE' : 'MUESTRA SIMULADA') + '</div>',
       '  </div>',
       '</div>',
 
       '<div class="paper-summary-grid">',
-      '  <div class="paper-metric"><span>' + (isEn ? 'Total Claimable Credit Memo' : 'Nota de Crédito Reclamable') + '</span><strong class="mono">' + fmtUsd(totalClaimUsd, 2) + '</strong></div>',
-      '  <div class="paper-metric"><span>' + (isEn ? 'Disputed Flex Credits' : 'Flex Credits en Disputa') + '</span><strong class="mono">' + fmtInt(totalDeltaCr) + ' cr</strong></div>',
-      '  <div class="paper-metric"><span>' + (isEn ? 'Verified Monthly Org Run-Rate' : 'Run-Rate Mensual Verificado') + '</span><strong class="mono">' + fmtUsd(totalMoUsd, 2) + '</strong></div>',
+      '  <div class="paper-metric"><span>' + (isEn ? 'Potential Variance (Pending Review)' : 'Posible Diferencia (Pendiente Revisión)') + '</span><strong class="mono">' + fmtUsd(totalClaimUsd, 2) + '</strong></div>',
+      '  <div class="paper-metric"><span>' + (isEn ? 'Sample Variance Credits' : 'Créditos en Revisión (Muestra)') + '</span><strong class="mono">' + fmtInt(totalDeltaCr) + ' cr</strong></div>',
+      '  <div class="paper-metric"><span>' + (isEn ? 'Modeled Monthly Org Run-Rate' : 'Run-Rate Mensual Modelado') + '</span><strong class="mono">' + fmtUsd(totalMoUsd, 2) + '</strong></div>',
       '</div>',
 
-      '<h4>1. ' + (isEn ? 'Disputed Invoice Line Items vs Verified On-Platform Telemetry' : 'Líneas Facturadas en Disputa vs Telemetría Verificada On-Platform') + '</h4>',
-      '<table><thead><tr><th>' + (isEn ? 'Period' : 'Período') + '</th><th>' + (isEn ? 'Finding &amp; Evidence' : 'Hallazgo y Evidencia') + '</th><th>' + (isEn ? 'Verified (cr)' : 'Verificado (cr)') + '</th><th>' + (isEn ? 'Billed (cr)' : 'Facturado (cr)') + '</th><th>Delta (cr)</th><th>' + (isEn ? 'Claim (USD)' : 'Reclamo (USD)') + '</th></tr></thead><tbody>' + rowsHtml + '</tbody></table>',
+      '<h4>1. ' + (isEn ? 'Illustrative Potential Variance Items (Requires Contractual Verification)' : 'Elementos Ilustrativos de Posible Diferencia (Requieren Verificación Contractual)') + '</h4>',
+      '<table><thead><tr><th>' + (isEn ? 'Period' : 'Período') + '</th><th>' + (isEn ? 'Illustrative Finding &amp; Review Note' : 'Hallazgo Ilustrativo y Nota de Revisión') + '</th><th>' + (isEn ? 'Sample Usage (cr)' : 'Uso Muestra (cr)') + '</th><th>' + (isEn ? 'Sample Billed (cr)' : 'Facturado Muestra (cr)') + '</th><th>Delta (cr)</th><th>' + (isEn ? 'Potential Variance (USD)' : 'Posible Diferencia (USD)') + '</th></tr></thead><tbody>' + rowsHtml + '</tbody></table>',
 
-      '<h4>2. ' + (isEn ? 'Department Cost-Center Chargeback Allocation (Monthly)' : 'Prorrateo Contable por Centro de Costos (Mensual)') + '</h4>',
-      '<table><thead><tr><th>' + (isEn ? 'GL Code' : 'Código GL') + '</th><th>' + (isEn ? 'Department / BU' : 'Departamento / BU') + '</th><th>Flex Credits</th><th>' + (isEn ? 'Actual (USD)' : 'Real (USD)') + '</th><th>' + (isEn ? 'Budget (USD)' : 'Presupuesto (USD)') + '</th></tr></thead><tbody>' + deptRowsHtml + '</tbody></table>',
+      '<h4>2. ' + (isEn ? 'Estimated Department Allocation (Monthly — Validate Before ERP Import)' : 'Reparto Estimado por Departamento (Mensual — Validar Antes de Importar a ERP)') + '</h4>',
+      '<table><thead><tr><th>' + (isEn ? 'GL Code' : 'Código GL') + '</th><th>' + (isEn ? 'Department / BU' : 'Departamento / BU') + '</th><th>Flex Credits</th><th>' + (isEn ? 'Estimated (USD)' : 'Estimado (USD)') + '</th><th>' + (isEn ? 'Budget (USD)' : 'Presupuesto (USD)') + '</th></tr></thead><tbody>' + deptRowsHtml + '</tbody></table>',
 
-      '<h4>3. ' + (isEn ? 'Formal Credit Memo Request & Audit Attestation' : 'Solicitud Formal de Nota de Crédito y Certificación de Auditoría') + '</h4>',
+      '<h4>3. ' + (isEn ? 'Scope &amp; Review Disclaimer' : 'Aviso de Alcance y Revisión') + '</h4>',
       '<p style="font-size:12px;line-height:1.6;color:#334155;">' + (isEn
-        ? 'Per the active Salesforce Order Form and published 2026 Flex Credits Rate Card (USD 0.005/credit; 16 credits per Sandbox action; 20 credits per standard Agentforce action), the customer formally requests billing reconciliation and a credit memo totaling <strong>' + fmtUsd(totalClaimUsd, 2) + '</strong> (' + fmtInt(totalDeltaCr) + ' Flex Credits). All reconciliation queries executed natively within the customer Salesforce org via MeterWard FinOps Guard 2GP with zero external data egress.'
-        : 'Conforme al Order Form vigente de Salesforce y el Tarifario 2026 publicado (USD 0.005/crédito; 16 créditos por acción Sandbox; 20 créditos por acción estándar Agentforce), el cliente solicita formalmente la conciliación de facturación y una nota de crédito por un total de <strong>' + fmtUsd(totalClaimUsd, 2) + '</strong> (' + fmtInt(totalDeltaCr) + ' Flex Credits). Todas las consultas de auditoría se ejecutaron nativamente dentro de la org Salesforce del cliente mediante MeterWard FinOps Guard 2GP con cero egreso de datos.') + '</p>'
+        ? '<strong>ILLUSTRATIVE SIMULATION OUTPUT — Modeled Assumptions Only.</strong> All figures above are synthetic sample numbers modeled at published list pricing (USD 0.005/credit). Potential variances totaling <strong>' + fmtUsd(totalClaimUsd, 2) + '</strong> (' + fmtInt(totalDeltaCr) + ' Flex Credits) are for demonstration only and do not constitute audited invoice discrepancies, legal advice, or accounting advice. Before submitting any vendor inquiry, reconcile closed source invoices, signed Order Form tiers, committed entitlements, credit memos, and human approvals.'
+        : '<strong>SALIDA DE SIMULACIÓN ILUSTRATIVA — Solo Supuestos Modelados.</strong> Todas las cifras anteriores son ejemplos sintéticos modelados al tarifario público de lista (USD 0.005/crédito). Las posibles diferencias por <strong>' + fmtUsd(totalClaimUsd, 2) + '</strong> (' + fmtInt(totalDeltaCr) + ' Flex Credits) son solo demostrativas y no constituyen auditoría contable ni asesoría legal. Antes de enviar cualquier consulta al proveedor, concilia facturas cerradas, tramos firmados del Order Form, compromisos prepagos, notas de crédito y aprobaciones humanas.') + '</p>'
     ].join('');
   }
 
-  function openForensicDisputeModal() {
+  function openForensicDisputeModal(triggerEl) {
     state.activeReportMode = 'dispute';
     document.getElementById('modal-dispute-badge').textContent = t('disputeBadge');
     document.getElementById('modal-dispute-title').textContent = t('disputeModalTitle');
     document.getElementById('dispute-btn-csv-modal').classList.remove('hidden');
     document.getElementById('dispute-report-content').innerHTML = renderForensicDisputeHtml();
-    openModal('modal-dispute');
+    openModal('modal-dispute', triggerEl);
   }
 
   /* ==========================================================================
-     MODULE 5: CFO ROI & PAYBACK CALCULATOR + COMPETITIVE MATRIX + GUIDED TOUR
+     MODULE 5: HONEST CFO ROI CALCULATOR + COMPETITIVE MATRIX + GUIDED TOUR
      ========================================================================== */
   const COMP_ROWS = [
     {
-      capEn: 'Real-Time Hard Spend Cap / Circuit-Breaker',
-      capEs: 'Tope Duro de Gasto / Circuit-Breaker en Vivo',
-      mwEn: 'YES (<50ms inline + ~1-3s bot stop)', mwEs: 'SÍ (<50ms en línea + ~1-3s parada de bot)',
-      dwEn: 'NO (Alerts only, bills overages in arrears)', dwEs: 'NO (Solo alertas, factura overages en mora)',
-      msEn: 'External LLM only (not native Flex Credits)', msEs: 'Solo LLM externo (no Flex Credits nativos)',
-      diyEn: 'Fragile (row locks + mixed DML failures)', diyEs: 'Frágil (bloqueos + errores Mixed DML)'
+      capEn: 'Active Spend Cap / Circuit-Breaker (Wrapped Actions)',
+      capEs: 'Tope Activo de Gasto / Circuit-Breaker (Acciones con Wrapper)',
+      mwEn: 'YES — Inline cache gate + async bot stop (Modeled Assumption — Requires Live Org Benchmark)',
+      mwEs: 'SÍ — Control inline en cache + parada async (Supuesto Modelado — Requiere Benchmark en Org Real)',
+      dwEn: 'NO (Passive monitoring & threshold alerts; bills overages in arrears)',
+      dwEs: 'NO (Monitoreo pasivo y alertas; factura overages en mora)',
+      msEn: 'External API / LLM gateway focus (not native Apex/Flow Flex Credit caps)',
+      msEs: 'Enfoque gateway API / LLM externo (no topes Flex Credits nativos en Apex/Flow)',
+      diyEn: 'Custom engineering (must handle concurrency, row locks & mixed DML)',
+      diyEs: 'Ingeniería propia (debe gestionar concurrencia, bloqueos y Mixed DML)'
     },
     {
       capEn: 'Prebuilt Drag-and-Drop Subflow (MeterWard_Budget_Check_Subflow)',
       capEs: 'Subflow Arrastrar y Soltar (MeterWard_Budget_Check_Subflow)',
-      mwEn: 'YES (Zero Apex code, drag-and-drop in Flow Builder)', mwEs: 'SÍ (Cero código Apex, arrastrar y soltar en Flow Builder)',
+      mwEn: 'YES (Prebuilt Flow Subflow + Guided Setup)',
+      mwEs: 'SÍ (Subflow preconstruido + Configuración Guiada)',
       dwEn: 'NO', dwEs: 'NO',
-      msEn: 'NO (External API proxy required)', msEs: 'NO (Requiere proxy API externo)',
-      diyEn: 'Must hand-code & maintain per Flow', diyEs: 'Requiere programar y mantener cada Flow'
+      msEn: 'NO (External proxy required)', msEs: 'NO (Requiere proxy externo)',
+      diyEn: 'Must build & maintain per Flow', diyEs: 'Requiere construir y mantener por Flow'
     },
     {
-      capEn: 'Zero-Touch 15-Min Watchdog (FinOpsAnomalyWatchdogScheduler)',
-      capEs: 'Watchdog Zero-Touch 15 Min (FinOpsAnomalyWatchdogScheduler)',
-      mwEn: 'YES (Catches unwrapped agents every 15m -> auto-trip or alert)', mwEs: 'SÍ (Detecta agentes sin wrapper c/15m -> corte o alerta)',
-      dwEn: 'NO (2h–24h lag, passive only)', dwEs: 'NO (Retraso 2h–24h, solo pasivo)',
-      msEn: 'NO (Blind to native unwrapped Flows)', msEs: 'NO (Ciego a Flows nativos sin wrapper)',
-      diyEn: 'Manual scheduled Apex + governor risk', diyEs: 'Apex programado manual + riesgo de límites'
+      capEn: 'Scheduled 15-Min Watchdog Cron (FinOpsAnomalyWatchdogScheduler)',
+      capEs: 'Cron Watchdog Cada 15 Min (FinOpsAnomalyWatchdogScheduler)',
+      mwEn: 'YES — 15m cron polling cadence (NOT guaranteed detection latency; bounded by upstream telemetry lag)',
+      mwEs: 'SÍ — Cadencia cron 15m (NO latencia garantizada; acotada por el rezago de telemetría origen)',
+      dwEn: 'NO (Multi-hour pipeline lag, passive alerts only)',
+      dwEs: 'NO (Rezago pipeline multi-hora, solo alertas pasivas)',
+      msEn: 'NO (Does not inspect native unwrapped Flows)',
+      msEs: 'NO (No inspecciona Flows nativos sin wrapper)',
+      diyEn: 'Manual scheduled Apex + governor maintenance',
+      diyEs: 'Apex programado manual + mantenimiento de límites'
     },
     {
       capEn: 'Native Bell & Email Alerts (Messaging.CustomNotification)',
       capEs: 'Alertas Nativas Campana y Correo (Messaging.CustomNotification)',
-      mwEn: 'YES (Instant Bell + Admin Email, 0 HTTP callouts, BYO-DAST exempt)', mwEs: 'SÍ (Campana + Correo Admin al instante, 0 callouts HTTP, exento BYO-DAST)',
-      dwEn: 'Delayed passive email only (2h–24h)', dwEs: 'Solo correo pasivo diferido (2h–24h)',
-      msEn: 'External webhooks / Slack (InfoSec review)', msEs: 'Webhooks externos / Slack (revisión InfoSec)',
-      diyEn: 'Email limits & silent failure risk', diyEs: 'Límites de correo y fallos silenciosos'
+      mwEn: 'YES — Zero-Egress Core (0 Outbound HTTP Callouts in Apex/LWC; AppExchange Security Review Scope Pending)',
+      mwEs: 'SÍ — Núcleo Zero-Egress (0 Callouts HTTP Salientes en Apex/LWC; Alcance AppExchange Security Review Pendiente)',
+      dwEn: 'Delayed passive email only (multi-hour lag)',
+      dwEs: 'Solo correo pasivo diferido (rezago multi-hora)',
+      msEn: 'External webhooks / Slack (additional security review)',
+      msEs: 'Webhooks externos / Slack (revisión de seguridad adicional)',
+      diyEn: 'Org email limits & silent failure risk',
+      diyEs: 'Límites de correo y riesgo de fallos silenciosos'
     },
     {
-      capEn: 'Automatic Post-Install Setup (FinOpsPostInstallHandler)',
-      capEs: 'Configuración Automática Post-Instalación (FinOpsPostInstallHandler)',
-      mwEn: 'YES (3-min auto-seed in safe Observe-Only mode)', mwEs: 'SÍ (Auto-configuración en 3 min en modo seguro Observe-Only)',
-      dwEn: 'N/A (Passive only)', dwEs: 'N/A (Solo pasivo)',
-      msEn: '6–12 weeks + certified MuleSoft architects', msEs: '6–12 semanas + arquitectos MuleSoft certificados',
-      diyEn: '4–8 weeks engineering + release breakage', diyEs: '4–8 semanas de ingeniería + fallos por actualización'
+      capEn: 'Post-Install Defaults & Onboarding (FinOpsPostInstallHandler)',
+      capEs: 'Valores Post-Instalación y Arranque (FinOpsPostInstallHandler)',
+      mwEn: 'Guided Setup + Prebuilt Subflow (15–30 min typical admin setup; Observe-Only defaults)',
+      mwEs: 'Configuración Guiada + Subflow Preconstruido (15–30 min típico; defaults Observe-Only)',
+      dwEn: 'Built-in passive dashboards (requires enabling alerts)',
+      dwEs: 'Tableros pasivos nativos (requiere activar alertas)',
+      msEn: 'Weeks of architecture & MuleSoft licensing',
+      msEs: 'Semanas de arquitectura y licenciamiento MuleSoft',
+      diyEn: 'Ongoing internal engineering maintenance',
+      diyEs: 'Mantenimiento continuo de ingeniería interna'
     },
     {
       capEn: 'Sandbox Credit Visibility (16 cr/action)',
       capEs: 'Visibilidad de Créditos en Sandbox (16 cr/acción)',
-      mwEn: 'YES (Zero-SOQL DomainParser + CI/CD estimator)', mwEs: 'SÍ (DomainParser 0-SOQL + estimador CI/CD)',
-      dwEn: 'NO (100% blind in Sandboxes)', dwEs: 'NO (100% ciego en Sandboxes)',
+      mwEn: 'YES — Environment detection + CI/CD pre-deploy estimator',
+      mwEs: 'SÍ — Detección de entorno + estimador CI/CD pre-deploy',
+      dwEn: 'Shared Production Pool Without Native Sandbox Sub-Quotas',
+      dwEs: 'Pool Compartido de Producción Sin Sub-Cuotas Nativas de Sandbox',
       msEn: 'NO', msEs: 'NO',
-      diyEn: 'Manual spreadsheets only', diyEs: 'Solo hojas de cálculo manuales'
+      diyEn: 'Manual tracking spreadsheets', diyEs: 'Hojas de cálculo manuales'
     },
     {
-      capEn: 'Extra Flex Credits Burned by Guardrail',
-      capEs: 'Flex Credits Extra Consumidos por el Guardrail',
-      mwEn: '0 Flex Credits (USD 0.00 tax)', mwEs: '0 Flex Credits (impuesto USD 0.00)',
-      dwEn: '0 (View-only)', dwEs: '0 (Solo lectura)',
-      msEn: 'Anypoint + Gateway metering overhead', msEs: 'Sobrecosto Anypoint + Gateway',
-      diyEn: '20 cr/check if built as Agent Action!', diyEs: '20 cr/chequeo si se arma como Agent Action'
+      capEn: 'Guardrail Core Credit Overhead',
+      capEs: 'Sobrecosto de Créditos del Núcleo Guardrail',
+      mwEn: 'No Agentforce action calls in guardrail core (Apex/Platform Cache/Event org limits apply)',
+      mwEs: 'Sin invocaciones Agentforce en el núcleo guardrail (aplican límites org de Apex/Cache/Eventos)',
+      dwEn: 'Included (view-only)', dwEs: 'Incluido (solo lectura)',
+      msEn: 'Anypoint + Gateway licensing & metering overhead',
+      msEs: 'Licenciamiento y sobrecosto Anypoint + Gateway',
+      diyEn: '20 cr/check if mistakenly implemented as Agent Action',
+      diyEs: '20 cr/chequeo si se implementa por error como Agent Action'
     },
     {
-      capEn: 'Pre-Deploy CI/CD Credit-Diff Gate (PR Blocker)',
-      capEs: 'Gate CI/CD Pre-Deploy Credit-Diff (Bloqueo PR)',
-      mwEn: 'YES (GitHub / Cloud Build / GitLab / Gearset)', mwEs: 'SÍ (GitHub / Cloud Build / GitLab / Gearset)',
+      capEn: 'Pre-Deploy CI/CD Credit-Diff Gate (MIT CLI)',
+      capEs: 'Gate CI/CD Pre-Deploy Credit-Diff (CLI MIT)',
+      mwEn: 'YES — Open-source MIT before-vs-after diff CLI (LICENSE-MIT-CLI.txt)',
+      mwEs: 'SÍ — CLI Open-Source MIT diff antes-vs-después (LICENSE-MIT-CLI.txt)',
       dwEn: 'NO', dwEs: 'NO',
       msEn: 'NO', msEs: 'NO',
-      diyEn: 'NO', diyEs: 'NO'
+      diyEn: 'Must build & maintain custom parser', diyEs: 'Requiere construir analizador propio'
     },
     {
-      capEn: 'Zero-Egress / Zero SOC 2 Vendor Blocker',
-      capEs: 'Zero-Egress / Sin Bloqueo InfoSec SOC 2',
-      mwEn: 'YES (100% Native 2GP, 0 callouts, BYO-DAST exempt)', mwEs: 'SÍ (100% Nativo 2GP, 0 callouts, exento BYO-DAST)',
-      dwEn: 'YES (Native)', dwEs: 'SÍ (Nativo)',
+      capEn: 'Data Egress Perimeter',
+      capEs: 'Perímetro de Egreso de Datos',
+      mwEn: 'Zero-Egress Core (0 Outbound HTTP Callouts in Apex/LWC; AppExchange Security Review Scope Pending)',
+      mwEs: 'Núcleo Zero-Egress (0 Callouts HTTP Salientes en Apex/LWC; Alcance AppExchange Security Review Pendiente)',
+      dwEn: 'Native Salesforce platform', dwEs: 'Plataforma nativa Salesforce',
       msEn: 'External Anypoint control plane', msEs: 'Plano de control externo Anypoint',
-      diyEn: 'Internal maintenance liability', diyEs: 'Carga interna de mantenimiento'
+      diyEn: 'Customer-owned internal code', diyEs: 'Código interno del cliente'
     },
     {
-      capEn: 'CFO ERP Chargeback CSV (NetSuite / SAP / FOCUS)',
-      capEs: 'CSV Contable CFO (NetSuite / SAP / FOCUS)',
-      mwEn: 'YES (1-click OWASP-safe + contract optimizer)', mwEs: 'SÍ (1 clic seguro OWASP + optimizador)',
+      capEn: 'Estimated Cost-Center Allocation CSV',
+      capEs: 'CSV de Reparto Estimado por Centro de Costos',
+      mwEn: 'YES — Estimated CSV export (validate schema & BillingPeriodEnd before ERP/FOCUS import)',
+      mwEs: 'SÍ — CSV de reparto estimado (validar esquema y BillingPeriodEnd antes de ERP/FOCUS)',
       dwEn: 'NO (No cost-center GL allocation)', dwEs: 'NO (Sin prorrateo por centro de costos)',
       msEn: 'NO', msEs: 'NO',
-      diyEn: 'Manual 8h/month analyst work', diyEs: '8h/mes de trabajo manual de analista'
+      diyEn: 'Manual monthly analyst work', diyEs: 'Trabajo mensual manual de analista'
     },
     {
-      capEn: 'Forensic Invoice Dispute Evidence Pack (SHA-256)',
-      capEs: 'Paquete Forense de Disputa de Factura (SHA-256)',
-      mwEn: 'YES (1-click Markdown + JSON + Printable PDF)', mwEs: 'SÍ (1 clic Markdown + JSON + PDF imprimible)',
-      dwEn: 'NO (Vendor cannot audit itself)', dwEs: 'NO (El proveedor no se audita a sí mismo)',
+      capEn: 'Potential Billing Variance Review Pack',
+      capEs: 'Paquete de Revisión de Posibles Variaciones',
+      mwEn: 'YES — Exportable review dossier (requires human contractual reconciliation)',
+      mwEs: 'SÍ — Expediente exportable de revisión (requiere conciliación contractual humana)',
+      dwEn: 'NO (Vendor billing view only)', dwEs: 'NO (Solo vista del proveedor)',
       msEn: 'NO', msEs: 'NO',
       diyEn: 'NO', diyEs: 'NO'
     },
     {
       capEn: 'Salesforce Data Storage Auto-Purge (2 KB/row)',
       capEs: 'Purga Automática Data Storage (2 KB/registro)',
-      mwEn: 'YES (Nightly Recycle-Bin-free retention batch)', mwEs: 'SÍ (Batch nocturno con vaciado de Papelera)',
+      mwEn: 'YES (Nightly retention batch with Recycle Bin purge)',
+      mwEs: 'SÍ (Batch nocturno de retención con vaciado de Papelera)',
       dwEn: 'N/A', dwEs: 'N/A',
       msEn: 'External log retention fees', msEs: 'Costos externos de retención de logs',
-      diyEn: 'Frequently hits Org Storage limits', diyEs: 'Suele llenar límites de Data Storage'
+      diyEn: 'Risk of hitting Org Data Storage limits', diyEs: 'Riesgo de saturar Data Storage de la org'
     },
     {
-      capEn: 'Annual Commercial Cost',
-      capEs: 'Costo Comercial Anual',
-      mwEn: 'USD 5,090 – USD 15,000 / yr', mwEs: 'USD 5,090 – USD 15,000 / año',
-      dwEn: 'Included (no protection against USD 30k+ spikes)', dwEs: 'Incluido (sin freno ante picos de USD 30k+)',
-      msEn: 'USD 24,000 – USD 120,000+ / yr', msEs: 'USD 24,000 – USD 120,000+ / año',
-      diyEn: 'USD 35,000+ / yr in engineer maintenance', diyEs: 'USD 35,000+ / año en horas de ingeniería'
+      capEn: 'Annual Commercial Cost (Illustrative List)',
+      capEs: 'Costo Comercial Anual (Lista Ilustrativa)',
+      mwEn: 'USD 5,090 – USD 15,000 / yr (excl. implementation)',
+      mwEs: 'USD 5,090 – USD 15,000 / año (excl. implementación)',
+      dwEn: 'Included (no hard spend caps)',
+      dwEs: 'Incluido (sin topes duros de gasto)',
+      msEn: 'USD 24,000 – USD 120,000+ / yr (illustrative)',
+      msEs: 'USD 24,000 – USD 120,000+ / año (ilustrativo)',
+      diyEn: 'Internal engineering & ongoing maintenance cost',
+      diyEs: 'Costo interno de ingeniería y mantenimiento continuo'
     }
   ];
 
   function computeRoiModel() {
-    const actionsMo = Number(document.getElementById('roi-actions')?.value || 120000);
-    const sandboxPct = Number(document.getElementById('roi-sandbox')?.value || 20);
-    const voicePct = Number(document.getElementById('roi-voice')?.value || 15);
-    const incidentsYr = Number(document.getElementById('roi-incidents')?.value || 1);
-    const tierKey = document.getElementById('roi-tier')?.value || 'pro';
+    const actEl = document.getElementById('roi-actions');
+    const sbxEl = document.getElementById('roi-sandbox');
+    const voiceEl = document.getElementById('roi-voice');
+    const incEl = document.getElementById('roi-incidents');
+    const tierEl = document.getElementById('roi-tier');
+    const basisEl = document.getElementById('roi-spend-basis');
+    const wastePctEl = document.getElementById('roi-waste-pct');
+    const realEl = document.getElementById('roi-realization');
+    const incWasteEl = document.getElementById('roi-include-waste');
+    const incRiskEl = document.getElementById('roi-include-incidents');
+
+    const actionsMo = actEl ? Number(actEl.value) : 120000;
+    const sandboxPct = sbxEl ? Number(sbxEl.value) : 20;
+    const voicePct = voiceEl ? Number(voiceEl.value) : 15;
+    const incidentsYr = incEl ? Number(incEl.value) : 1;
+    const tierKey = tierEl ? tierEl.value : 'pro';
+    const spendBasis = basisEl ? basisEl.value : 'marginal';
+    const wastePct = wastePctEl ? Number(wastePctEl.value) : 18;
+    const realizationPct = realEl ? Number(realEl.value) : 100;
+    const includeWaste = incWasteEl ? incWasteEl.checked : true;
+    const includeIncidents = incRiskEl ? incRiskEl.checked : true;
 
     const avgProdCr = (1 - voicePct / 100) * RATE.CREDITS_STANDARD + (voicePct / 100) * RATE.CREDITS_VOICE;
     const prodMoUsd = actionsMo * avgProdCr * RATE.USD_PER_CREDIT;
     const sbxMoUsd = actionsMo * (sandboxPct / 100) * RATE.CREDITS_SANDBOX * RATE.USD_PER_CREDIT;
     const annualSpendUsd = (prodMoUsd + sbxMoUsd) * 12;
 
-    const directAnnualSavingsUsd = Math.round(annualSpendUsd * 0.18);
+    const marginalFactor = spendBasis === 'prepaid_unused' ? 0 : (spendBasis === 'partial' ? 0.5 : 1.0);
+    const marginalAnnualSpendUsd = annualSpendUsd * marginalFactor;
+
+    const rawWasteSavingsUsd = includeWaste ? Math.round(marginalAnnualSpendUsd * (wastePct / 100)) : 0;
     const perIncidentUsd = Math.round(Math.max(18000, Math.min(48000, 14000 + prodMoUsd * 1.15)));
-    const avoidedRiskUsd = incidentsYr * perIncidentUsd;
-    const totalProtectedUsd = directAnnualSavingsUsd + avoidedRiskUsd;
+    const rawAvoidedRiskUsd = (includeIncidents && incidentsYr > 0) ? (incidentsYr * perIncidentUsd) : 0;
+
+    const realizationFactor = realizationPct / 100;
+    const directAnnualSavingsUsd = Math.round(rawWasteSavingsUsd * realizationFactor);
+    const avoidedRiskUsd = Math.round(rawAvoidedRiskUsd * realizationFactor);
+    const grossBenefitUsd = directAnnualSavingsUsd + avoidedRiskUsd;
 
     const isEn = state.lang === 'en';
     const tierMap = {
       starter: { name: isEn ? 'MeterWard Starter (1 Org)' : 'MeterWard Starter (1 Org)', shortName: 'MeterWard Starter', cost: RATE.METERWARD_STARTER_ANNUAL_USD },
-      pro: { name: isEn ? 'MeterWard Pro (Full Firewall + CFO Suite)' : 'MeterWard Pro (Firewall + Suite CFO)', shortName: 'MeterWard Pro Suite', cost: RATE.METERWARD_PRO_ANNUAL_USD },
-      si: { name: isEn ? 'MeterWard SI Wholesale Pod (5 Orgs)' : 'MeterWard SI Mayorista (5 Orgs)', shortName: 'MeterWard SI (5 Orgs)', cost: 42000 }
+      pro: { name: isEn ? 'MeterWard Pro Suite' : 'MeterWard Pro Suite', shortName: 'MeterWard Pro Suite', cost: RATE.METERWARD_PRO_ANNUAL_USD },
+      si1: { name: isEn ? 'MeterWard SI Partner (1 Client Org)' : 'MeterWard SI Partner (1 Org Cliente)', shortName: 'MeterWard SI (1 Org)', cost: 5400 },
+      si: { name: isEn ? 'MeterWard SI 5-Org Pod' : 'MeterWard SI Pod (5 Orgs)', shortName: 'MeterWard SI (5 Orgs)', cost: 42000 }
     };
     const tier = tierMap[tierKey] || tierMap.pro;
-    const roiMultiple = tier.cost > 0 ? totalProtectedUsd / tier.cost : 0;
-    const paybackDays = totalProtectedUsd > 0 ? Math.max(1, Math.round((tier.cost / totalProtectedUsd) * 365)) : 365;
+
+    const netAnnualValueUsd = grossBenefitUsd - tier.cost;
+    const netAnnualRoiPct = tier.cost > 0 ? (netAnnualValueUsd / tier.cost) * 100 : 0;
+    const grossBenefitRatio = tier.cost > 0 ? grossBenefitUsd / tier.cost : 0;
+    const paysBack = grossBenefitUsd > tier.cost;
+    const paybackDays = paysBack ? Math.max(1, Math.round((tier.cost / grossBenefitUsd) * 365)) : null;
 
     return {
-      actionsMo, sandboxPct, voicePct, incidentsYr, tier,
-      annualSpendUsd, directAnnualSavingsUsd, avoidedRiskUsd, totalProtectedUsd,
-      roiMultiple, paybackDays
+      actionsMo, sandboxPct, voicePct, incidentsYr, tier, spendBasis, marginalFactor,
+      wastePct, realizationPct, includeWaste, includeIncidents,
+      annualSpendUsd, marginalAnnualSpendUsd, perIncidentUsd,
+      rawWasteSavingsUsd, rawAvoidedRiskUsd,
+      directAnnualSavingsUsd, avoidedRiskUsd, grossBenefitUsd,
+      netAnnualValueUsd, netAnnualRoiPct, grossBenefitRatio, paysBack, paybackDays
     };
+  }
+
+  function formatPaybackText(m, isEn) {
+    if (!m.paysBack) {
+      if (m.spendBasis === 'prepaid_unused' && m.grossBenefitUsd === 0) {
+        return isEn
+          ? 'Does not pay back (Unused prepaid credits = USD 0 marginal cash savings)'
+          : 'No se recupera (Créditos prepagos sin usar = USD 0 ahorro marginal en efectivo)';
+      }
+      return isEn
+        ? 'Does not pay back at this volume (Annual license exceeds modeled savings)'
+        : 'No se recupera a este volumen (La licencia anual supera el ahorro modelado)';
+    }
+    return m.paybackDays + (isEn ? ' days (Year-1 license)' : ' días (licencia Año 1)');
   }
 
   function renderRoiModule() {
@@ -2586,16 +2907,99 @@
     elAct.textContent = fmtInt(m.actionsMo) + (isEn ? ' /m' : ' /mes');
     document.getElementById('roi-sandbox-val').textContent = m.sandboxPct + '%';
     document.getElementById('roi-voice-val').textContent = m.voicePct + '%';
+    const wpEl = document.getElementById('roi-waste-pct-val');
+    if (wpEl) wpEl.textContent = m.wastePct + '%';
+    const rlEl = document.getElementById('roi-realization-val');
+    if (rlEl) rlEl.textContent = m.realizationPct + '%';
 
-    document.getElementById('roi-multiple').textContent = m.roiMultiple.toFixed(1) + 'x';
-    document.getElementById('roi-payback').textContent = m.paybackDays + (isEn ? ' days' : ' días');
-    document.getElementById('roi-direct-savings').textContent = fmtUsd(m.directAnnualSavingsUsd, 0);
-    document.getElementById('roi-total-value').textContent = fmtUsd(m.totalProtectedUsd, 0);
+    const isPositive = m.netAnnualValueUsd > 0;
+    const netSignPct = m.netAnnualRoiPct > 0 ? '+' : '';
+    const netValEl = document.getElementById('roi-net-value');
+    const netPctEl = document.getElementById('roi-net-pct');
+    const grossRatioEl = document.getElementById('roi-gross-ratio');
+    const paybackEl = document.getElementById('roi-payback');
+    const paybackSubEl = document.getElementById('roi-payback-sub');
+    const directEl = document.getElementById('roi-direct-savings');
+    const totalEl = document.getElementById('roi-total-value');
+    const cardNet = document.getElementById('roi-card-net');
+    const cardPct = document.getElementById('roi-card-pct');
+
+    if (netValEl) {
+      netValEl.textContent = fmtUsd(m.netAnnualValueUsd, 0);
+      netValEl.className = 'kpi-val mono ' + (isPositive ? 'text-success' : 'text-danger');
+    }
+    if (cardNet) {
+      cardNet.className = 'card kpi-card ' + (isPositive ? 'highlight-safe' : 'highlight-danger');
+    }
+    if (netPctEl) {
+      netPctEl.textContent = netSignPct + m.netAnnualRoiPct.toFixed(1) + '%';
+      netPctEl.className = 'kpi-val mono ' + (isPositive ? 'text-success' : 'text-danger');
+    }
+    if (cardPct) {
+      cardPct.className = 'card kpi-card ' + (isPositive ? 'highlight-safe' : 'highlight-danger');
+    }
+    if (grossRatioEl) {
+      grossRatioEl.textContent = (isEn ? 'Gross Benefit / License: ' : 'Beneficio Bruto / Licencia: ') + m.grossBenefitRatio.toFixed(2) + 'x';
+    }
+    if (paybackEl) {
+      paybackEl.textContent = formatPaybackText(m, isEn);
+      paybackEl.className = 'kpi-val-compact mono ' + (m.paysBack ? 'text-brand' : 'text-danger');
+    }
+    if (paybackSubEl) {
+      paybackSubEl.textContent = isEn ? 'Excludes implementation & admin effort' : 'Excluye esfuerzo de implementación';
+    }
+    if (totalEl) {
+      totalEl.textContent = fmtUsd(m.grossBenefitUsd, 0);
+    }
+    if (directEl) {
+      directEl.textContent = (isEn ? 'Waste Cut: ' : 'Ahorro Op.: ') + fmtUsd(m.directAnnualSavingsUsd, 0) + ' • ' + (isEn ? 'Incidents: ' : 'Incidentes: ') + fmtUsd(m.avoidedRiskUsd, 0);
+    }
 
     const verdictEl = document.getElementById('roi-executive-verdict');
-    verdictEl.innerHTML = isEn
-      ? '<strong>CFO Verdict:</strong> At <strong>' + fmtUsd(m.annualSpendUsd, 0) + '/yr</strong> in projected Flex Credits spend, <strong>' + escapeHtml(m.tier.name) + '</strong> (' + fmtUsd(m.tier.cost, 0) + '/yr) delivers <strong>' + m.roiMultiple.toFixed(1) + 'x ROI</strong> and pays for itself in <strong>' + m.paybackDays + ' days</strong> — with zero MuleSoft spend and zero external data egress.'
-      : '<strong>Veredicto CFO:</strong> Con <strong>' + fmtUsd(m.annualSpendUsd, 0) + '/año</strong> en gasto proyectado de Flex Credits, <strong>' + escapeHtml(m.tier.name) + '</strong> (' + fmtUsd(m.tier.cost, 0) + '/año) genera <strong>' + m.roiMultiple.toFixed(1) + 'x ROI</strong> y se paga solo en <strong>' + m.paybackDays + ' días</strong> — sin comprar MuleSoft y con cero egreso de datos.';
+    const overlapWarningEn = (m.includeWaste && m.includeIncidents && m.incidentsYr > 0 && m.realizationPct === 100)
+      ? ' Note: Waste reduction and incident avoidance are both at 100% — adjust the Overlap / Realization Factor to avoid double-counting overlapping benefits.'
+      : '';
+    const overlapWarningEs = (m.includeWaste && m.includeIncidents && m.incidentsYr > 0 && m.realizationPct === 100)
+      ? ' Nota: Ahorro operativo y riesgo evitado están ambos al 100% — ajusta el Factor de Solapamiento para evitar doble conteo.'
+      : '';
+
+    if (!m.paysBack) {
+      verdictEl.className = 'callout callout-danger';
+      if (m.spendBasis === 'prepaid_unused' && m.grossBenefitUsd === 0) {
+        verdictEl.innerHTML = isEn
+          ? '<strong>Zero Marginal Cash Savings (Unused Prepaid Credits):</strong> Conserving unused prepaid Flex Credits does not reduce an already-committed Salesforce Order Form invoice (<strong>USD 0 marginal cash savings</strong>). At <strong>' + fmtUsd(m.tier.cost, 0) + '/yr</strong>, Net Annual Value is <strong>' + fmtUsd(m.netAnnualValueUsd, 0) + '</strong> (<strong>' + m.netAnnualRoiPct.toFixed(1) + '% Net ROI</strong>; <strong>' + m.grossBenefitRatio.toFixed(2) + 'x Gross Benefit / License</strong>). Use the free MIT CLI diagnostic until marginal overage exposure exists.'
+          : '<strong>Ahorro Marginal en Efectivo USD 0 (Créditos Prepagos Sin Usar):</strong> Ahorrar créditos prepagos no consumidos no reduce una factura Order Form ya comprometida (<strong>USD 0 ahorro marginal</strong>). Con <strong>' + fmtUsd(m.tier.cost, 0) + '/año</strong>, el Valor Neto Anual es <strong>' + fmtUsd(m.netAnnualValueUsd, 0) + '</strong> (<strong>' + m.netAnnualRoiPct.toFixed(1) + '% ROI Neto</strong>; <strong>' + m.grossBenefitRatio.toFixed(2) + 'x Beneficio Bruto / Licencia</strong>). Usa el CLI MIT gratuito hasta tener exposición marginal real.';
+      } else {
+        verdictEl.innerHTML = isEn
+          ? '<strong>Negative Net ROI at This Volume (Does Not Pay Back):</strong> At <strong>' + fmtUsd(m.annualSpendUsd, 0) + '/yr</strong> projected spend, <strong>' + escapeHtml(m.tier.name) + '</strong> (' + fmtUsd(m.tier.cost, 0) + '/yr) produces <strong>' + fmtUsd(m.netAnnualValueUsd, 0) + ' Net Annual Value</strong> (<strong>' + m.netAnnualRoiPct.toFixed(1) + '% Net Annual ROI</strong>; <strong>' + m.grossBenefitRatio.toFixed(2) + 'x Gross Benefit / License</strong>). Because the recurring annual license exceeds modeled savings, it <strong>does not pay back at this volume</strong> (excludes implementation effort). Consider the free MIT CLI or a lower tier.'
+          : '<strong>ROI Neto Negativo a Este Volumen (No Se Recupera):</strong> Con <strong>' + fmtUsd(m.annualSpendUsd, 0) + '/año</strong> de gasto proyectado, <strong>' + escapeHtml(m.tier.name) + '</strong> (' + fmtUsd(m.tier.cost, 0) + '/año) arroja <strong>' + fmtUsd(m.netAnnualValueUsd, 0) + ' de Valor Neto Anual</strong> (<strong>' + m.netAnnualRoiPct.toFixed(1) + '% ROI Neto Anual</strong>; <strong>' + m.grossBenefitRatio.toFixed(2) + 'x Beneficio Bruto / Licencia</strong>). Al renovarse cada año y superar el ahorro modelado, <strong>no se recupera a este volumen</strong> (excluye implementación). Considera el CLI MIT gratuito o un plan menor.';
+      }
+    } else {
+      verdictEl.className = 'callout callout-success';
+      verdictEl.innerHTML = isEn
+        ? '<strong>Modeled Positive Sensitivity (Excludes Implementation):</strong> At <strong>' + fmtUsd(m.annualSpendUsd, 0) + '/yr</strong> projected spend (' + Math.round(m.marginalFactor * 100) + '% marginal cash), <strong>' + escapeHtml(m.tier.name) + '</strong> (' + fmtUsd(m.tier.cost, 0) + '/yr) models <strong>' + fmtUsd(m.netAnnualValueUsd, 0) + ' Net Annual Value</strong> (<strong>+' + m.netAnnualRoiPct.toFixed(1) + '% Net ROI</strong>; <strong>' + m.grossBenefitRatio.toFixed(2) + 'x Gross Benefit / License</strong>; Year-1 license payback ~<strong>' + m.paybackDays + ' days</strong>).' + overlapWarningEn
+        : '<strong>Sensibilidad Positiva Modelada (Excluye Implementación):</strong> Con <strong>' + fmtUsd(m.annualSpendUsd, 0) + '/año</strong> de gasto proyectado (' + Math.round(m.marginalFactor * 100) + '% marginal en efectivo), <strong>' + escapeHtml(m.tier.name) + '</strong> (' + fmtUsd(m.tier.cost, 0) + '/año) modela <strong>' + fmtUsd(m.netAnnualValueUsd, 0) + ' de Valor Neto Anual</strong> (<strong>+' + m.netAnnualRoiPct.toFixed(1) + '% ROI Neto</strong>; <strong>' + m.grossBenefitRatio.toFixed(2) + 'x Beneficio Bruto / Licencia</strong>; recuperación licencia Año 1 ~<strong>' + m.paybackDays + ' días</strong>).' + overlapWarningEs;
+    }
+
+    const breakdownEl = document.getElementById('roi-breakdown-body');
+    if (breakdownEl) {
+      const basisLabel = m.spendBasis === 'prepaid_unused'
+        ? (isEn ? '0% (Unused prepaid credits = USD 0 cash)' : '0% (Créditos prepagos sin usar = USD 0)')
+        : (m.spendBasis === 'partial' ? (isEn ? '50% marginal cash / 50% prepaid' : '50% marginal / 50% prepago') : (isEn ? '100% marginal cash / overage' : '100% marginal / overage'));
+
+      breakdownEl.innerHTML = [
+        '<div class="roi-breakdown-row"><span>' + (isEn ? 'Projected Annual Flex Spend (List)' : 'Gasto Anual Proyectado (Lista)') + '</span><strong class="mono">' + fmtUsd(m.annualSpendUsd, 0) + '</strong></div>',
+        '<div class="roi-breakdown-row"><span>' + (isEn ? 'Marginal Cash Exposure Basis' : 'Base Marginal en Efectivo') + '</span><strong class="mono">' + escapeHtml(basisLabel) + '</strong></div>',
+        '<div class="roi-breakdown-row"><span>' + (isEn ? 'Modeled Operational Waste Cut (' + (m.includeWaste ? m.wastePct + '%' : 'OFF') + ')' : 'Reducción Operativa Modelada (' + (m.includeWaste ? m.wastePct + '%' : 'OFF') + ')') + '</span><strong class="mono">' + fmtUsd(m.rawWasteSavingsUsd, 0) + '</strong></div>',
+        '<div class="roi-breakdown-row"><span>' + (isEn ? 'Modeled Incident Avoidance (' + (m.includeIncidents ? m.incidentsYr + '/yr' : 'OFF') + ')' : 'Riesgo Incidentes Modelado (' + (m.includeIncidents ? m.incidentsYr + '/año' : 'OFF') + ')') + '</span><strong class="mono">' + fmtUsd(m.rawAvoidedRiskUsd, 0) + '</strong></div>',
+        '<div class="roi-breakdown-row"><span>' + (isEn ? 'Overlap / Realization Factor' : 'Factor de Solapamiento / Realización') + '</span><strong class="mono">' + m.realizationPct + '%</strong></div>',
+        '<div class="roi-breakdown-row"><span>' + (isEn ? 'Gross Annual Modeled Benefit' : 'Beneficio Bruto Anual Modelado') + '</span><strong class="mono">' + fmtUsd(m.grossBenefitUsd, 0) + '</strong></div>',
+        '<div class="roi-breakdown-row"><span>' + (isEn ? 'Less: Recurring Annual License' : 'Menos: Licencia Anual Recurrente') + '</span><strong class="mono text-danger">' + fmtUsd(-m.tier.cost, 0) + '</strong></div>',
+        '<div class="roi-breakdown-row"><span>' + (isEn ? 'Gross Benefit / License Ratio' : 'Relación Beneficio Bruto / Licencia') + '</span><strong class="mono">' + m.grossBenefitRatio.toFixed(2) + 'x</strong></div>',
+        '<div class="roi-breakdown-row total"><span>' + (isEn ? 'Net Annual Value (Excl. Implementation)' : 'Valor Neto Anual (Excl. Implementación)') + '</span><strong class="mono ' + (isPositive ? 'text-success' : 'text-danger') + '">' + fmtUsd(m.netAnnualValueUsd, 0) + '</strong></div>',
+        '<div class="roi-breakdown-row total"><span>' + (isEn ? 'Net Annual ROI (%)' : 'ROI Neto Anual (%)') + '</span><strong class="mono ' + (isPositive ? 'text-success' : 'text-danger') + '">' + netSignPct + m.netAnnualRoiPct.toFixed(1) + '%</strong></div>'
+      ].join('');
+    }
 
     const tbody = document.getElementById('roi-comp-tbody');
     if (tbody) {
@@ -2615,12 +3019,17 @@
     const m = computeRoiModel();
     const today = new Date().toISOString().slice(0, 10);
     const isEn = state.lang === 'en';
+    const netSignPct = m.netAnnualRoiPct > 0 ? '+' : '';
+    const paybackText = formatPaybackText(m, isEn);
     return [
+      '<div class="paper-illustrative-banner mono">' + (isEn
+        ? 'ILLUSTRATIVE SIMULATION OUTPUT — Modeled Assumptions Only (Excludes Implementation &amp; Admin Effort; Not Guaranteed Savings)'
+        : 'SALIDA DE SIMULACIÓN ILUSTRATIVA — Solo Supuestos Modelados (Excluye Implementación y Esfuerzo Interno; No Garantiza Ahorros)') + '</div>',
       '<div class="paper-header">',
       '  <div>',
-      '    <div class="mono" style="font-size:11px;color:#0159A3;font-weight:700;">' + (isEn ? 'METERWARD FINOPS GUARD • EXECUTIVE CFO &amp; INFOSEC APPROVAL MEMO' : 'METERWARD FINOPS GUARD • MEMO EJECUTIVO DE APROBACIÓN CFO E INFOSEC') + '</div>',
-      '    <h2 style="margin:4px 0 2px;font-size:20px;">' + (isEn ? 'Business Case: Independent Agentforce &amp; Data 360 FinOps Firewall' : 'Caso de Negocio: Firewall FinOps Independiente para Agentforce y Data 360') + '</h2>',
-      '    <div style="font-size:12px;color:#475569;">' + (isEn ? '100% On-Platform Salesforce 2GP v2.5.0 • Zero-Egress • 0 Extra Flex Credits • 3-Minute Zero-Touch Setup (Prebuilt Subflow + 15m Watchdog)' : '100% Nativo en Salesforce 2GP v2.5.0 • Zero-Egress • 0 Flex Credits Extra • Configuración Zero-Touch en 3 Minutos (Subflow Preconstruido + Watchdog 15m)') + '</div>',
+      '    <div class="mono" style="font-size:11px;color:#0159A3;font-weight:700;">' + (isEn ? 'METERWARD FINOPS GUARD v2.5.1-rc1 • ILLUSTRATIVE CFO SENSITIVITY MEMO' : 'METERWARD FINOPS GUARD v2.5.1-rc1 • MEMO CFO ILUSTRATIVO DE SENSIBILIDAD') + '</div>',
+      '    <h2 style="margin:4px 0 2px;font-size:20px;">' + (isEn ? 'Illustrative Sensitivity Case: Agentforce &amp; Data 360 FinOps Controls' : 'Caso Ilustrativo de Sensibilidad: Controles FinOps para Agentforce y Data 360') + '</h2>',
+      '    <div style="font-size:12px;color:#475569;">' + (isEn ? 'Zero-Egress Core (0 Outbound HTTP Callouts in Apex/LWC; AppExchange Security Review Scope Pending) • Guided Setup + Prebuilt Subflow' : 'Núcleo Zero-Egress (0 Callouts HTTP Salientes en Apex/LWC; Alcance AppExchange Security Review Pendiente) • Configuración Guiada + Subflow Preconstruido') + '</div>',
       '  </div>',
       '  <div class="mono paper-header-meta">',
       '    <div><strong>' + (isEn ? 'Date:' : 'Fecha:') + '</strong> ' + today + '</div>',
@@ -2629,72 +3038,74 @@
       '  </div>',
       '</div>',
       '<div class="paper-summary-grid">',
-      '  <div class="paper-metric"><span>' + (isEn ? 'Net Annual ROI Multiple' : 'Retorno Neto Anual (ROI)') + '</span><strong class="mono">' + m.roiMultiple.toFixed(1) + 'x ROI</strong></div>',
-      '  <div class="paper-metric"><span>' + (isEn ? 'Payback Period' : 'Período de Retorno') + '</span><strong class="mono">' + m.paybackDays + (isEn ? ' days' : ' días') + '</strong></div>',
-      '  <div class="paper-metric"><span>' + (isEn ? 'Total Annual Protected Value' : 'Valor Total Protegido / Año') + '</span><strong class="mono">' + fmtUsd(m.totalProtectedUsd, 0) + '</strong></div>',
+      '  <div class="paper-metric"><span>' + (isEn ? 'Net Annual Value (Excl. Impl.)' : 'Valor Neto Anual (Excl. Impl.)') + '</span><strong class="mono">' + fmtUsd(m.netAnnualValueUsd, 0) + '</strong></div>',
+      '  <div class="paper-metric"><span>' + (isEn ? 'Net Annual ROI / Gross Ratio' : 'ROI Neto Anual / Ratio Bruto') + '</span><strong class="mono">' + netSignPct + m.netAnnualRoiPct.toFixed(1) + '% (' + m.grossBenefitRatio.toFixed(2) + 'x)</strong></div>',
+      '  <div class="paper-metric"><span>' + (isEn ? 'License Payback' : 'Recuperación Licencia') + '</span><strong class="mono" style="font-size:13px;">' + escapeHtml(paybackText) + '</strong></div>',
       '</div>',
-      '<h4>1. ' + (isEn ? 'Executive Financial Summary' : 'Resumen Financiero Ejecutivo') + '</h4>',
-      '<table><thead><tr><th>' + (isEn ? 'Metric' : 'Métrica') + '</th><th>' + (isEn ? 'Annual Value (USD)' : 'Valor Anual (USD)') + '</th><th>' + (isEn ? 'Basis' : 'Base de Cálculo') + '</th></tr></thead><tbody>',
-      '<tr><td>' + (isEn ? 'Projected Salesforce Flex Credits Spend' : 'Gasto Proyectado en Flex Credits de Salesforce') + '</td><td class="mono">' + fmtUsd(m.annualSpendUsd, 0) + '</td><td>' + fmtInt(m.actionsMo) + (isEn ? ' Prod actions/mo + ' : ' acciones Prod/mes + ') + m.sandboxPct + '% Sandbox QA (16 cr)</td></tr>',
-      '<tr><td>' + (isEn ? 'Direct Operational Waste Eliminated (-18%)' : 'Desperdicio Operativo Directo Eliminado (-18%)') + '</td><td class="mono"><strong>' + fmtUsd(m.directAnnualSavingsUsd, 0) + '</strong></td><td>' + (isEn ? '10x Flow trap remediation, idle Data 360 schedules &amp; Sandbox visibility' : 'Remediación de trampas Flow 10x, horarios Data 360 ociosos y visibilidad Sandbox') + '</td></tr>',
-      '<tr><td>' + (isEn ? 'Avoided Runaway Bill-Shock Risk (' + m.incidentsYr + '/yr)' : 'Riesgo de Bill-Shock Runaway Evitado (' + m.incidentsYr + '/año)') + '</td><td class="mono"><strong>' + fmtUsd(m.avoidedRiskUsd, 0) + '</strong></td><td>' + (isEn ? 'Layer 1 (&lt;50ms) + Layer 2 (~1-3s) hard caps vs passive Digital Wallet' : 'Topes duros Capa 1 (&lt;50ms) + Capa 2 (~1-3s) vs Digital Wallet pasivo') + '</td></tr>',
-      '<tr><td>' + (isEn ? 'MeterWard Annual Subscription' : 'Suscripción Anual MeterWard') + '</td><td class="mono">' + fmtUsd(m.tier.cost, 0) + '</td><td>' + escapeHtml(m.tier.name) + (isEn ? ' (vs USD 24,000+/yr MuleSoft floor)' : ' (vs base USD 24,000+/año de MuleSoft)') + '</td></tr>',
+      '<h4>1. ' + (isEn ? 'Modeled Financial Sensitivity Summary' : 'Resumen Financiero de Sensibilidad Modelada') + '</h4>',
+      '<table><thead><tr><th>' + (isEn ? 'Metric' : 'Métrica') + '</th><th>' + (isEn ? 'Annual Value (USD)' : 'Valor Anual (USD)') + '</th><th>' + (isEn ? 'Modeled Basis' : 'Base Modelada') + '</th></tr></thead><tbody>',
+      '<tr><td>' + (isEn ? 'Projected Salesforce Flex Credits Spend (List)' : 'Gasto Proyectado en Flex Credits (Tarifario Lista)') + '</td><td class="mono">' + fmtUsd(m.annualSpendUsd, 0) + '</td><td>' + fmtInt(m.actionsMo) + (isEn ? ' Prod actions/mo + ' : ' acciones Prod/mes + ') + m.sandboxPct + '% Sandbox (16 cr) • ' + Math.round(m.marginalFactor * 100) + '% marginal</td></tr>',
+      '<tr><td>' + (isEn ? 'Modeled Operational Waste Reduction' : 'Reducción Operativa Modelada') + '</td><td class="mono"><strong>' + fmtUsd(m.directAnnualSavingsUsd, 0) + '</strong></td><td>' + (m.includeWaste ? m.wastePct + '% × ' + Math.round(m.marginalFactor * 100) + '% marginal × ' + m.realizationPct + '% realization' : (isEn ? 'Excluded by user toggle' : 'Excluido por usuario')) + '</td></tr>',
+      '<tr><td>' + (isEn ? 'Modeled Incident Avoidance (' + m.incidentsYr + '/yr)' : 'Riesgo de Incidentes Modelado (' + m.incidentsYr + '/año)') + '</td><td class="mono"><strong>' + fmtUsd(m.avoidedRiskUsd, 0) + '</strong></td><td>' + (m.includeIncidents && m.incidentsYr > 0 ? m.realizationPct + '% realization (stress assumption, not guaranteed cap)' : (isEn ? 'None included' : 'Ninguno incluido')) + '</td></tr>',
+      '<tr><td>' + (isEn ? 'Gross Modeled Annual Benefit' : 'Beneficio Bruto Anual Modelado') + '</td><td class="mono"><strong>' + fmtUsd(m.grossBenefitUsd, 0) + '</strong></td><td>' + (isEn ? 'Gross Benefit / License Ratio: ' : 'Relación Beneficio Bruto / Licencia: ') + m.grossBenefitRatio.toFixed(2) + 'x</td></tr>',
+      '<tr><td>' + (isEn ? 'MeterWard Annual License Fee' : 'Licencia Anual Recurrente MeterWard') + '</td><td class="mono">' + fmtUsd(-m.tier.cost, 0) + '</td><td>' + escapeHtml(m.tier.name) + '</td></tr>',
+      '<tr><td><strong>' + (isEn ? 'Net Annual Value / Net ROI' : 'Valor Neto Anual / ROI Neto') + '</strong></td><td class="mono"><strong>' + fmtUsd(m.netAnnualValueUsd, 0) + '</strong></td><td><strong>' + netSignPct + m.netAnnualRoiPct.toFixed(1) + '%</strong> (' + (isEn ? 'excludes implementation &amp; maintenance effort' : 'excluye implementación y mantenimiento') + ')</td></tr>',
       '</tbody></table>',
-      '<h4>2. ' + (isEn ? 'InfoSec &amp; Procurement Fast-Track Attestation' : 'Certificación Rápida de InfoSec y Compras') + '</h4>',
+      '<h4>2. ' + (isEn ? 'Architecture &amp; Security Scope Disclosure' : 'Divulgación de Arquitectura y Alcance de Seguridad') + '</h4>',
       '<p style="font-size:12px;line-height:1.6;color:#334155;">' + (isEn
-        ? 'MeterWard v2.5.0 deploys 100% natively inside Salesforce as a 2GP Managed Package with <strong>zero external HTTP callouts</strong>, zero Remote Site Settings, zero Named Credentials, and zero third-party data storage (BYO-DAST exempt). Automatic 3-minute setup via <code>FinOpsPostInstallHandler</code> seeds safe <strong>Observe-Only</strong> budgets, drag-and-drop <code>MeterWard_Budget_Check_Subflow</code>, 15-minute zero-touch <code>FinOpsAnomalyWatchdogScheduler</code>, and native Bell + Admin Email alerts via <code>Messaging.CustomNotification</code>.'
-        : 'MeterWard v2.5.0 se despliega 100% nativamente dentro de Salesforce como Paquete Administrado 2GP con <strong>cero callouts HTTP externos</strong>, cero Remote Site Settings, cero Named Credentials y cero almacenamiento de terceros (exento BYO-DAST). La configuración automática en 3 minutos vía <code>FinOpsPostInstallHandler</code> inicializa presupuestos seguros en modo <strong>Observe-Only</strong>, el subflow arrastrar-y-soltar <code>MeterWard_Budget_Check_Subflow</code>, el watchdog zero-touch de 15 minutos <code>FinOpsAnomalyWatchdogScheduler</code> y alertas nativas de Campana + Correo Admin vía <code>Messaging.CustomNotification</code>.') + '</p>'
+        ? 'MeterWard v2.5.1-rc1 is designed as a Salesforce 2GP Managed Package with a <strong>Zero-Egress Core (0 Outbound HTTP Callouts in Apex/LWC; AppExchange Security Review Scope Pending)</strong>, zero Remote Site Settings, and zero outbound Named Credentials. Standard Salesforce Bell/Email notifications, user-initiated CSV/PDF downloads, and local MIT CLI runs operate within customer boundaries. Guided Setup + Prebuilt Subflow (<code>MeterWard_Budget_Check_Subflow</code>) pairs with Observe-Only post-install defaults and a 15-minute Watchdog cron cadence (polling cadence, NOT guaranteed detection latency). All timings and savings above are modeled assumptions requiring live org benchmarks.'
+        : 'MeterWard v2.5.1-rc1 está diseñado como Paquete Administrado Salesforce 2GP con un <strong>Núcleo Zero-Egress (0 Callouts HTTP Salientes en Apex/LWC; Alcance AppExchange Security Review Pendiente)</strong>, cero Remote Site Settings y cero Named Credentials salientes. Las notificaciones internas de Salesforce, descargas locales CSV/PDF y ejecuciones del CLI MIT operan en el perímetro del cliente. La Configuración Guiada + Subflow Preconstruido (<code>MeterWard_Budget_Check_Subflow</code>) se complementa con valores Observe-Only y cadencia cron Watchdog de 15 minutos (cadencia de sondeo, NO latencia garantizada). Todos los tiempos y ahorros son supuestos modelados que requieren benchmarks en org real.') + '</p>'
     ].join('');
   }
 
-  function openCfoApprovalMemo() {
+  function openCfoApprovalMemo(triggerEl) {
     state.activeReportMode = 'memo';
     document.getElementById('modal-dispute-badge').textContent = t('memoBadge');
     document.getElementById('modal-dispute-title').textContent = t('memoModalTitle');
     document.getElementById('dispute-btn-csv-modal').classList.add('hidden');
     document.getElementById('dispute-report-content').innerHTML = renderCfoApprovalMemoHtml();
-    openModal('modal-dispute');
+    openModal('modal-dispute', triggerEl);
   }
 
   const TOUR_STEPS = [
     {
       tab: 'sim',
-      titleEn: '1. Stop Runaway Bill-Shock in Live Simulation',
-      titleEs: '1. Frena el Bill-Shock en Vivo',
-      descEn: 'Watch how Salesforce Digital Wallet bills overages in arrears while MeterWard caps spend automatically at 0 extra credits.',
-      descEs: 'Observa cómo Digital Wallet factura overages en mora mientras MeterWard frena el gasto automáticamente a 0 créditos extra.',
+      titleEn: '1. Transparent Bill-Shock Stress Model',
+      titleEs: '1. Modelo Transparente de Estrés Bill-Shock',
+      descEn: 'Compare passive arrears overages against an exact threshold cap (with configurable in-flight batch window and visible fan-out formula).',
+      descEs: 'Compara overages en mora contra un tope exacto en umbral (con ventana en vuelo configurable y fórmula visible).',
       action: function () { applySimPreset('cxi', 38); }
     },
     {
       tab: 'lab',
-      titleEn: '2. Honest 3-Layer Circuit-Breaker + 15m Zero-Touch Watchdog',
-      titleEs: '2. Circuit-Breaker 3 Capas + Watchdog Zero-Touch 15m',
-      descEn: 'Injecting a live 85 actions/sec spike: test <50ms Layer 1, ~1.8s Layer 2, 15m Watchdog for unwrapped agents & native Bell/Email alerts.',
-      descEs: 'Inyectando pico de 85 acciones/seg: prueba Capa 1 (<50ms), Capa 2 (~1.8s), Watchdog 15m para agentes sin wrapper y alertas nativas Campana/Correo.',
+      titleEn: '2. Honest 3-Layer Modeling + Telemetry Lag Bounds',
+      titleEs: '2. Modelado Honesto 3 Capas + Límites de Rezago',
+      descEn: 'Test how 15m Watchdog cron cadence interacts with Digital Wallet telemetry lag (15m / 1h / 2h / 3h). All timings require live org benchmarks.',
+      descEs: 'Prueba cómo interactúa la cadencia cron 15m del Watchdog con el rezago de telemetría (15m / 1h / 2h / 3h). Todos los tiempos requieren benchmark real.',
       action: function () { injectLabSpike(); }
     },
     {
       tab: 'cicd',
-      titleEn: '3. Block 10x Traps & Blind Sandbox Leaks Inside Pull Requests',
-      titleEs: '3. Bloquea Trampas 10x y Fugas de Sandbox en cada Pull Request',
-      descEn: 'Digital Wallet does not exist in Sandboxes (16 cr/action). Our zero-egress CLI halts expensive Flows before production.',
-      descEs: 'Digital Wallet no existe en Sandboxes (16 cr/acción). Nuestro CLI bloquea Flows costosos antes de producción.',
+      titleEn: '3. Pre-Deploy CI/CD Diff & Shared-Pool Sandbox Estimator',
+      titleEs: '3. Diff CI/CD Pre-Deploy y Estimador de Pool Compartido Sandbox',
+      descEn: 'Flag unfiltered DML-to-AI fan-out risks and shared-pool Sandbox usage (16 cr/action without native Sandbox sub-quotas) inside Pull Requests.',
+      descEs: 'Detecta riesgos de fan-out DML-a-IA sin filtro y consumo Sandbox en pool compartido (16 cr/acción sin sub-cuotas nativas) en Pull Requests.',
       action: function () { applyPrPreset('pr418'); }
     },
     {
       tab: 'cfo',
-      titleEn: '4. Automated CFO Chargeback & Forensic Invoice Disputes',
-      titleEs: '4. Chargeback CFO Automático y Disputa Forense de Facturas',
-      descEn: 'Allocate Flex Credits by GL cost center (NetSuite/SAP/FOCUS) and generate SHA-256 invoice dispute packs in 1 click.',
-      descEs: 'Prorratea Flex Credits por centro de costos ERP y genera paquetes forenses de disputa de facturas en 1 clic.',
+      titleEn: '4. Estimated Allocation CSV & Illustrative Variance Preview',
+      titleEs: '4. CSV de Reparto Estimado y Vista de Posibles Variaciones',
+      descEn: 'Model cost-center allocation estimates and review illustrative potential billing variances clearly labeled for human contractual verification.',
+      descEs: 'Modela repartos estimados por centro de costos y revisa posibles variaciones ilustrativas etiquetadas para conciliación contractual humana.',
       action: function () { renderCfoTable(); renderAnomalies(); }
     },
     {
       tab: 'roi',
-      titleEn: '5. Quantify Your Exact ROI & Export a 1-Page CFO Approval Memo',
-      titleEs: '5. Cuantifica tu ROI Exacto y Exporta un Memo CFO de 1 Página',
-      descEn: 'Adjust your org volume to verify <30-day payback and benchmark MeterWard against Digital Wallet & MuleSoft.',
-      descEs: 'Ajusta el volumen de tu org para validar retorno en <30 días y comparar MeterWard vs Digital Wallet y MuleSoft.',
+      titleEn: '5. Honest CFO ROI Sensitivity (Including Negative ROI)',
+      titleEs: '5. Sensibilidad ROI CFO Honesta (Incluyendo ROI Negativo)',
+      descEn: 'Test low-volume negative ROI, zero marginal cash savings on unused prepaid credits, and overlap realization transparently.',
+      descEs: 'Prueba ROI negativo en bajo volumen, ahorro marginal USD 0 en créditos prepagos sin usar y factor de solapamiento con total transparencia.',
       action: function () { renderRoiModule(); }
     }
   ];
@@ -2731,10 +3142,8 @@
   }
 
   /* ==========================================================================
-     MODAL: 60-SECOND OPEN-SOURCE CREDIT LEAK SCANNER
+     MODAL: CANONICAL SYNTHETIC SAMPLE & MIT CREDIT LEAK SCANNER (NO FAKE TERMINAL)
      ========================================================================== */
-  let scannerDemoTimers = [];
-
   function syncScannerCodeSnippets() {
     const cliEl = document.getElementById('scanner-cli-code');
     const apexEl = document.getElementById('scanner-apex-code');
@@ -2742,30 +3151,30 @@
     if (cliEl) {
       cliEl.textContent = isEn
         ? [
-          '# 1. Instant demo mode (no org connection required):',
-          'node sf-credit-leak-scanner.mjs --demo',
+          '# 1. Load deterministic synthetic sample (exact parity with web simulator):',
+          'node scripts/sf-credit-leak-scanner.mjs --demo',
           '',
-          '# 2. Audit your local SFDX repository (100% offline, Zero-Egress):',
-          'node sf-credit-leak-scanner.mjs --project-dir ./force-app',
+          '# 2. Audit your local SFDX repository (100% offline; empty dir -> NO_DATA):',
+          'node scripts/sf-credit-leak-scanner.mjs --project-dir ./force-app',
           '',
           '# 3. Read-only scan via official Salesforce CLI (zero DML):',
-          'node sf-credit-leak-scanner.mjs --target-org prod-readonly'
+          'node scripts/sf-credit-leak-scanner.mjs --target-org prod-readonly'
         ].join('\n')
         : [
-          '# 1. Prueba instantánea en modo demo (sin conectar org):',
-          'node sf-credit-leak-scanner.mjs --demo',
+          '# 1. Cargar muestra sintética determinista (paridad exacta con el simulador web):',
+          'node scripts/sf-credit-leak-scanner.mjs --demo',
           '',
-          '# 2. Audita tu repositorio SFDX local (100% offline, Zero-Egress):',
-          'node sf-credit-leak-scanner.mjs --project-dir ./force-app',
+          '# 2. Auditar tu repositorio SFDX local (100% offline; carpeta vacía -> NO_DATA):',
+          'node scripts/sf-credit-leak-scanner.mjs --project-dir ./force-app',
           '',
           '# 3. Escaneo solo lectura vía Salesforce CLI oficial (cero DML):',
-          'node sf-credit-leak-scanner.mjs --target-org prod-readonly'
+          'node scripts/sf-credit-leak-scanner.mjs --target-org prod-readonly'
         ].join('\n');
     }
     if (apexEl) {
       apexEl.textContent = isEn
         ? [
-          '// FinOpsLeakInspector.apex — 100% Read-Only (0 DML, 0 Callouts, safe on all orgs)',
+          '// FinOpsLeakInspector.apex — Read-Only (0 DML, 0 Callouts; per-resource coverage check)',
           'if (Schema.getGlobalDescribe().containsKey(\'BotVersion\')) {',
           '    List<SObject> activeBots = Database.query(',
           '        \'SELECT Id, Status FROM BotVersion WHERE Status = \\\'Active\\\' WITH USER_MODE LIMIT 200\'',
@@ -2774,10 +3183,10 @@
           '} else {',
           '    System.debug(\'BOTVERSION_NOT_PROVISIONED_IN_ORG\');',
           '}',
-          '// Also inspect Record-Triggered Flows & TenantConsumptionAlert via scripts/FinOpsLeakInspector.apex'
+          '// Inspect Flows & TenantConsumptionAlert via scripts/FinOpsLeakInspector.apex'
         ].join('\n')
         : [
-          '// FinOpsLeakInspector.apex — 100% Solo Lectura (0 DML, 0 Callouts, seguro en toda org)',
+          '// FinOpsLeakInspector.apex — Solo Lectura (0 DML, 0 Callouts; cobertura por recurso)',
           'if (Schema.getGlobalDescribe().containsKey(\'BotVersion\')) {',
           '    List<SObject> activeBots = Database.query(',
           '        \'SELECT Id, Status FROM BotVersion WHERE Status = \\\'Active\\\' WITH USER_MODE LIMIT 200\'',
@@ -2786,50 +3195,63 @@
           '} else {',
           '    System.debug(\'BOTVERSION_NOT_PROVISIONED_IN_ORG\');',
           '}',
-          '// Inspecciona también Flows y TenantConsumptionAlert vía scripts/FinOpsLeakInspector.apex'
+          '// Inspecciona Flows y TenantConsumptionAlert vía scripts/FinOpsLeakInspector.apex'
         ].join('\n');
     }
   }
 
-  function runScannerModalDemo() {
-    scannerDemoTimers.forEach(function (id) { clearTimeout(id); });
-    scannerDemoTimers = [];
-    const out = document.getElementById('scanner-demo-output');
+  function downloadCanonicalSampleJson() {
+    const jsonText = JSON.stringify(CANONICAL_DEMO_SNAPSHOT, null, 2);
+    downloadBlob('shared-demo-snapshot.json', jsonText, 'application/json;charset=utf-8;');
+    showToast(state.lang === 'en'
+      ? 'Downloaded canonical shared-demo-snapshot.json (SYNTHETIC_DEMO_ILLUSTRATIVE).'
+      : 'Descargado shared-demo-snapshot.json canónico (SYNTHETIC_DEMO_ILLUSTRATIVE).');
+  }
+
+  function renderCanonicalSamplePanel() {
+    const panel = document.getElementById('scanner-sample-panel');
+    if (!panel) return;
     const isEn = state.lang === 'en';
-    out.classList.remove('hidden');
-    out.textContent = isEn
-      ? '[MeterWard 60s Credit Leak Scanner v2.5.0 — MIT Zero-Egress Mode]\n> Running offline metadata & consumption risk audit (--demo)...\n'
-      : '[Escáner de Fugas MeterWard 60s v2.5.0 — Modo MIT Zero-Egress]\n> Ejecutando auditoría offline de metadatos y riesgo de consumo (--demo)...\n';
+    const snap = CANONICAL_DEMO_SNAPSHOT;
+    const a = snap.analysis;
+    const inv = snap.inventory;
 
-    const lines = isEn ? [
-      '> [0.4s] Scanning BotVersion & GenAiPlannerBundle... 4 Active Agents found (3 UNWRAPPED!)',
-      '> [0.8s] Checking Flows & Apex Triggers for 10x Trap... 2 CRITICAL triggers (USD 0.01 -> USD 0.10)',
-      '> [1.2s] Inspecting TenantConsumptionAlert... DISABLED BY DEFAULT (No threshold notifications)',
-      '> [1.5s] Checking Data 360 Streams & Sandbox exposure... 2 idle 15-min streams + unmonitored 16 cr Sandbox QA',
-      '------------------------------------------------------------------------',
-      'FINOPS RISK SCORE: 84 / 100 (HIGH BILL-SHOCK EXPOSURE)',
-      'ESTIMATED UNGUARDED MONTHLY EXPOSURE: USD 6,850 / month (1,370,000 Flex Credits)',
-      'v2.5.0 FAST REMEDIATION: Drag MeterWard_Budget_Check_Subflow + enable 15m Zero-Touch Watchdog + Native Bell/Email Alerts',
-      'ZERO-EGRESS AUDIT: 0 outbound requests | 0 DML | BYO-DAST exempt | 100% local execution',
-      'Report saved: ./credit-leak-audit-report.html (Ready for CFO & InfoSec)'
-    ] : [
-      '> [0.4s] Escaneando BotVersion y GenAiPlannerBundle... 4 Agentes Activos (¡3 SIN WRAPPER!)',
-      '> [0.8s] Revisando Flows y Apex Triggers (Trampa 10x)... 2 triggers CRÍTICOS (USD 0.01 -> USD 0.10)',
-      '> [1.2s] Inspeccionando TenantConsumptionAlert... DESACTIVADO POR DEFECTO (sin alertas)',
-      '> [1.5s] Revisando Data 360 Streams y Sandbox... 2 streams ociosos c/15m + QA Sandbox 16 cr sin monitoreo',
-      '------------------------------------------------------------------------',
-      'PUNTAJE DE RIESGO FINOPS: 84 / 100 (ALTA EXPOSICIÓN A BILL-SHOCK)',
-      'EXPOSICIÓN MENSUAL ESTIMADA SIN PROTECCIÓN: USD 6,850 / mes (1,370,000 Flex Credits)',
-      'REMEDIACIÓN RÁPIDA v2.5.0: Arrastra MeterWard_Budget_Check_Subflow + activa Watchdog 15m + Alertas Nativas Campana/Correo',
-      'AUDITORÍA ZERO-EGRESS: 0 solicitudes salientes | 0 DML | exento BYO-DAST | ejecución 100% local',
-      'Reporte guardado: ./credit-leak-audit-report.html (Listo para CFO e InfoSec)'
-    ];
+    const findingsRows = a.findings.map(function (f) {
+      const sevCls = f.severity.indexOf('P0') === 0 ? 'badge-danger' : 'badge-amber';
+      return '<tr>' +
+        '<td class="mono"><strong>' + escapeHtml(f.id) + '</strong></td>' +
+        '<td><span class="badge ' + sevCls + ' mono">' + escapeHtml(f.severity) + '</span></td>' +
+        '<td><strong>' + escapeHtml(f.category) + '</strong><br><small class="text-muted">' + escapeHtml(f.title) + '</small></td>' +
+        '<td class="num mono">' + fmtInt(f.estimatedMonthlyCredits) + ' cr</td>' +
+        '<td class="num mono"><strong>' + fmtUsd(f.estimatedMonthlyLeakUsd, 0) + '/m</strong></td>' +
+        '</tr>';
+    }).join('');
 
-    lines.forEach(function (line, i) {
-      scannerDemoTimers.push(setTimeout(function () {
-        out.textContent += line + '\n';
-      }, (i + 1) * 190));
-    });
+    panel.classList.remove('hidden');
+    panel.innerHTML = [
+      '<div class="illustrative-ribbon">',
+      '  <span class="badge badge-amber mono">' + (isEn ? 'SYNTHETIC ILLUSTRATIVE SAMPLE — Not Live Customer Org Data' : 'MUESTRA SINTÉTICA ILUSTRATIVA — No Son Datos Reales de un Cliente') + '</span>',
+      '  <span class="mono" style="font-size:11px;">' + escapeHtml(snap.datasetId) + ' &bull; ' + escapeHtml(snap.rateCardStatus) + '</span>',
+      '</div>',
+      '<div class="sample-provenance mono">',
+      '  <span><strong>' + (isEn ? 'Target:' : 'Objetivo:') + '</strong> ' + escapeHtml(inv.targetLabel) + '</span>',
+      '  <span><strong>' + (isEn ? 'Rate Card Date:' : 'Fecha Tarifario:') + '</strong> ' + escapeHtml(snap.rateCard.effectiveDate) + ' (USD 0.005/cr list)</span>',
+      '  <span><strong>' + (isEn ? 'Percentile:' : 'Percentil:') + '</strong> N/A (' + (isEn ? 'not fabricated' : 'no fabricado') + ')</span>',
+      '</div>',
+      '<div class="sample-kpi-grid">',
+      '  <div class="kpi-box highlight-danger"><span class="kpi-label">' + (isEn ? 'Synthetic Risk Score' : 'Puntaje Riesgo Sintético') + '</span><strong class="kpi-val mono text-danger">' + a.riskScore + ' / 100</strong><small class="kpi-sub-note mono">' + escapeHtml(a.riskTier) + '</small></div>',
+      '  <div class="kpi-box highlight-amber"><span class="kpi-label">' + (isEn ? 'Modeled Monthly Leak' : 'Fuga Mensual Modelada') + '</span><strong class="kpi-val mono">' + fmtUsd(a.estimatedMonthlyLeakUsd, 0) + '/mo</strong><small class="kpi-sub-note mono">' + fmtInt(a.estimatedMonthlyCredits) + ' cr/mo</small></div>',
+      '  <div class="kpi-box"><span class="kpi-label">' + (isEn ? 'Annualized List Estimate' : 'Estimación Anual Lista') + '</span><strong class="kpi-val mono">' + fmtUsd(a.estimatedAnnualizedWasteUsd, 0) + '/yr</strong><small class="kpi-sub-note mono">P95 Stress: ' + fmtUsd(a.runawayIncidentP95Usd, 0) + '</small></div>',
+      '  <div class="kpi-box"><span class="kpi-label">' + (isEn ? 'Canonical Findings' : 'Hallazgos Canónicos') + '</span><strong class="kpi-val mono">' + a.findings.length + '</strong><small class="kpi-sub-note mono">' + a.counts.critical + ' P0 • ' + a.counts.high + ' P1</small></div>',
+      '</div>',
+      '<div class="table-scroll"><table class="data-table"><thead><tr>',
+      '  <th>ID</th><th>' + (isEn ? 'Severity' : 'Severidad') + '</th><th>' + (isEn ? 'Finding (Exact Parity with CLI --demo)' : 'Hallazgo (Paridad Exacta con CLI --demo)') + '</th><th class="num">' + (isEn ? 'Credits/mo' : 'Créditos/mes') + '</th><th class="num">' + (isEn ? 'List Est.' : 'Est. Lista') + '</th>',
+      '</tr></thead><tbody>' + findingsRows + '</tbody></table></div>',
+      '<div class="sample-provenance">',
+      '  <span>' + (isEn ? 'Exact 1:1 parity with' : 'Paridad exacta 1:1 con') + ' <a class="external-link mono" href="' + CANONICAL_CLI_LINKS.scriptUrl + '" target="_blank" rel="noopener noreferrer">sf-credit-leak-scanner.mjs --demo</a> &bull; <a class="external-link mono" href="' + CANONICAL_CLI_LINKS.licenseUrl + '" target="_blank" rel="noopener noreferrer">LICENSE-MIT-CLI.txt</a></span>',
+      '  <span class="mono">' + escapeHtml(snap.estimateDisclaimer) + '</span>',
+      '</div>'
+    ].join('');
   }
 
   /* ==========================================================================
@@ -2869,6 +3291,10 @@
     renderAnomalies();
     renderRoiModule();
     syncScannerCodeSnippets();
+    const samplePanel = document.getElementById('scanner-sample-panel');
+    if (samplePanel && !samplePanel.classList.contains('hidden')) {
+      renderCanonicalSamplePanel();
+    }
     refreshTourBanner();
 
     if (state.activeReportMode === 'dispute') {
@@ -2907,6 +3333,7 @@
 
   function switchTab(tabKey, moveFocus) {
     state.activeTab = tabKey;
+    hideSfAlertToast();
     document.querySelectorAll('.tab-btn').forEach(function (btn) {
       const active = btn.dataset.tab === tabKey;
       btn.classList.toggle('active', active);
@@ -2969,11 +3396,15 @@
     document.querySelectorAll('[data-preset]').forEach(function (btn) {
       btn.addEventListener('click', function () { applySimPreset(btn.dataset.preset); });
     });
-    ['sim-agents', 'sim-actions', 'sim-voice', 'sim-sandbox', 'sim-pool', 'sim-cap', 'sim-trap10x'].forEach(function (id) {
-      document.getElementById(id).addEventListener('input', function () {
+    ['sim-agents', 'sim-actions', 'sim-voice', 'sim-sandbox', 'sim-pool', 'sim-cap', 'sim-inflight', 'sim-trap10x'].forEach(function (id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const onSimChange = function () {
         syncSimReadouts();
         recomputeSimUpToCurrentHour();
-      });
+      };
+      el.addEventListener('input', onSimChange);
+      el.addEventListener('change', onSimChange);
     });
     document.getElementById('sim-btn-play').addEventListener('click', function () {
       if (sim.running) stopSimLoop(); else startSimLoop();
@@ -2999,11 +3430,18 @@
         document.getElementById('lab-rate').value = cfg.rate;
         document.getElementById('lab-rate-val').textContent = cfg.rate + ' /s';
         document.getElementById('lab-action-type').value = cfg.actionType;
+        const lagEl = document.getElementById('lab-telemetry-lag');
+        if (lagEl && cfg.defaultLagSec) lagEl.value = String(cfg.defaultLagSec);
         resetLab();
       });
     });
     document.getElementById('lab-rate').addEventListener('input', function (e) {
       document.getElementById('lab-rate-val').textContent = e.target.value + ' /s';
+      recomputeLabIfActive();
+    });
+    ['lab-action-type', 'lab-telemetry-lag'].forEach(function (id) {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('change', recomputeLabIfActive);
     });
     document.querySelectorAll('[data-lab-mode]').forEach(function (btn) {
       btn.addEventListener('click', function () { setLabMode(btn.dataset.labMode); });
@@ -3082,12 +3520,12 @@
 
     document.getElementById('cfo-btn-csv-chargeback').addEventListener('click', exportChargebackCsv);
     document.getElementById('cfo-btn-csv-dispute').addEventListener('click', exportDisputeCsv);
-    document.getElementById('cfo-btn-open-report').addEventListener('click', openForensicDisputeModal);
+    document.getElementById('cfo-btn-open-report').addEventListener('click', function (e) { openForensicDisputeModal(e.currentTarget); });
 
     // Modals: Scanner & Dispute/Memo
-    function openScannerModal() {
+    function openScannerModal(e) {
       syncScannerCodeSnippets();
-      openModal('modal-scanner');
+      openModal('modal-scanner', e && e.currentTarget);
     }
     document.getElementById('btn-open-scanner').addEventListener('click', openScannerModal);
     document.getElementById('btn-footer-scanner').addEventListener('click', openScannerModal);
@@ -3116,7 +3554,10 @@
         if (focusables.length === 0) return;
         const first = focusables[0];
         const last = focusables[focusables.length - 1];
-        if (e.shiftKey && document.activeElement === first) {
+        if (!openOverlay.contains(document.activeElement)) {
+          e.preventDefault();
+          first.focus();
+        } else if (e.shiftKey && document.activeElement === first) {
           e.preventDefault();
           last.focus();
         } else if (!e.shiftKey && document.activeElement === last) {
@@ -3126,7 +3567,7 @@
       }
     });
 
-    // Scanner Modal internal tabs (click + keyboard) & copy
+    // Scanner Modal internal tabs (click + keyboard), copy & canonical sample
     document.getElementById('scanner-tab-cli').addEventListener('click', function () { setScannerTab('cli', false); });
     document.getElementById('scanner-tab-apex').addEventListener('click', function () { setScannerTab('apex', false); });
     ['scanner-tab-cli', 'scanner-tab-apex'].forEach(function (id) {
@@ -3144,16 +3585,18 @@
       });
     });
     document.getElementById('scanner-btn-copy-cli').addEventListener('click', function () {
-      const cliText = document.getElementById('scanner-cli-code')?.textContent || 'node sf-credit-leak-scanner.mjs --demo';
+      const cliText = document.getElementById('scanner-cli-code')?.textContent || 'node scripts/sf-credit-leak-scanner.mjs --demo';
       copyText(cliText.trim(), state.lang === 'en' ? 'CLI commands copied!' : 'Comandos CLI copiados.');
     });
     document.getElementById('scanner-btn-copy-apex').addEventListener('click', function () {
       copyText(document.getElementById('scanner-apex-code').textContent, state.lang === 'en' ? 'Apex snippet copied!' : 'Snippet Apex copiado.');
     });
-    document.getElementById('scanner-btn-run-demo').addEventListener('click', runScannerModalDemo);
+    document.getElementById('scanner-btn-run-demo').addEventListener('click', renderCanonicalSamplePanel);
+    const dlSampleBtn = document.getElementById('scanner-btn-download-json');
+    if (dlSampleBtn) dlSampleBtn.addEventListener('click', downloadCanonicalSampleJson);
 
-    // Tab 5: ROI & Payback Calculator + Guided Executive Tour
-    ['roi-actions', 'roi-sandbox', 'roi-voice', 'roi-incidents', 'roi-tier'].forEach(function (id) {
+    // Tab 5: Honest CFO ROI Calculator + Guided Executive Tour
+    ['roi-actions', 'roi-sandbox', 'roi-voice', 'roi-incidents', 'roi-tier', 'roi-spend-basis', 'roi-waste-pct', 'roi-realization', 'roi-include-waste', 'roi-include-incidents'].forEach(function (id) {
       const el = document.getElementById(id);
       if (el) {
         el.addEventListener('input', renderRoiModule);
@@ -3161,7 +3604,7 @@
       }
     });
     const memoBtn = document.getElementById('roi-btn-export-memo');
-    if (memoBtn) memoBtn.addEventListener('click', openCfoApprovalMemo);
+    if (memoBtn) memoBtn.addEventListener('click', function (e) { openCfoApprovalMemo(e.currentTarget); });
 
     const tourBtn = document.getElementById('btn-guided-tour');
     if (tourBtn) tourBtn.addEventListener('click', function () { showTourStep(0); });
