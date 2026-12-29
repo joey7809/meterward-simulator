@@ -29,9 +29,9 @@
      CANONICAL SYNTHETIC DEMO SNAPSHOT (1:1 PARITY WITH samples/shared-demo-snapshot.json)
      ========================================================================== */
   const CANONICAL_CLI_LINKS = Object.freeze({
-    scriptUrl: 'https://github.com/joey7809/meterward-sfdx-2gp/blob/fix/mw-audit-remediation/scripts/sf-credit-leak-scanner.mjs',
-    licenseUrl: 'https://github.com/joey7809/meterward-sfdx-2gp/blob/fix/mw-audit-remediation/LICENSE-MIT-CLI.txt',
-    snapshotUrl: 'https://github.com/joey7809/meterward-sfdx-2gp/blob/fix/mw-audit-remediation/samples/shared-demo-snapshot.json'
+    scriptUrl: 'https://github.com/joey7809/meterward-sfdx-2gp/blob/ad57f729b2092990b4099635745694d39efc654d/scripts/sf-credit-leak-scanner.mjs',
+    licenseUrl: 'https://github.com/joey7809/meterward-sfdx-2gp/blob/ad57f729b2092990b4099635745694d39efc654d/LICENSE-MIT-CLI.txt',
+    snapshotUrl: 'https://github.com/joey7809/meterward-sfdx-2gp/blob/ad57f729b2092990b4099635745694d39efc654d/samples/shared-demo-snapshot.json'
   });
 
   const CANONICAL_DEMO_SNAPSHOT = Object.freeze({
@@ -196,23 +196,28 @@
       roiLblTier: 'Plan MeterWard',
       roiTierStarter: 'Starter — USD 5,090 / año',
       roiTierPro: 'Pro Suite — USD 15,000 / año',
-      roiTierSi1: 'SI Partner (1 Org Cliente) — USD 5,400 / año',
+      roiTierSi1: 'SI Partner Entry (1 Org Cliente) — USD 6,600 / año',
       roiTierSi: 'SI Pod 5 Orgs — USD 42,000 / año',
-      roiLblSpendBasis: 'Exposición de Gasto Marginal en Efectivo',
+      roiLblSpendBasis: 'Exposición Marginal en Efectivo (Ahorro Directo)',
       roiSpendMarginal: '100% Gasto Marginal / Overage en Efectivo',
       roiSpendPartial: '50% Marginal en Efectivo / 50% Pool Prepago',
       roiSpendPrepaid: '0% Marginal (Créditos Prepagos Sin Usar = USD 0 Ahorro)',
+      roiLblIncMarginal: 'Exposición Marginal Explícita en Incidentes',
+      roiIncMargAuto: 'Seguir Base de Gasto Directo (0% si es Prepago Sin Usar)',
+      roiIncMarg100: '100% — El Incidente Genera Overage Explícito en Efectivo',
+      roiIncMarg50: '50% — Overage Parcial en Efectivo / Colchón Prepago',
+      roiIncMarg0: '0% — Absorbido por Pool Prepago Sin Usar (USD 0 Efectivo)',
       roiLblWastePct: 'Reducción Operativa Modelada',
       roiLblRealization: 'Factor de Solapamiento / Realización',
       roiIncWasteToggle: 'Incluir Ahorro Operativo Modelado',
-      roiIncWasteSub: 'Desactiva para evaluar protección ante incidentes por separado',
-      roiIncRiskToggle: 'Incluir Riesgo de Incidentes Evitados',
-      roiIncRiskSub: 'Desactiva para evaluar solo reducción de gasto operativo',
-      roiKpiNetValue: 'Valor Neto Anual',
-      roiNetSub: 'Beneficio Bruto − Licencia Anual',
-      roiKpiNetPct: 'ROI Neto Anual (%)',
-      roiKpiPayback: 'Recuperación de Licencia',
-      roiKpiGross: 'Beneficio Bruto Anual Modelado',
+      roiIncWasteSub: 'Desactiva para evaluar sensibilidad de incidentes por separado',
+      roiIncRiskToggle: 'Incluir Sensibilidad de Incidentes (No Efectivo)',
+      roiIncRiskSub: 'Se separa de la recuperación en efectivo y aplica ajuste sin solapamiento',
+      roiKpiNetValue: 'Valor Neto Directo en Efectivo',
+      roiNetSub: 'Ahorro Directo − Licencia (Excl. Incidentes)',
+      roiKpiNetPct: 'ROI Directo en Efectivo (%)',
+      roiKpiPayback: 'Recuperación en Efectivo',
+      roiKpiGross: 'Sensibilidad con Riesgo (Hipotética)',
       roiBreakdownTitle: 'Desglose Transparente del ROI Modelado (Excluye Implementación)',
       roiBreakdownSub: 'Distingue claramente Beneficio Bruto / Licencia vs ROI Neto Anual, y modela explícitamente créditos prepagos sin usar y solapamiento.',
       compTitle: 'Benchmark Competitivo Independiente (Comparativa Honesta)',
@@ -473,23 +478,28 @@
       roiLblTier: 'MeterWard Plan Tier',
       roiTierStarter: 'Starter — USD 5,090 / yr',
       roiTierPro: 'Pro Suite — USD 15,000 / yr',
-      roiTierSi1: 'SI Partner (1 Client Org) — USD 5,400 / yr',
+      roiTierSi1: 'SI Partner Entry (1 Client Org) — USD 6,600 / yr',
       roiTierSi: 'SI 5-Org Pod — USD 42,000 / yr',
-      roiLblSpendBasis: 'Marginal Cash Spend Exposure',
+      roiLblSpendBasis: 'Marginal Cash Spend Exposure (Direct Waste)',
       roiSpendMarginal: '100% Marginal Cash / Overage Spend',
       roiSpendPartial: '50% Marginal Cash / 50% Prepaid Pool',
       roiSpendPrepaid: '0% Marginal (Unused Prepaid Credits = USD 0 Savings)',
+      roiLblIncMarginal: 'Explicit Incident Marginal Cash Exposure',
+      roiIncMargAuto: 'Match Direct Spend Basis (0% if Prepaid Unused)',
+      roiIncMarg100: '100% — Incident Explicitly Triggers Cash Overage',
+      roiIncMarg50: '50% — Partial Cash Overage / Partial Prepaid Buffer',
+      roiIncMarg0: '0% — Absorbed by Unused Prepaid Pool (USD 0 Cash)',
       roiLblWastePct: 'Modeled Operational Waste Cut',
       roiLblRealization: 'Overlap / Realization Factor',
       roiIncWasteToggle: 'Include Modeled Waste Savings',
-      roiIncWasteSub: 'Toggle off to model incident protection alone without combining benefits',
-      roiIncRiskToggle: 'Include Modeled Incident Avoidance',
-      roiIncRiskSub: 'Toggle off to model direct operational waste reduction alone',
-      roiKpiNetValue: 'Net Annual Value',
-      roiNetSub: 'Gross Benefit − Annual License',
-      roiKpiNetPct: 'Net Annual ROI (%)',
-      roiKpiPayback: 'License Payback',
-      roiKpiGross: 'Gross Annual Modeled Benefit',
+      roiIncWasteSub: 'Toggle off to evaluate incident sensitivity separately',
+      roiIncRiskToggle: 'Include Hypothetical Incident Sensitivity',
+      roiIncRiskSub: 'Reported separately from cash payback with non-overlap scaling',
+      roiKpiNetValue: 'Direct Cash Net Value',
+      roiNetSub: 'Direct Cash Savings − License (Excl. Incidents)',
+      roiKpiNetPct: 'Direct Cash ROI (%)',
+      roiKpiPayback: 'Direct Cash Payback',
+      roiKpiGross: 'Risk-Adjusted Sensitivity (Hypothetical)',
       roiBreakdownTitle: 'Transparent Modeled ROI Breakdown (Excludes Implementation Effort)',
       roiBreakdownSub: 'Separates Gross Benefit / License Ratio from Net Annual ROI and explicitly models prepaid unused credits and benefit overlap.',
       compTitle: 'Independent Competitive Benchmark (Honest Feature Comparison)',
@@ -2838,6 +2848,7 @@
     const incidentsYr = incEl ? Number(incEl.value) : 1;
     const tierKey = tierEl ? tierEl.value : 'pro';
     const spendBasis = basisEl ? basisEl.value : 'marginal';
+    const incMargEl = document.getElementById('roi-incident-marginal');
     const wastePct = wastePctEl ? Number(wastePctEl.value) : 18;
     const realizationPct = realEl ? Number(realEl.value) : 100;
     const includeWaste = incWasteEl ? incWasteEl.checked : true;
@@ -2851,52 +2862,74 @@
     const marginalFactor = spendBasis === 'prepaid_unused' ? 0 : (spendBasis === 'partial' ? 0.5 : 1.0);
     const marginalAnnualSpendUsd = annualSpendUsd * marginalFactor;
 
-    const rawWasteSavingsUsd = includeWaste ? Math.round(marginalAnnualSpendUsd * (wastePct / 100)) : 0;
-    const perIncidentUsd = Math.round(Math.max(18000, Math.min(48000, 14000 + prodMoUsd * 1.15)));
-    const rawAvoidedRiskUsd = (includeIncidents && incidentsYr > 0) ? (incidentsYr * perIncidentUsd) : 0;
+    // Explicit marginal cash exposure required to monetize hypothetical incident risk.
+    // Default 'auto' strictly follows direct spend basis (0% under unused prepaid pool).
+    const rawIncMargVal = incMargEl ? incMargEl.value : 'auto';
+    const incidentMarginalPct = (rawIncMargVal === 'auto' || rawIncMargVal === '')
+      ? (spendBasis === 'prepaid_unused' ? 0 : Math.round(marginalFactor * 100))
+      : Number(rawIncMargVal);
+    const incidentMarginalFactor = Math.max(0, Math.min(1, incidentMarginalPct / 100));
 
     const realizationFactor = realizationPct / 100;
+    const rawWasteSavingsUsd = includeWaste ? Math.round(marginalAnnualSpendUsd * (wastePct / 100)) : 0;
     const directAnnualSavingsUsd = Math.round(rawWasteSavingsUsd * realizationFactor);
-    const avoidedRiskUsd = Math.round(rawAvoidedRiskUsd * realizationFactor);
-    const grossBenefitUsd = directAnnualSavingsUsd + avoidedRiskUsd;
+
+    // Non-overlap factor prevents double-counting when both waste reduction and incident avoidance are active.
+    const nonOverlapFactor = (includeWaste && includeIncidents && incidentsYr > 0)
+      ? Math.max(0, 1 - (wastePct / 100))
+      : 1.0;
+    const perIncidentUsd = Math.round(Math.max(18000, Math.min(48000, 14000 + prodMoUsd * 1.15)));
+    const rawAvoidedRiskUsd = (includeIncidents && incidentsYr > 0) ? (incidentsYr * perIncidentUsd) : 0;
+    const nonOverlapRiskExposureUsd = Math.round(rawAvoidedRiskUsd * nonOverlapFactor * realizationFactor);
+    const avoidedRiskUsd = Math.round(nonOverlapRiskExposureUsd * incidentMarginalFactor);
 
     const isEn = state.lang === 'en';
     const tierMap = {
       starter: { name: isEn ? 'MeterWard Starter (1 Org)' : 'MeterWard Starter (1 Org)', shortName: 'MeterWard Starter', cost: RATE.METERWARD_STARTER_ANNUAL_USD },
       pro: { name: isEn ? 'MeterWard Pro Suite' : 'MeterWard Pro Suite', shortName: 'MeterWard Pro Suite', cost: RATE.METERWARD_PRO_ANNUAL_USD },
-      si1: { name: isEn ? 'MeterWard SI Partner (1 Client Org)' : 'MeterWard SI Partner (1 Org Cliente)', shortName: 'MeterWard SI (1 Org)', cost: 5400 },
+      si1: { name: isEn ? 'MeterWard SI Partner Entry (1 Client Org)' : 'MeterWard SI Partner Entry (1 Org Cliente)', shortName: 'MeterWard SI Entry (1 Org)', cost: 6600 },
       si: { name: isEn ? 'MeterWard SI 5-Org Pod' : 'MeterWard SI Pod (5 Orgs)', shortName: 'MeterWard SI (5 Orgs)', cost: 42000 }
     };
     const tier = tierMap[tierKey] || tierMap.pro;
 
-    const netAnnualValueUsd = grossBenefitUsd - tier.cost;
+    // 1. Direct Cash ROI & Cash Payback — STRICTLY operational cash savings (NEVER inflated by hypothetical incidents)
+    const cashGrossBenefitUsd = directAnnualSavingsUsd;
+    const netAnnualValueUsd = cashGrossBenefitUsd - tier.cost;
     const netAnnualRoiPct = tier.cost > 0 ? (netAnnualValueUsd / tier.cost) * 100 : 0;
-    const grossBenefitRatio = tier.cost > 0 ? grossBenefitUsd / tier.cost : 0;
-    const paysBack = grossBenefitUsd > tier.cost;
-    const paybackDays = paysBack ? Math.max(1, Math.round((tier.cost / grossBenefitUsd) * 365)) : null;
+    const grossBenefitRatio = tier.cost > 0 ? cashGrossBenefitUsd / tier.cost : 0;
+    const paysBack = cashGrossBenefitUsd > tier.cost;
+    const paybackDays = paysBack ? Math.max(1, Math.round((tier.cost / cashGrossBenefitUsd) * 365)) : null;
+
+    // 2. Separate Risk-Adjusted Sensitivity (Hypothetical — includes explicit marginal incident exposure only)
+    const grossBenefitUsd = directAnnualSavingsUsd + avoidedRiskUsd;
+    const riskAdjustedNetUsd = grossBenefitUsd - tier.cost;
+    const riskAdjustedRoiPct = tier.cost > 0 ? (riskAdjustedNetUsd / tier.cost) * 100 : 0;
+    const riskAdjustedRatio = tier.cost > 0 ? grossBenefitUsd / tier.cost : 0;
 
     return {
       actionsMo, sandboxPct, voicePct, incidentsYr, tier, spendBasis, marginalFactor,
+      incidentMarginalPct, incidentMarginalFactor, nonOverlapFactor,
       wastePct, realizationPct, includeWaste, includeIncidents,
       annualSpendUsd, marginalAnnualSpendUsd, perIncidentUsd,
-      rawWasteSavingsUsd, rawAvoidedRiskUsd,
-      directAnnualSavingsUsd, avoidedRiskUsd, grossBenefitUsd,
-      netAnnualValueUsd, netAnnualRoiPct, grossBenefitRatio, paysBack, paybackDays
+      rawWasteSavingsUsd, rawAvoidedRiskUsd, nonOverlapRiskExposureUsd,
+      directAnnualSavingsUsd, avoidedRiskUsd, cashGrossBenefitUsd, grossBenefitUsd,
+      netAnnualValueUsd, netAnnualRoiPct, grossBenefitRatio, paysBack, paybackDays,
+      riskAdjustedNetUsd, riskAdjustedRoiPct, riskAdjustedRatio
     };
   }
 
   function formatPaybackText(m, isEn) {
     if (!m.paysBack) {
-      if (m.spendBasis === 'prepaid_unused' && m.grossBenefitUsd === 0) {
+      if (m.spendBasis === 'prepaid_unused' && m.directAnnualSavingsUsd === 0) {
         return isEn
-          ? 'Does not pay back (Unused prepaid credits = USD 0 marginal cash savings)'
-          : 'No se recupera (Créditos prepagos sin usar = USD 0 ahorro marginal en efectivo)';
+          ? 'Does not pay back in cash (Unused prepaid pool = USD 0 direct cash savings)'
+          : 'No se recupera en efectivo (Pool prepago sin usar = USD 0 ahorro directo en efectivo)';
       }
       return isEn
-        ? 'Does not pay back at this volume (Annual license exceeds modeled savings)'
-        : 'No se recupera a este volumen (La licencia anual supera el ahorro modelado)';
+        ? 'Does not pay back in cash at this volume (Annual license exceeds direct cash savings)'
+        : 'No se recupera en efectivo a este volumen (La licencia anual supera el ahorro directo en efectivo)';
     }
-    return m.paybackDays + (isEn ? ' days (Year-1 license)' : ' días (licencia Año 1)');
+    return m.paybackDays + (isEn ? ' days (direct cash, Year-1 license)' : ' días (efectivo directo, licencia Año 1)');
   }
 
   function renderRoiModule() {
@@ -2914,6 +2947,7 @@
 
     const isPositive = m.netAnnualValueUsd > 0;
     const netSignPct = m.netAnnualRoiPct > 0 ? '+' : '';
+    const riskSignPct = m.riskAdjustedRoiPct > 0 ? '+' : '';
     const netValEl = document.getElementById('roi-net-value');
     const netPctEl = document.getElementById('roi-net-pct');
     const grossRatioEl = document.getElementById('roi-gross-ratio');
@@ -2939,46 +2973,49 @@
       cardPct.className = 'card kpi-card ' + (isPositive ? 'highlight-safe' : 'highlight-danger');
     }
     if (grossRatioEl) {
-      grossRatioEl.textContent = (isEn ? 'Gross Benefit / License: ' : 'Beneficio Bruto / Licencia: ') + m.grossBenefitRatio.toFixed(2) + 'x';
+      grossRatioEl.textContent = (isEn ? 'Direct Cash / License: ' : 'Efectivo Directo / Licencia: ') + m.grossBenefitRatio.toFixed(2) + 'x';
     }
     if (paybackEl) {
       paybackEl.textContent = formatPaybackText(m, isEn);
       paybackEl.className = 'kpi-val-compact mono ' + (m.paysBack ? 'text-brand' : 'text-danger');
     }
     if (paybackSubEl) {
-      paybackSubEl.textContent = isEn ? 'Excludes implementation & admin effort' : 'Excluye esfuerzo de implementación';
+      paybackSubEl.textContent = isEn
+        ? 'Direct cash only (excludes hypothetical incidents & impl.)'
+        : 'Solo efectivo directo (excluye incidentes hipotéticos e impl.)';
     }
     if (totalEl) {
-      totalEl.textContent = fmtUsd(m.grossBenefitUsd, 0);
+      totalEl.textContent = fmtUsd(m.riskAdjustedNetUsd, 0) + ' (' + riskSignPct + m.riskAdjustedRoiPct.toFixed(1) + '%)';
+      totalEl.className = 'kpi-val-compact mono ' + (m.riskAdjustedNetUsd > 0 ? 'text-brand' : 'text-danger');
     }
     if (directEl) {
-      directEl.textContent = (isEn ? 'Waste Cut: ' : 'Ahorro Op.: ') + fmtUsd(m.directAnnualSavingsUsd, 0) + ' • ' + (isEn ? 'Incidents: ' : 'Incidentes: ') + fmtUsd(m.avoidedRiskUsd, 0);
+      directEl.textContent = (isEn ? 'Direct Cash: ' : 'Efectivo Directo: ') + fmtUsd(m.directAnnualSavingsUsd, 0) + ' • ' + (isEn ? 'Monetized Incident (' + m.incidentMarginalPct + '% marg.): ' : 'Incidente Monetizado (' + m.incidentMarginalPct + '% marg.): ') + fmtUsd(m.avoidedRiskUsd, 0);
     }
 
     const verdictEl = document.getElementById('roi-executive-verdict');
-    const overlapWarningEn = (m.includeWaste && m.includeIncidents && m.incidentsYr > 0 && m.realizationPct === 100)
-      ? ' Note: Waste reduction and incident avoidance are both at 100% — adjust the Overlap / Realization Factor to avoid double-counting overlapping benefits.'
+    const riskNoteEn = (m.includeIncidents && m.incidentsYr > 0)
+      ? ' Separate hypothetical incident sensitivity (' + m.incidentsYr + '/yr, non-overlap ' + Math.round(m.nonOverlapFactor * 100) + '%, explicit incident cash exposure ' + m.incidentMarginalPct + '%): ' + fmtUsd(m.avoidedRiskUsd, 0) + ' monetized risk -> combined scenario ' + fmtUsd(m.riskAdjustedNetUsd, 0) + ' (' + riskSignPct + m.riskAdjustedRoiPct.toFixed(1) + '% — stress sensitivity only, NOT cash payback).'
       : '';
-    const overlapWarningEs = (m.includeWaste && m.includeIncidents && m.incidentsYr > 0 && m.realizationPct === 100)
-      ? ' Nota: Ahorro operativo y riesgo evitado están ambos al 100% — ajusta el Factor de Solapamiento para evitar doble conteo.'
+    const riskNoteEs = (m.includeIncidents && m.incidentsYr > 0)
+      ? ' Sensibilidad hipotética separada por incidentes (' + m.incidentsYr + '/año, ajuste sin solapamiento ' + Math.round(m.nonOverlapFactor * 100) + '%, exposición marginal explícita ' + m.incidentMarginalPct + '%): ' + fmtUsd(m.avoidedRiskUsd, 0) + ' monetizados -> escenario combinado ' + fmtUsd(m.riskAdjustedNetUsd, 0) + ' (' + riskSignPct + m.riskAdjustedRoiPct.toFixed(1) + '% — solo sensibilidad de estrés, NO recuperación en efectivo).'
       : '';
 
     if (!m.paysBack) {
       verdictEl.className = 'callout callout-danger';
-      if (m.spendBasis === 'prepaid_unused' && m.grossBenefitUsd === 0) {
+      if (m.spendBasis === 'prepaid_unused' && m.directAnnualSavingsUsd === 0) {
         verdictEl.innerHTML = isEn
-          ? '<strong>Zero Marginal Cash Savings (Unused Prepaid Credits):</strong> Conserving unused prepaid Flex Credits does not reduce an already-committed Salesforce Order Form invoice (<strong>USD 0 marginal cash savings</strong>). At <strong>' + fmtUsd(m.tier.cost, 0) + '/yr</strong>, Net Annual Value is <strong>' + fmtUsd(m.netAnnualValueUsd, 0) + '</strong> (<strong>' + m.netAnnualRoiPct.toFixed(1) + '% Net ROI</strong>; <strong>' + m.grossBenefitRatio.toFixed(2) + 'x Gross Benefit / License</strong>). Use the free MIT CLI diagnostic until marginal overage exposure exists.'
-          : '<strong>Ahorro Marginal en Efectivo USD 0 (Créditos Prepagos Sin Usar):</strong> Ahorrar créditos prepagos no consumidos no reduce una factura Order Form ya comprometida (<strong>USD 0 ahorro marginal</strong>). Con <strong>' + fmtUsd(m.tier.cost, 0) + '/año</strong>, el Valor Neto Anual es <strong>' + fmtUsd(m.netAnnualValueUsd, 0) + '</strong> (<strong>' + m.netAnnualRoiPct.toFixed(1) + '% ROI Neto</strong>; <strong>' + m.grossBenefitRatio.toFixed(2) + 'x Beneficio Bruto / Licencia</strong>). Usa el CLI MIT gratuito hasta tener exposición marginal real.';
+          ? '<strong>Zero Direct Cash Savings (Unused Prepaid Credits):</strong> Conserving unused prepaid Flex Credits does not reduce an already-committed Salesforce Order Form invoice (<strong>USD 0 direct cash savings</strong>). At <strong>' + fmtUsd(m.tier.cost, 0) + '/yr</strong>, Direct Cash Net Value is <strong>' + fmtUsd(m.netAnnualValueUsd, 0) + '</strong> (<strong>' + m.netAnnualRoiPct.toFixed(1) + '% Direct Cash ROI</strong>; <strong>Does not pay back in cash</strong>).' + riskNoteEn
+          : '<strong>Ahorro Directo en Efectivo USD 0 (Créditos Prepagos Sin Usar):</strong> Ahorrar créditos prepagos no consumidos no reduce una factura Order Form ya comprometida (<strong>USD 0 ahorro directo en efectivo</strong>). Con <strong>' + fmtUsd(m.tier.cost, 0) + '/año</strong>, el Valor Neto Directo es <strong>' + fmtUsd(m.netAnnualValueUsd, 0) + '</strong> (<strong>' + m.netAnnualRoiPct.toFixed(1) + '% ROI Directo</strong>; <strong>No se recupera en efectivo</strong>).' + riskNoteEs;
       } else {
         verdictEl.innerHTML = isEn
-          ? '<strong>Negative Net ROI at This Volume (Does Not Pay Back):</strong> At <strong>' + fmtUsd(m.annualSpendUsd, 0) + '/yr</strong> projected spend, <strong>' + escapeHtml(m.tier.name) + '</strong> (' + fmtUsd(m.tier.cost, 0) + '/yr) produces <strong>' + fmtUsd(m.netAnnualValueUsd, 0) + ' Net Annual Value</strong> (<strong>' + m.netAnnualRoiPct.toFixed(1) + '% Net Annual ROI</strong>; <strong>' + m.grossBenefitRatio.toFixed(2) + 'x Gross Benefit / License</strong>). Because the recurring annual license exceeds modeled savings, it <strong>does not pay back at this volume</strong> (excludes implementation effort). Consider the free MIT CLI or a lower tier.'
-          : '<strong>ROI Neto Negativo a Este Volumen (No Se Recupera):</strong> Con <strong>' + fmtUsd(m.annualSpendUsd, 0) + '/año</strong> de gasto proyectado, <strong>' + escapeHtml(m.tier.name) + '</strong> (' + fmtUsd(m.tier.cost, 0) + '/año) arroja <strong>' + fmtUsd(m.netAnnualValueUsd, 0) + ' de Valor Neto Anual</strong> (<strong>' + m.netAnnualRoiPct.toFixed(1) + '% ROI Neto Anual</strong>; <strong>' + m.grossBenefitRatio.toFixed(2) + 'x Beneficio Bruto / Licencia</strong>). Al renovarse cada año y superar el ahorro modelado, <strong>no se recupera a este volumen</strong> (excluye implementación). Considera el CLI MIT gratuito o un plan menor.';
+          ? '<strong>Negative Direct Cash ROI at This Volume (Does Not Pay Back in Cash):</strong> At <strong>' + fmtUsd(m.annualSpendUsd, 0) + '/yr</strong> projected spend, <strong>' + escapeHtml(m.tier.name) + '</strong> (' + fmtUsd(m.tier.cost, 0) + '/yr) produces <strong>' + fmtUsd(m.netAnnualValueUsd, 0) + ' Direct Cash Net Value</strong> (<strong>' + m.netAnnualRoiPct.toFixed(1) + '% Direct Cash ROI</strong>; <strong>' + m.grossBenefitRatio.toFixed(2) + 'x Direct Cash / License</strong>). Direct operational cash savings do not cover the recurring annual license (excludes implementation effort).' + riskNoteEn
+          : '<strong>ROI Directo en Efectivo Negativo a Este Volumen (No Se Recupera en Efectivo):</strong> Con <strong>' + fmtUsd(m.annualSpendUsd, 0) + '/año</strong> de gasto proyectado, <strong>' + escapeHtml(m.tier.name) + '</strong> (' + fmtUsd(m.tier.cost, 0) + '/año) arroja <strong>' + fmtUsd(m.netAnnualValueUsd, 0) + ' de Valor Neto Directo</strong> (<strong>' + m.netAnnualRoiPct.toFixed(1) + '% ROI Directo</strong>; <strong>' + m.grossBenefitRatio.toFixed(2) + 'x Efectivo Directo / Licencia</strong>). El ahorro operativo directo no cubre la licencia anual recurrente (excluye implementación).' + riskNoteEs;
       }
     } else {
       verdictEl.className = 'callout callout-success';
       verdictEl.innerHTML = isEn
-        ? '<strong>Modeled Positive Sensitivity (Excludes Implementation):</strong> At <strong>' + fmtUsd(m.annualSpendUsd, 0) + '/yr</strong> projected spend (' + Math.round(m.marginalFactor * 100) + '% marginal cash), <strong>' + escapeHtml(m.tier.name) + '</strong> (' + fmtUsd(m.tier.cost, 0) + '/yr) models <strong>' + fmtUsd(m.netAnnualValueUsd, 0) + ' Net Annual Value</strong> (<strong>+' + m.netAnnualRoiPct.toFixed(1) + '% Net ROI</strong>; <strong>' + m.grossBenefitRatio.toFixed(2) + 'x Gross Benefit / License</strong>; Year-1 license payback ~<strong>' + m.paybackDays + ' days</strong>).' + overlapWarningEn
-        : '<strong>Sensibilidad Positiva Modelada (Excluye Implementación):</strong> Con <strong>' + fmtUsd(m.annualSpendUsd, 0) + '/año</strong> de gasto proyectado (' + Math.round(m.marginalFactor * 100) + '% marginal en efectivo), <strong>' + escapeHtml(m.tier.name) + '</strong> (' + fmtUsd(m.tier.cost, 0) + '/año) modela <strong>' + fmtUsd(m.netAnnualValueUsd, 0) + ' de Valor Neto Anual</strong> (<strong>+' + m.netAnnualRoiPct.toFixed(1) + '% ROI Neto</strong>; <strong>' + m.grossBenefitRatio.toFixed(2) + 'x Beneficio Bruto / Licencia</strong>; recuperación licencia Año 1 ~<strong>' + m.paybackDays + ' días</strong>).' + overlapWarningEs;
+        ? '<strong>Positive Direct Cash Sensitivity (Excludes Implementation):</strong> At <strong>' + fmtUsd(m.annualSpendUsd, 0) + '/yr</strong> projected spend (' + Math.round(m.marginalFactor * 100) + '% marginal cash), <strong>' + escapeHtml(m.tier.name) + '</strong> (' + fmtUsd(m.tier.cost, 0) + '/yr) models <strong>' + fmtUsd(m.netAnnualValueUsd, 0) + ' Direct Cash Net Value</strong> (<strong>+' + m.netAnnualRoiPct.toFixed(1) + '% Direct Cash ROI</strong>; Year-1 cash payback ~<strong>' + m.paybackDays + ' days</strong>).' + riskNoteEn
+        : '<strong>Sensibilidad Positiva en Efectivo Directo (Excluye Implementación):</strong> Con <strong>' + fmtUsd(m.annualSpendUsd, 0) + '/año</strong> de gasto proyectado (' + Math.round(m.marginalFactor * 100) + '% marginal en efectivo), <strong>' + escapeHtml(m.tier.name) + '</strong> (' + fmtUsd(m.tier.cost, 0) + '/año) modela <strong>' + fmtUsd(m.netAnnualValueUsd, 0) + ' de Valor Neto Directo</strong> (<strong>+' + m.netAnnualRoiPct.toFixed(1) + '% ROI Directo</strong>; recuperación directa Año 1 ~<strong>' + m.paybackDays + ' días</strong>).' + riskNoteEs;
     }
 
     const breakdownEl = document.getElementById('roi-breakdown-body');
@@ -2989,15 +3026,13 @@
 
       breakdownEl.innerHTML = [
         '<div class="roi-breakdown-row"><span>' + (isEn ? 'Projected Annual Flex Spend (List)' : 'Gasto Anual Proyectado (Lista)') + '</span><strong class="mono">' + fmtUsd(m.annualSpendUsd, 0) + '</strong></div>',
-        '<div class="roi-breakdown-row"><span>' + (isEn ? 'Marginal Cash Exposure Basis' : 'Base Marginal en Efectivo') + '</span><strong class="mono">' + escapeHtml(basisLabel) + '</strong></div>',
-        '<div class="roi-breakdown-row"><span>' + (isEn ? 'Modeled Operational Waste Cut (' + (m.includeWaste ? m.wastePct + '%' : 'OFF') + ')' : 'Reducción Operativa Modelada (' + (m.includeWaste ? m.wastePct + '%' : 'OFF') + ')') + '</span><strong class="mono">' + fmtUsd(m.rawWasteSavingsUsd, 0) + '</strong></div>',
-        '<div class="roi-breakdown-row"><span>' + (isEn ? 'Modeled Incident Avoidance (' + (m.includeIncidents ? m.incidentsYr + '/yr' : 'OFF') + ')' : 'Riesgo Incidentes Modelado (' + (m.includeIncidents ? m.incidentsYr + '/año' : 'OFF') + ')') + '</span><strong class="mono">' + fmtUsd(m.rawAvoidedRiskUsd, 0) + '</strong></div>',
-        '<div class="roi-breakdown-row"><span>' + (isEn ? 'Overlap / Realization Factor' : 'Factor de Solapamiento / Realización') + '</span><strong class="mono">' + m.realizationPct + '%</strong></div>',
-        '<div class="roi-breakdown-row"><span>' + (isEn ? 'Gross Annual Modeled Benefit' : 'Beneficio Bruto Anual Modelado') + '</span><strong class="mono">' + fmtUsd(m.grossBenefitUsd, 0) + '</strong></div>',
+        '<div class="roi-breakdown-row"><span>' + (isEn ? 'Direct Marginal Cash Exposure Basis' : 'Base Marginal Directa en Efectivo') + '</span><strong class="mono">' + escapeHtml(basisLabel) + '</strong></div>',
+        '<div class="roi-breakdown-row"><span>' + (isEn ? 'Direct Operational Cash Savings (' + (m.includeWaste ? m.wastePct + '% × ' + m.realizationPct + '% real.' : 'OFF') + ')' : 'Ahorro Directo en Efectivo (' + (m.includeWaste ? m.wastePct + '% × ' + m.realizationPct + '% real.' : 'OFF') + ')') + '</span><strong class="mono">' + fmtUsd(m.directAnnualSavingsUsd, 0) + '</strong></div>',
         '<div class="roi-breakdown-row"><span>' + (isEn ? 'Less: Recurring Annual License' : 'Menos: Licencia Anual Recurrente') + '</span><strong class="mono text-danger">' + fmtUsd(-m.tier.cost, 0) + '</strong></div>',
-        '<div class="roi-breakdown-row"><span>' + (isEn ? 'Gross Benefit / License Ratio' : 'Relación Beneficio Bruto / Licencia') + '</span><strong class="mono">' + m.grossBenefitRatio.toFixed(2) + 'x</strong></div>',
-        '<div class="roi-breakdown-row total"><span>' + (isEn ? 'Net Annual Value (Excl. Implementation)' : 'Valor Neto Anual (Excl. Implementación)') + '</span><strong class="mono ' + (isPositive ? 'text-success' : 'text-danger') + '">' + fmtUsd(m.netAnnualValueUsd, 0) + '</strong></div>',
-        '<div class="roi-breakdown-row total"><span>' + (isEn ? 'Net Annual ROI (%)' : 'ROI Neto Anual (%)') + '</span><strong class="mono ' + (isPositive ? 'text-success' : 'text-danger') + '">' + netSignPct + m.netAnnualRoiPct.toFixed(1) + '%</strong></div>'
+        '<div class="roi-breakdown-row total"><span>' + (isEn ? 'Direct Cash Net Value (Excl. Incidents & Impl.)' : 'Valor Neto Directo en Efectivo (Excl. Incidentes e Impl.)') + '</span><strong class="mono ' + (isPositive ? 'text-success' : 'text-danger') + '">' + fmtUsd(m.netAnnualValueUsd, 0) + ' (' + netSignPct + m.netAnnualRoiPct.toFixed(1) + '%)</strong></div>',
+        '<div class="roi-breakdown-row"><span>' + (isEn ? 'Separate Non-Overlap Risk Exposure (' + (m.includeIncidents ? m.incidentsYr + '/yr × ' + Math.round(m.nonOverlapFactor * 100) + '% non-overlap' : 'OFF') + ')' : 'Exposición de Riesgo Sin Solapamiento (' + (m.includeIncidents ? m.incidentsYr + '/año × ' + Math.round(m.nonOverlapFactor * 100) + '% sin solapamiento' : 'OFF') + ')') + '</span><strong class="mono">' + fmtUsd(m.nonOverlapRiskExposureUsd, 0) + '</strong></div>',
+        '<div class="roi-breakdown-row"><span>' + (isEn ? 'Monetized Incident Sensitivity (' + m.incidentMarginalPct + '% explicit marginal cash)' : 'Sensibilidad Monetizada de Incidentes (' + m.incidentMarginalPct + '% marginal explícito)') + '</span><strong class="mono">' + fmtUsd(m.avoidedRiskUsd, 0) + '</strong></div>',
+        '<div class="roi-breakdown-row total"><span>' + (isEn ? 'Risk-Adjusted Combined Scenario (Hypothetical, Not Cash Payback)' : 'Escenario Combinado Ajustado por Riesgo (Hipotético, No Recuperación)') + '</span><strong class="mono ' + (m.riskAdjustedNetUsd > 0 ? 'text-brand' : 'text-danger') + '">' + fmtUsd(m.riskAdjustedNetUsd, 0) + ' (' + riskSignPct + m.riskAdjustedRoiPct.toFixed(1) + '%)</strong></div>'
       ].join('');
     }
 
@@ -3020,11 +3055,12 @@
     const today = new Date().toISOString().slice(0, 10);
     const isEn = state.lang === 'en';
     const netSignPct = m.netAnnualRoiPct > 0 ? '+' : '';
+    const riskSignPct = m.riskAdjustedRoiPct > 0 ? '+' : '';
     const paybackText = formatPaybackText(m, isEn);
     return [
       '<div class="paper-illustrative-banner mono">' + (isEn
-        ? 'ILLUSTRATIVE SIMULATION OUTPUT — Modeled Assumptions Only (Excludes Implementation &amp; Admin Effort; Not Guaranteed Savings)'
-        : 'SALIDA DE SIMULACIÓN ILUSTRATIVA — Solo Supuestos Modelados (Excluye Implementación y Esfuerzo Interno; No Garantiza Ahorros)') + '</div>',
+        ? 'ILLUSTRATIVE SIMULATION OUTPUT — Modeled Assumptions Only (Direct Cash ROI Separated From Hypothetical Risk Sensitivity; Excludes Implementation Effort)'
+        : 'SALIDA DE SIMULACIÓN ILUSTRATIVA — Solo Supuestos Modelados (ROI Directo en Efectivo Separado de la Sensibilidad Hipotética de Riesgo; Excluye Implementación)') + '</div>',
       '<div class="paper-header">',
       '  <div>',
       '    <div class="mono" style="font-size:11px;color:#0159A3;font-weight:700;">' + (isEn ? 'METERWARD FINOPS GUARD v2.5.1-rc1 • ILLUSTRATIVE CFO SENSITIVITY MEMO' : 'METERWARD FINOPS GUARD v2.5.1-rc1 • MEMO CFO ILUSTRATIVO DE SENSIBILIDAD') + '</div>',
@@ -3038,18 +3074,18 @@
       '  </div>',
       '</div>',
       '<div class="paper-summary-grid">',
-      '  <div class="paper-metric"><span>' + (isEn ? 'Net Annual Value (Excl. Impl.)' : 'Valor Neto Anual (Excl. Impl.)') + '</span><strong class="mono">' + fmtUsd(m.netAnnualValueUsd, 0) + '</strong></div>',
-      '  <div class="paper-metric"><span>' + (isEn ? 'Net Annual ROI / Gross Ratio' : 'ROI Neto Anual / Ratio Bruto') + '</span><strong class="mono">' + netSignPct + m.netAnnualRoiPct.toFixed(1) + '% (' + m.grossBenefitRatio.toFixed(2) + 'x)</strong></div>',
-      '  <div class="paper-metric"><span>' + (isEn ? 'License Payback' : 'Recuperación Licencia') + '</span><strong class="mono" style="font-size:13px;">' + escapeHtml(paybackText) + '</strong></div>',
+      '  <div class="paper-metric"><span>' + (isEn ? 'Direct Cash Net Value (Excl. Incidents)' : 'Valor Neto Directo en Efectivo (Excl. Incidentes)') + '</span><strong class="mono">' + fmtUsd(m.netAnnualValueUsd, 0) + '</strong></div>',
+      '  <div class="paper-metric"><span>' + (isEn ? 'Direct Cash ROI / Risk Sensitivity' : 'ROI Efectivo Directo / Sensibilidad Riesgo') + '</span><strong class="mono">' + netSignPct + m.netAnnualRoiPct.toFixed(1) + '% / ' + riskSignPct + m.riskAdjustedRoiPct.toFixed(1) + '%</strong></div>',
+      '  <div class="paper-metric"><span>' + (isEn ? 'Direct Cash Payback' : 'Recuperación en Efectivo Directo') + '</span><strong class="mono" style="font-size:13px;">' + escapeHtml(paybackText) + '</strong></div>',
       '</div>',
-      '<h4>1. ' + (isEn ? 'Modeled Financial Sensitivity Summary' : 'Resumen Financiero de Sensibilidad Modelada') + '</h4>',
+      '<h4>1. ' + (isEn ? 'Direct Cash ROI vs. Separate Hypothetical Risk Sensitivity' : 'ROI Directo en Efectivo vs. Sensibilidad Hipotética de Riesgo Separada') + '</h4>',
       '<table><thead><tr><th>' + (isEn ? 'Metric' : 'Métrica') + '</th><th>' + (isEn ? 'Annual Value (USD)' : 'Valor Anual (USD)') + '</th><th>' + (isEn ? 'Modeled Basis' : 'Base Modelada') + '</th></tr></thead><tbody>',
-      '<tr><td>' + (isEn ? 'Projected Salesforce Flex Credits Spend (List)' : 'Gasto Proyectado en Flex Credits (Tarifario Lista)') + '</td><td class="mono">' + fmtUsd(m.annualSpendUsd, 0) + '</td><td>' + fmtInt(m.actionsMo) + (isEn ? ' Prod actions/mo + ' : ' acciones Prod/mes + ') + m.sandboxPct + '% Sandbox (16 cr) • ' + Math.round(m.marginalFactor * 100) + '% marginal</td></tr>',
-      '<tr><td>' + (isEn ? 'Modeled Operational Waste Reduction' : 'Reducción Operativa Modelada') + '</td><td class="mono"><strong>' + fmtUsd(m.directAnnualSavingsUsd, 0) + '</strong></td><td>' + (m.includeWaste ? m.wastePct + '% × ' + Math.round(m.marginalFactor * 100) + '% marginal × ' + m.realizationPct + '% realization' : (isEn ? 'Excluded by user toggle' : 'Excluido por usuario')) + '</td></tr>',
-      '<tr><td>' + (isEn ? 'Modeled Incident Avoidance (' + m.incidentsYr + '/yr)' : 'Riesgo de Incidentes Modelado (' + m.incidentsYr + '/año)') + '</td><td class="mono"><strong>' + fmtUsd(m.avoidedRiskUsd, 0) + '</strong></td><td>' + (m.includeIncidents && m.incidentsYr > 0 ? m.realizationPct + '% realization (stress assumption, not guaranteed cap)' : (isEn ? 'None included' : 'Ninguno incluido')) + '</td></tr>',
-      '<tr><td>' + (isEn ? 'Gross Modeled Annual Benefit' : 'Beneficio Bruto Anual Modelado') + '</td><td class="mono"><strong>' + fmtUsd(m.grossBenefitUsd, 0) + '</strong></td><td>' + (isEn ? 'Gross Benefit / License Ratio: ' : 'Relación Beneficio Bruto / Licencia: ') + m.grossBenefitRatio.toFixed(2) + 'x</td></tr>',
-      '<tr><td>' + (isEn ? 'MeterWard Annual License Fee' : 'Licencia Anual Recurrente MeterWard') + '</td><td class="mono">' + fmtUsd(-m.tier.cost, 0) + '</td><td>' + escapeHtml(m.tier.name) + '</td></tr>',
-      '<tr><td><strong>' + (isEn ? 'Net Annual Value / Net ROI' : 'Valor Neto Anual / ROI Neto') + '</strong></td><td class="mono"><strong>' + fmtUsd(m.netAnnualValueUsd, 0) + '</strong></td><td><strong>' + netSignPct + m.netAnnualRoiPct.toFixed(1) + '%</strong> (' + (isEn ? 'excludes implementation &amp; maintenance effort' : 'excluye implementación y mantenimiento') + ')</td></tr>',
+      '<tr><td>' + (isEn ? 'Projected Salesforce Flex Credits Spend (List)' : 'Gasto Proyectado en Flex Credits (Tarifario Lista)') + '</td><td class="mono">' + fmtUsd(m.annualSpendUsd, 0) + '</td><td>' + fmtInt(m.actionsMo) + (isEn ? ' Prod actions/mo + ' : ' acciones Prod/mes + ') + m.sandboxPct + '% Sandbox (16 cr) • ' + Math.round(m.marginalFactor * 100) + '% ' + (isEn ? 'marginal cash' : 'marginal en efectivo') + '</td></tr>',
+      '<tr><td>' + (isEn ? 'Direct Operational Cash Savings' : 'Ahorro Operativo Directo en Efectivo') + '</td><td class="mono"><strong>' + fmtUsd(m.directAnnualSavingsUsd, 0) + '</strong></td><td>' + (m.includeWaste ? (isEn ? m.wastePct + '% × ' + Math.round(m.marginalFactor * 100) + '% marginal × ' + m.realizationPct + '% realization' : m.wastePct + '% × ' + Math.round(m.marginalFactor * 100) + '% marginal × ' + m.realizationPct + '% realización') : (isEn ? 'Excluded by user toggle' : 'Excluido por usuario')) + '</td></tr>',
+      '<tr><td>' + (isEn ? 'Less: MeterWard Annual License Fee' : 'Menos: Licencia Anual Recurrente MeterWard') + '</td><td class="mono">' + fmtUsd(-m.tier.cost, 0) + '</td><td>' + escapeHtml(m.tier.name) + '</td></tr>',
+      '<tr><td><strong>' + (isEn ? 'Direct Cash Net Value / Direct Cash ROI' : 'Valor Neto Directo / ROI Directo en Efectivo') + '</strong></td><td class="mono"><strong>' + fmtUsd(m.netAnnualValueUsd, 0) + '</strong></td><td><strong>' + netSignPct + m.netAnnualRoiPct.toFixed(1) + '%</strong> (' + (isEn ? 'direct cash only; excludes incidents &amp; implementation' : 'solo efectivo directo; excluye incidentes e implementación') + ')</td></tr>',
+      '<tr><td>' + (isEn ? 'Separate Hypothetical Incident Sensitivity (' + m.incidentsYr + '/yr)' : 'Sensibilidad Hipotética Separada por Incidentes (' + m.incidentsYr + '/año)') + '</td><td class="mono"><strong>' + fmtUsd(m.avoidedRiskUsd, 0) + '</strong></td><td>' + (m.includeIncidents && m.incidentsYr > 0 ? (isEn ? Math.round(m.nonOverlapFactor * 100) + '% non-overlap × ' + m.realizationPct + '% realization × ' + m.incidentMarginalPct + '% explicit marginal cash (stress sensitivity, not guaranteed cap)' : Math.round(m.nonOverlapFactor * 100) + '% sin solapamiento × ' + m.realizationPct + '% realización × ' + m.incidentMarginalPct + '% exposición marginal explícita (sensibilidad de estrés, sin tope garantizado)') : (isEn ? 'None included' : 'Ninguno incluido')) + '</td></tr>',
+      '<tr><td><strong>' + (isEn ? 'Risk-Adjusted Combined Scenario (Non-Guaranteed)' : 'Escenario Combinado Ajustado por Riesgo (No Garantizado)') + '</strong></td><td class="mono"><strong>' + fmtUsd(m.riskAdjustedNetUsd, 0) + '</strong></td><td><strong>' + riskSignPct + m.riskAdjustedRoiPct.toFixed(1) + '%</strong> (' + (isEn ? 'combined sensitivity only; NOT cash payback' : 'solo sensibilidad combinada; NO recuperación en efectivo') + ')</td></tr>',
       '</tbody></table>',
       '<h4>2. ' + (isEn ? 'Architecture &amp; Security Scope Disclosure' : 'Divulgación de Arquitectura y Alcance de Seguridad') + '</h4>',
       '<p style="font-size:12px;line-height:1.6;color:#334155;">' + (isEn
@@ -3596,7 +3632,7 @@
     if (dlSampleBtn) dlSampleBtn.addEventListener('click', downloadCanonicalSampleJson);
 
     // Tab 5: Honest CFO ROI Calculator + Guided Executive Tour
-    ['roi-actions', 'roi-sandbox', 'roi-voice', 'roi-incidents', 'roi-tier', 'roi-spend-basis', 'roi-waste-pct', 'roi-realization', 'roi-include-waste', 'roi-include-incidents'].forEach(function (id) {
+    ['roi-actions', 'roi-sandbox', 'roi-voice', 'roi-incidents', 'roi-tier', 'roi-spend-basis', 'roi-incident-marginal', 'roi-waste-pct', 'roi-realization', 'roi-include-waste', 'roi-include-incidents'].forEach(function (id) {
       const el = document.getElementById(id);
       if (el) {
         el.addEventListener('input', renderRoiModule);

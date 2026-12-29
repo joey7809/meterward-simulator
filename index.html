@@ -977,17 +977,27 @@
             <select id="roi-tier" class="select-input">
               <option value="starter" data-i18n="roiTierStarter">Starter — USD 5,090 / yr</option>
               <option value="pro" selected data-i18n="roiTierPro">Pro Suite — USD 15,000 / yr</option>
-              <option value="si1" data-i18n="roiTierSi1">SI Partner (1 Client Org) — USD 5,400 / yr</option>
+              <option value="si1" data-i18n="roiTierSi1">SI Partner Entry (1 Client Org) — USD 6,600 / yr</option>
               <option value="si" data-i18n="roiTierSi">SI 5-Org Pod — USD 42,000 / yr</option>
             </select>
           </div>
 
           <div class="control-item">
-            <label for="roi-spend-basis" data-i18n="roiLblSpendBasis">Marginal Cash Spend Exposure</label>
+            <label for="roi-spend-basis" data-i18n="roiLblSpendBasis">Marginal Cash Spend Exposure (Direct Waste)</label>
             <select id="roi-spend-basis" class="select-input">
               <option value="marginal" selected data-i18n="roiSpendMarginal">100% Marginal Cash / Overage Spend</option>
               <option value="partial" data-i18n="roiSpendPartial">50% Marginal Cash / 50% Prepaid Pool</option>
               <option value="prepaid_unused" data-i18n="roiSpendPrepaid">0% Marginal (Unused Prepaid Credits = USD 0 Savings)</option>
+            </select>
+          </div>
+
+          <div class="control-item">
+            <label for="roi-incident-marginal" data-i18n="roiLblIncMarginal">Explicit Incident Marginal Cash Exposure</label>
+            <select id="roi-incident-marginal" class="select-input">
+              <option value="auto" selected data-i18n="roiIncMargAuto">Match Direct Spend Basis (0% if Prepaid Unused)</option>
+              <option value="0" data-i18n="roiIncMarg0">0% — Absorbed by Unused Prepaid Pool (USD 0 Cash)</option>
+              <option value="50" data-i18n="roiIncMarg50">50% — Partial Cash Overage / Partial Prepaid Buffer</option>
+              <option value="100" data-i18n="roiIncMarg100">100% — Incident Explicitly Triggers Cash Overage</option>
             </select>
           </div>
 
@@ -1030,24 +1040,24 @@
         <div class="sim-stage">
           <div class="cfo-kpi-strip">
             <div id="roi-card-net" class="card kpi-card highlight-safe">
-              <span class="kpi-label" data-i18n="roiKpiNetValue">Net Annual Value</span>
+              <span class="kpi-label" data-i18n="roiKpiNetValue">Direct Cash Net Value</span>
               <strong id="roi-net-value" class="kpi-val mono text-success">USD 0</strong>
-              <small id="roi-net-sub" class="kpi-sub-note mono" data-i18n="roiNetSub">Gross Benefit &minus; Annual License</small>
+              <small id="roi-net-sub" class="kpi-sub-note mono" data-i18n="roiNetSub">Direct Cash Savings &minus; License (Excl. Incidents)</small>
             </div>
             <div id="roi-card-pct" class="card kpi-card">
-              <span class="kpi-label" data-i18n="roiKpiNetPct">Net Annual ROI (%)</span>
+              <span class="kpi-label" data-i18n="roiKpiNetPct">Direct Cash ROI (%)</span>
               <strong id="roi-net-pct" class="kpi-val mono text-success">0.0%</strong>
-              <small id="roi-gross-ratio" class="kpi-sub-note mono">Gross Benefit / License: 0.00x</small>
+              <small id="roi-gross-ratio" class="kpi-sub-note mono">Direct Cash / License: 0.00x</small>
             </div>
             <div class="card kpi-card highlight-brand">
-              <span class="kpi-label" data-i18n="roiKpiPayback">License Payback</span>
+              <span class="kpi-label" data-i18n="roiKpiPayback">Direct Cash Payback</span>
               <strong id="roi-payback" class="kpi-val-compact mono text-brand">0 days</strong>
-              <small id="roi-payback-sub" class="kpi-sub-note">Excludes implementation effort</small>
+              <small id="roi-payback-sub" class="kpi-sub-note">Direct operational cash only (excl. incidents &amp; impl.)</small>
             </div>
             <div class="card kpi-card">
-              <span class="kpi-label" data-i18n="roiKpiGross">Gross Annual Modeled Benefit</span>
+              <span class="kpi-label" data-i18n="roiKpiGross">Risk-Adjusted Sensitivity (Hypothetical)</span>
               <strong id="roi-total-value" class="kpi-val mono">USD 0</strong>
-              <small id="roi-direct-savings" class="kpi-sub-note mono">Direct Waste Cut: USD 0</small>
+              <small id="roi-direct-savings" class="kpi-sub-note mono">Direct Cash: USD 0 &bull; Incident Cash Exposure: USD 0</small>
             </div>
           </div>
 
@@ -1185,9 +1195,9 @@
         <div class="scanner-links-bar">
           <div class="scanner-links-row">
             <strong data-i18n="scanLinksLabel">Versioned Source &amp; License:</strong>
-            <a class="external-link mono" href="https://github.com/joey7809/meterward-sfdx-2gp/blob/fix/mw-audit-remediation/scripts/sf-credit-leak-scanner.mjs" target="_blank" rel="noopener noreferrer">sf-credit-leak-scanner.mjs (v2.5.1)</a>
-            <a class="external-link mono" href="https://github.com/joey7809/meterward-sfdx-2gp/blob/fix/mw-audit-remediation/LICENSE-MIT-CLI.txt" target="_blank" rel="noopener noreferrer">LICENSE-MIT-CLI.txt</a>
-            <a class="external-link mono" href="https://github.com/joey7809/meterward-sfdx-2gp/blob/fix/mw-audit-remediation/samples/shared-demo-snapshot.json" target="_blank" rel="noopener noreferrer">shared-demo-snapshot.json</a>
+            <a class="external-link mono" href="https://github.com/joey7809/meterward-sfdx-2gp/blob/ad57f729b2092990b4099635745694d39efc654d/scripts/sf-credit-leak-scanner.mjs" target="_blank" rel="noopener noreferrer">sf-credit-leak-scanner.mjs (v2.5.1)</a>
+            <a class="external-link mono" href="https://github.com/joey7809/meterward-sfdx-2gp/blob/ad57f729b2092990b4099635745694d39efc654d/LICENSE-MIT-CLI.txt" target="_blank" rel="noopener noreferrer">LICENSE-MIT-CLI.txt</a>
+            <a class="external-link mono" href="https://github.com/joey7809/meterward-sfdx-2gp/blob/ad57f729b2092990b4099635745694d39efc654d/samples/shared-demo-snapshot.json" target="_blank" rel="noopener noreferrer">shared-demo-snapshot.json</a>
           </div>
           <div class="mono text-muted" style="font-size:11.5px;" data-i18n="scanExpectedOutput">
             Expected --demo output (exact CLI parity): Risk Score 92/100 &bull; USD 8,055/mo (1,611,000 cr/mo) &bull; 6 findings (3 P0 Critical, 3 P1 High) &bull; Empty dir returns NO_DATA (0 findings, null USD).
