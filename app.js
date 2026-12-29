@@ -1,5 +1,5 @@
 /**
- * MeterWard FinOps Guard — Interactive Live Web Simulator (v2.4.0)
+ * MeterWard FinOps Guard — Interactive Live Web Simulator (v2.5.0)
  * Vanilla ES6 • Zero external dependencies • Strict CSP (connect-src 'none')
  * Calibrated to Salesforce 2026 Official Flex Credits Rate Card:
  *   USD 500 per 100,000 Flex Credits = USD 0.005 / credit
@@ -45,11 +45,26 @@
       tourNext: 'Siguiente Paso ->',
       tourFinish: 'Finalizar Tour',
       tourStop: 'Salir del Tour',
-      valPill1: 'Instalación • Sin MuleSoft',
+      valPill1Num: '3 min',
+      valPill1: 'Configuración • Subflow Preconstruido • Sin MuleSoft',
       valPill2: 'Tope Duro • 0 Flex Credits Extra',
       valPill3: 'Visibilidad Sandbox Ciega',
       valPill4Num: '<30 días',
       valPill4: 'Retorno CFO Típico',
+      sfToastTitle: 'Alerta Nativa de Salesforce Enviada',
+      sfToastMsg: '🔔 Notificación Campana Salesforce + Correo Admin enviados vía Messaging.CustomNotification — 0 callouts HTTP, exento BYO-DAST',
+      sfToastDismissAria: 'Cerrar alerta nativa de Salesforce',
+
+      archTitle: 'Destacados de Arquitectura Salesforce 2GP Zero-Touch v2.5.0',
+      archSub: 'Diseñado para activación administrativa en 3 minutos, cero código Apex repetitivo y 100% exención BYO-DAST en AppExchange (0 callouts HTTP).',
+      arch1Title: 'Subflow Preconstruido Arrastrar y Soltar',
+      arch1Desc: 'Arrastra directamente en Flow Builder para activar protección presupuestal Capa 1 en <50 ms — sin programar wrappers Apex.',
+      arch2Title: 'Configuración Automática Post-Instalación',
+      arch2Desc: 'Inicializa automáticamente presupuestos seguros en modo Observe-Only, partición Platform Cache, retención nocturna y pestaña Lightning al instalar el paquete.',
+      arch3Title: 'Alertas Nativas Campana y Correo (Zero-Egress)',
+      arch3Desc: 'Notificación instantánea en Campana Lightning de Salesforce + Correo Admin vía FinOpsAlertDispatcher con 0 callouts HTTP (exento BYO-DAST).',
+      arch4Title: 'Watchdog Zero-Touch Cada 15 Minutos',
+      arch4Desc: 'Detecta incluso agentes sin wrapper cuyo Flow olvidó checkBudget(), disparando Capa 2 en modo Armado o alertando en modo Observe-Only.',
 
       roiHeading: 'Caso de Negocio CFO, Calculadora de Retorno y Comparativa Competitiva',
       roiSubheading: 'Cuantifica el ahorro anual exacto, el riesgo evitado y los días de retorno para tu org Salesforce — y exporta un Memo de Aprobación CFO/Junta en 1 clic.',
@@ -117,10 +132,14 @@
       legCap: 'Tope Duro MeterWard',
 
       labHeading: 'Lab de Latencia Circuit-Breaker 3 Capas (Arquitectura Honesta)',
-      labSubheading: 'Sin promesas falsas de "<1s universal". Inyecta un pico real de tráfico y compara las latencias verificadas en Salesforce: Digital Wallet (horas) vs STDM (minutos) vs MeterWard Capas 1, 2 y 3 (0 Flex Credits extra).',
+      labSubheading: 'Sin promesas falsas de "<1s universal". Inyecta un pico real de tráfico y compara las latencias verificadas en Salesforce: Digital Wallet (horas) vs STDM (minutos) vs MeterWard Capas 1, 2, Watchdog Zero-Touch 15m y Alertas Nativas (0 Flex Credits extra).',
       labScenCustom: 'Tormenta Flow / Invocable Custom',
       labScenNative: 'Bucle Bot Nativo Sin Wrapper',
+      labScenWatchdog: 'Agente Sin Wrapper (Watchdog Zero-Touch 15m)',
       labScenCascade: 'Cascada Bulk Data Loader + 10x',
+      labPolicyMode: 'Modo de Ejecución',
+      labModeArmed: 'Armado (Corte Auto)',
+      labModeObserve: 'Observe-Only (Alerta)',
       labSpikeRate: 'Intensidad del Pico (Acciones / seg)',
       labActionCost: 'Tipo de Acción Impactada',
       optStd: 'Agentforce Estándar (20 cr = USD 0.10)',
@@ -135,23 +154,23 @@
       laneStdmTitle: 'Agentforce Observability / STDM (Nativo)',
       laneL1Title: 'MeterWard Capa 1 — Wrapper SDK / Subflow Guardrail',
       laneL1Badge: '<50 ms • 0 cr extra',
-      laneL2Title: 'MeterWard Capa 2 — Bot Kill-Switch Autónomo',
-      laneL2Badge: '~1–3 s • 0 cr extra',
+      laneL2Title: 'MeterWard Capa 2 — Bot Kill-Switch Autónomo + Watchdog 15m',
+      laneL2Badge: '~1–3 s / 15m • 0 cr extra',
       laneL3Title: 'MeterWard Capa 3 — Conciliación Forense Diaria',
       laneL3Badge: 'Diario • 0 cr extra',
       laneNoHardStop: 'SIN TOPE DURO',
       laneTelemetryOnly: 'SOLO TELEMETRÍA',
       laneDwDesc: 'Latencia: 2h–24h pipeline • Solo alerta pasiva (50/80/100%) • Ciego en Sandboxes',
       laneStdmDesc: 'Latencia: ~5 min refresh • Trazas de calidad/RAG/latencia • CERO límite financiero duro',
-      laneL1Desc: 'FinOpsGuardrailService.checkBudget() • Platform Cache gratuito 3MB (local.FinOpsGuard) + respaldo Custom Setting',
-      laneL2Desc: 'FinOps_Circuit_Trip__e -> AgentKillSwitchQueueable -> ConnectApi.BotVersionActivation (InActive)',
+      laneL1Desc: 'MeterWard_Budget_Check_Subflow / FinOpsGuardrailService.checkBudget() • Platform Cache gratuito 3MB (local.FinOpsGuard)',
+      laneL2Desc: 'FinOpsAnomalyWatchdogScheduler (Watchdog 15m) -> FinOps_Circuit_Trip__e -> AgentKillSwitchQueueable -> BotVersionActivation (InActive)',
       laneL3Desc: 'DigitalWalletTelemetryService • sfsqlquery sobre TenantEnrichedUsageEvent__dll + computeConsumption',
       pipeTitle: 'Flujo de Ejecución On-Platform 2GP (Sin Callouts Externos)',
       pipeNode2: 'Agregación async sin UNABLE_TO_LOCK_ROW',
       pipeNode3: 'Disparo desacoplado sin MIXED_DML_OPERATION',
-      pipeNode5Title: 'FinOps_Audit_Log__c + Capa 3',
+      pipeNode5Title: 'FinOpsAlertDispatcher + Auditoría + Capa 3',
       honestyTitle: 'Nota de Honestidad Técnica (Anti-Humo vs MuleSoft USD 2,000+/mes):',
-      honestyBody: 'El corte <50ms aplica a acciones/Flows envueltos por nuestro SDK Wrapper. Para bots nativos sin wrapper, MeterWard usa desactivación autónoma por evento en ~1–3s (y ~1–5m vía telemetría billing). A diferencia de MuleSoft Agent Fabric (USD 2,000+/mes, solo tráfico LLM externo vía Omni Gateway), MeterWard opera 100% dentro de Salesforce cubriendo Flex Credits nativos a 0 créditos adicionales.',
+      honestyBody: 'El corte <50ms aplica a Flows/Apex protegidos con MeterWard_Budget_Check_Subflow o nuestro SDK Guardrail. Incluso si un desarrollador olvida Capa 1 en un agente, FinOpsAnomalyWatchdogScheduler detecta anomalías sin wrapper cada 15 minutos, disparando Capa 2 en modo Armado (o enviando Campana Salesforce + Correo Admin en modo Observe-Only) — 0 callouts HTTP, exento BYO-DAST.',
       traceTitle: 'Consola de Traza Milisegundo a Milisegundo',
 
       cicdHeading: 'Estimador CI/CD Credit-Diff y Sandbox Pre-Deploy',
@@ -270,11 +289,26 @@
       tourNext: 'Next Step ->',
       tourFinish: 'Finish Tour',
       tourStop: 'Exit Tour',
-      valPill1: 'Setup • No MuleSoft Needed',
+      valPill1Num: '3 min',
+      valPill1: 'Setup • Prebuilt Subflow • No MuleSoft',
       valPill2: 'Hard Cap • 0 Extra Flex Credits',
       valPill3: 'Blind Sandbox Leak Visibility',
       valPill4Num: '<30 days',
       valPill4: 'Typical CFO Payback Period',
+      sfToastTitle: 'Native Salesforce Alert Dispatched',
+      sfToastMsg: '🔔 Salesforce Bell Notification + Admin Email dispatched via Messaging.CustomNotification — 0 HTTP callouts, BYO-DAST exempt',
+      sfToastDismissAria: 'Dismiss Salesforce alert',
+
+      archTitle: 'v2.5.0 Zero-Touch Salesforce 2GP Architecture Highlights',
+      archSub: 'Built for 3-minute admin activation, zero Apex boilerplate, and 100% AppExchange BYO-DAST exemption (0 HTTP callouts).',
+      arch1Title: 'Prebuilt Drag-and-Drop Subflow',
+      arch1Desc: 'Drop directly into any Flow Builder canvas for instant <50ms Layer 1 budget protection — no custom Apex wrappers required.',
+      arch2Title: 'Automatic Post-Install Setup',
+      arch2Desc: 'Auto-seeds safe Observe-Only budgets, Platform Cache partition, retention schedule, and Lightning tab right upon package install.',
+      arch3Title: 'Native Bell & Email Alerts (Zero-Egress)',
+      arch3Desc: 'Instant Salesforce Lightning Bell notification + Admin Email via FinOpsAlertDispatcher with 0 HTTP callouts (BYO-DAST exempt).',
+      arch4Title: 'Zero-Touch 15-Min Watchdog',
+      arch4Desc: 'Catches even unwrapped agents whose Flow forgot checkBudget(), auto-tripping Layer 2 in Armed mode or alerting in Observe-Only.',
 
       roiHeading: 'CFO Business Case, Payback Calculator & Competitive Benchmark',
       roiSubheading: 'Quantify exact annual savings, runaway-incident protection, and payback days for your Salesforce org — then export a 1-page CFO/Board Approval Memo in 1 click.',
@@ -342,10 +376,14 @@
       legCap: 'MeterWard Hard Cap',
 
       labHeading: '3-Layer Circuit-Breaker Latency Lab (Honest Architecture)',
-      labSubheading: 'No fake "<1s universal kill-switch" claims. Inject a real traffic burst and compare verified Salesforce latencies: Digital Wallet (hours) vs STDM (minutes) vs MeterWard Layers 1, 2 & 3 (0 extra Flex Credits).',
+      labSubheading: 'No fake "<1s universal kill-switch" claims. Inject a real traffic burst and compare verified Salesforce latencies: Digital Wallet (hours) vs STDM (minutes) vs MeterWard Layers 1, 2, 15-Min Zero-Touch Watchdog & Native Bell/Email Alerts (0 extra Flex Credits).',
       labScenCustom: 'Custom Flow / Invocable Storm',
       labScenNative: 'Unwrapped Native Bot Loop',
+      labScenWatchdog: 'Unwrapped Agent (Zero-Touch 15m Watchdog)',
       labScenCascade: 'Bulk Data Loader + 10x Cascade',
+      labPolicyMode: 'Enforcement Mode',
+      labModeArmed: 'Armed (Auto-Trip)',
+      labModeObserve: 'Observe-Only (Alert)',
       labSpikeRate: 'Spike Intensity (Actions / sec)',
       labActionCost: 'Impacted Action Type',
       optStd: 'Agentforce Standard (20 cr = USD 0.10)',
@@ -360,23 +398,23 @@
       laneStdmTitle: 'Agentforce Observability / STDM (Native)',
       laneL1Title: 'MeterWard Layer 1 — SDK / Subflow Guardrail Wrapper',
       laneL1Badge: '<50 ms • 0 extra cr',
-      laneL2Title: 'MeterWard Layer 2 — Autonomous Bot Kill-Switch',
-      laneL2Badge: '~1–3 s • 0 extra cr',
+      laneL2Title: 'MeterWard Layer 2 — Autonomous Bot Kill-Switch + 15m Watchdog',
+      laneL2Badge: '~1–3 s / 15m • 0 extra cr',
       laneL3Title: 'MeterWard Layer 3 — Daily Forensic Reconciliation',
       laneL3Badge: 'Daily • 0 extra cr',
       laneNoHardStop: 'NO HARD STOP',
       laneTelemetryOnly: 'TELEMETRY ONLY',
       laneDwDesc: 'Latency: 2h–24h pipeline • Passive alerts only (50/80/100%) • Blind in Sandboxes',
       laneStdmDesc: 'Latency: ~5 min refresh • AI quality/RAG/latency traces • ZERO hard spend cap',
-      laneL1Desc: 'FinOpsGuardrailService.checkBudget() • 3MB Provider Free Platform Cache (local.FinOpsGuard) + Custom Setting fallback',
-      laneL2Desc: 'FinOps_Circuit_Trip__e -> AgentKillSwitchQueueable -> ConnectApi.BotVersionActivation (InActive)',
+      laneL1Desc: 'MeterWard_Budget_Check_Subflow / FinOpsGuardrailService.checkBudget() • 3MB Provider Free Platform Cache (local.FinOpsGuard)',
+      laneL2Desc: 'FinOpsAnomalyWatchdogScheduler (15m Zero-Touch) -> FinOps_Circuit_Trip__e -> AgentKillSwitchQueueable -> BotVersionActivation (InActive)',
       laneL3Desc: 'DigitalWalletTelemetryService • sfsqlquery on TenantEnrichedUsageEvent__dll + computeConsumption',
       pipeTitle: '100% On-Platform 2GP Execution Pipeline (Zero External Callouts)',
       pipeNode2: 'Async aggregation preventing UNABLE_TO_LOCK_ROW',
       pipeNode3: 'Decoupled trigger preventing MIXED_DML_OPERATION',
-      pipeNode5Title: 'FinOps_Audit_Log__c + Layer 3',
+      pipeNode5Title: 'FinOpsAlertDispatcher + Audit Log + Layer 3',
       honestyTitle: 'Technical Honesty Note (Zero-Hype vs MuleSoft USD 2,000+/mo):',
-      honestyBody: '<50ms inline cutoff applies to Flows/Apex wrapped with our SDK Guardrail. Unwrapped native bots trip asynchronously in ~1–3s via BotVersionActivation (and ~1–5m via billing telemetry). Unlike MuleSoft Agent Fabric (USD 2,000+/mo, external LLM Omni Gateway only), MeterWard runs 100% inside Salesforce covering native Flex Credits at 0 extra credits.',
+      honestyBody: '<50ms inline cutoff applies to Flows/Apex wrapped via MeterWard_Budget_Check_Subflow or our SDK Guardrail. Even if a developer forgets Layer 1 on an agent, FinOpsAnomalyWatchdogScheduler catches unwrapped anomalies every 15 minutes, auto-tripping Layer 2 in Armed mode (or alerting via native Bell + Admin Email in Observe-Only mode) — 0 HTTP callouts, BYO-DAST exempt.',
       traceTitle: 'Millisecond Execution Trace Console',
 
       cicdHeading: 'Pre-Deploy CI/CD Credit-Diff & Sandbox Estimator',
@@ -563,6 +601,63 @@
     toastTimer = setTimeout(function () {
       el.classList.add('hidden');
     }, 2800);
+  }
+
+  /* SLDS 2 Live Native Salesforce Alert Toast (Bell + Admin Email, Zero-Egress) */
+  let sfAlertToastTimer = null;
+  let sfAlertToastPaused = false;
+  let sfAlertToastState = null;
+
+  function renderSfAlertToast() {
+    const el = document.getElementById('sf-alert-toast');
+    if (!el || !sfAlertToastState) return;
+    const isEn = state.lang === 'en';
+    const d = sfAlertToastState;
+
+    el.classList.remove('mode-armed', 'mode-observe', 'mode-safe');
+    el.classList.add('mode-' + (d.variant || 'safe'));
+
+    const titleEl = document.getElementById('sf-toast-title');
+    const badgeEl = document.getElementById('sf-toast-badge');
+    const msgEl = document.getElementById('sf-toast-message');
+    const metaEl = document.getElementById('sf-toast-meta');
+    const closeBtn = document.getElementById('sf-toast-close');
+
+    if (titleEl) titleEl.textContent = t('sfToastTitle');
+    if (msgEl) msgEl.textContent = t('sfToastMsg');
+    if (closeBtn) closeBtn.setAttribute('aria-label', t('sfToastDismissAria'));
+
+    if (badgeEl) {
+      badgeEl.textContent = isEn ? d.badgeEn : d.badgeEs;
+      badgeEl.className = 'badge mono ' + (d.variant === 'armed' ? 'badge-danger' : (d.variant === 'observe' ? 'badge-amber' : 'badge-success'));
+    }
+    if (metaEl) {
+      metaEl.textContent = isEn ? d.metaEn : d.metaEs;
+    }
+  }
+
+  function scheduleSfAlertAutoHide() {
+    clearTimeout(sfAlertToastTimer);
+    if (sfAlertToastPaused) return;
+    sfAlertToastTimer = setTimeout(function () {
+      hideSfAlertToast();
+    }, 14000);
+  }
+
+  function showSfAlertToast(opts) {
+    const el = document.getElementById('sf-alert-toast');
+    if (!el) return;
+    sfAlertToastState = opts;
+    renderSfAlertToast();
+    el.classList.remove('hidden');
+    scheduleSfAlertAutoHide();
+  }
+
+  function hideSfAlertToast() {
+    const el = document.getElementById('sf-alert-toast');
+    if (el) el.classList.add('hidden');
+    clearTimeout(sfAlertToastTimer);
+    sfAlertToastState = null;
   }
 
   /* ==========================================================================
@@ -826,12 +921,14 @@
 
     // MeterWard Guarded Org: enforces hardCapUsd (converted to credits) cleanly via Layer 1 + Layer 2
     const hardCapCredits = p.hardCapUsd / RATE.USD_PER_CREDIT;
+    let justTripped = false;
     if (sim.trippedAt === null) {
       if (sim.gdCredits + totalHourlyUnCredits >= hardCapCredits) {
         // Circuit breaker trips with tiny bounded overshoot (<0.8% for unwrapped native bots)
         const tinyBuffer = Math.min(totalHourlyUnCredits, 1800);
         sim.gdCredits = Math.min(sim.unCredits, hardCapCredits + tinyBuffer);
         sim.trippedAt = sim.hour;
+        justTripped = true;
       } else {
         sim.gdCredits += totalHourlyUnCredits;
       }
@@ -847,6 +944,15 @@
     });
 
     if (!silent) {
+      if (justTripped) {
+        showSfAlertToast({
+          variant: 'safe',
+          badgeEn: 'CIRCUIT TRIPPED',
+          badgeEs: 'CIRCUITO DISPARADO',
+          metaEn: 'FinOpsAlertDispatcher • Hard Cap ' + fmtUsd(p.hardCapUsd, 0) + ' tripped @ T+' + String(sim.trippedAt).padStart(2, '0') + 'h • BotVersionActivation = InActive',
+          metaEs: 'FinOpsAlertDispatcher • Tope Duro ' + fmtUsd(p.hardCapUsd, 0) + ' activado @ T+' + String(sim.trippedAt).padStart(2, '0') + 'h • BotVersionActivation = InActive'
+        });
+      }
       renderSimUI();
     }
   }
@@ -1087,13 +1193,14 @@
   }
 
   /* ==========================================================================
-     MODULE 2: 3-LAYER CIRCUIT-BREAKER LATENCY LAB
+     MODULE 2: 3-LAYER CIRCUIT-BREAKER LATENCY LAB (v2.5.0 + 15M WATCHDOG)
      ========================================================================== */
   const LAB_SCENARIOS = {
     custom: {
       rate: 85,
       actionType: 'standard',
       l1Applicable: true,
+      isWatchdog: false,
       l1Ms: 32,
       l2Ms: 1750,
       stdmSec: 300,
@@ -1103,15 +1210,28 @@
       rate: 45,
       actionType: 'voice',
       l1Applicable: false, // Honest: unwrapped native bot relies on Layer 2!
+      isWatchdog: false,
       l1Ms: null,
       l2Ms: 2200,
       stdmSec: 300,
       dwSec: 10800
     },
+    watchdog: {
+      rate: 60,
+      actionType: 'standard',
+      l1Applicable: false, // Flow forgot Layer 1 checkBudget() -> caught by 15m Zero-Touch Watchdog!
+      isWatchdog: true,
+      l1Ms: null,
+      watchdogSec: 900,    // 15-minute scheduled sweep (FinOpsAnomalyWatchdogScheduler)
+      l2Ms: 901800,        // 15 min + 1.8s Layer 2 BotVersionActivation auto-trip
+      stdmSec: 300,
+      dwSec: 10800         // 3h Digital Wallet lag
+    },
     cascade: {
       rate: 140,
       actionType: 'trap10x',
       l1Applicable: true,
+      isWatchdog: false,
       l1Ms: 41,
       l2Ms: 1950,
       stdmSec: 300,
@@ -1121,6 +1241,7 @@
 
   const lab = {
     scenario: 'custom',
+    mode: 'armed', // 'armed' | 'observe'
     timers: [],
     completedData: null
   };
@@ -1136,14 +1257,42 @@
     return RATE.CREDITS_STANDARD; // standard or 10x-escalated Flow/Trigger (20 cr)
   }
 
+  function setLabMode(mode) {
+    lab.mode = mode === 'observe' ? 'observe' : 'armed';
+    const armedBtn = document.getElementById('lab-mode-armed');
+    const obsBtn = document.getElementById('lab-mode-observe');
+    if (armedBtn) {
+      armedBtn.classList.toggle('active', lab.mode === 'armed');
+      armedBtn.setAttribute('aria-pressed', String(lab.mode === 'armed'));
+    }
+    if (obsBtn) {
+      obsBtn.classList.toggle('active', lab.mode === 'observe');
+      obsBtn.setAttribute('aria-pressed', String(lab.mode === 'observe'));
+    }
+    if (lab.completedData) {
+      lab.completedData.mode = lab.mode;
+      renderLabCompletedState(lab.completedData, true);
+    } else if (lab.timers.length === 0) {
+      resetLab();
+    }
+  }
+
   function resetLab() {
     clearLabTimers();
     lab.completedData = null;
     const isEn = state.lang === 'en';
+    const isWatchdog = lab.scenario === 'watchdog';
+    const isObserve = lab.mode === 'observe';
     document.getElementById('lab-clock').textContent = 'T+0 ms';
     const banner = document.getElementById('lab-summary-banner');
-    banner.className = 'callout callout-info';
-    banner.innerHTML = '<strong>' + escapeHtml(t('labBannerTitle')) + '</strong> <span>' + escapeHtml(t('labBannerIdle')) + '</span>';
+    banner.className = isObserve ? 'callout callout-amber' : 'callout callout-info';
+    if (isWatchdog) {
+      banner.innerHTML = isEn
+        ? '<strong>Zero-Touch 15m Watchdog Preset (' + (isObserve ? 'Observe-Only' : 'Armed') + '):</strong> <span>Simulates an agent whose Flow forgot Layer 1 <code>checkBudget()</code>. Click "Inject Traffic Spike" to watch <code>FinOpsAnomalyWatchdogScheduler</code> ' + (isObserve ? 'alert via native Bell + Admin Email while leaving the bot Active.' : 'automatically trip Layer 2 and dispatch native Bell + Admin Email.') + '</span>'
+        : '<strong>Escenario Watchdog Zero-Touch 15m (' + (isObserve ? 'Observe-Only' : 'Armado') + '):</strong> <span>Simula un agente cuyo Flow olvidó Capa 1 <code>checkBudget()</code>. Pulsa "Inyectar Pico de Tráfico" para ver a <code>FinOpsAnomalyWatchdogScheduler</code> ' + (isObserve ? 'alertar vía Campana + Correo Admin dejando el bot Activo.' : 'disparar Capa 2 automáticamente y enviar Campana + Correo Admin.') + '</span>';
+    } else {
+      banner.innerHTML = '<strong>' + escapeHtml(t('labBannerTitle')) + '</strong> <span>' + escapeHtml(t('labBannerIdle')) + '</span>';
+    }
 
     ['dw', 'stdm', 'l1', 'l2', 'l3'].forEach(function (k) {
       document.getElementById('lane-' + k + '-bar').style.width = '0%';
@@ -1158,7 +1307,9 @@
 
     document.getElementById('lab-trace-log').innerHTML =
       '<div class="trace-line muted">[' + (isEn ? 'READY' : 'LISTO') + '] ' +
-      (isEn ? 'Waiting for traffic spike injection...' : 'Esperando inyección de pico de tráfico...') +
+      (isWatchdog
+        ? (isEn ? 'Watchdog scenario armed (' + (isObserve ? 'Observe-Only' : 'Armed Auto-Trip') + '). Waiting for unwrapped agent burst...' : 'Escenario Watchdog listo (' + (isObserve ? 'Observe-Only' : 'Corte Automático Armado') + '). Esperando pico en agente sin wrapper...')
+        : (isEn ? 'Waiting for traffic spike injection...' : 'Esperando inyección de pico de tráfico...')) +
       '</div>';
   }
 
@@ -1171,20 +1322,77 @@
     log.scrollTop = log.scrollHeight;
   }
 
-  function renderLabCompletedState(d) {
+  function triggerLabAlertToast(d) {
+    const isObserve = d.mode === 'observe';
+    if (d.isWatchdog) {
+      showSfAlertToast({
+        variant: isObserve ? 'observe' : 'armed',
+        badgeEn: isObserve ? 'WATCHDOG 15M • OBSERVE-ONLY' : 'WATCHDOG 15M • AUTO-TRIP',
+        badgeEs: isObserve ? 'WATCHDOG 15M • OBSERVE-ONLY' : 'WATCHDOG 15M • CORTE AUTO',
+        metaEn: isObserve
+          ? 'FinOpsAnomalyWatchdogScheduler • Unwrapped agent caught @ T+15m • Alert only (Bot left Active)'
+          : 'FinOpsAnomalyWatchdogScheduler -> Layer 2 BotVersionActivation = InActive @ T+15m 1.8s',
+        metaEs: isObserve
+          ? 'FinOpsAnomalyWatchdogScheduler • Agente sin wrapper detectado @ T+15m • Solo alerta (Bot sigue Activo)'
+          : 'FinOpsAnomalyWatchdogScheduler -> Capa 2 BotVersionActivation = InActive @ T+15m 1.8s'
+      });
+    } else {
+      showSfAlertToast({
+        variant: isObserve ? 'observe' : 'safe',
+        badgeEn: isObserve ? 'OBSERVE-ONLY ALERT' : 'CIRCUIT BREAKER TRIPPED',
+        badgeEs: isObserve ? 'ALERTA OBSERVE-ONLY' : 'CIRCUIT BREAKER ACTIVADO',
+        metaEn: isObserve
+          ? 'FinOpsAlertDispatcher • Threshold crossed • Logged to FinOps_Audit_Log__c (Bot left Active)'
+          : 'FinOpsAlertDispatcher • Layer 1/2 hard cap enforced (' + (d.l1Applicable ? d.l1Ms + 'ms inline + ' : '') + (d.l2Ms / 1000).toFixed(2) + 's Layer 2)',
+        metaEs: isObserve
+          ? 'FinOpsAlertDispatcher • Umbral superado • Registrado en FinOps_Audit_Log__c (Bot sigue Activo)'
+          : 'FinOpsAlertDispatcher • Tope duro Capa 1/2 ejecutado (' + (d.l1Applicable ? d.l1Ms + 'ms inline + ' : '') + (d.l2Ms / 1000).toFixed(2) + 's Capa 2)'
+      });
+    }
+  }
+
+  function renderLabCompletedState(d, popToast) {
     const isEn = state.lang === 'en';
+    const isObserve = d.mode === 'observe';
     const hrs = Math.round(d.dwSec / 3600);
     document.getElementById('lab-clock').textContent = 'T+' + hrs + 'h / 24h';
-    if (d.l1Applicable) {
-      document.getElementById('lane-l1-state').textContent = (isEn ? 'BLOCKED INLINE in ' : 'BLOQUEADO INLINE en ') + d.l1Ms + ' ms';
-      document.getElementById('lane-l1-leaked').textContent = fmtInt(d.l1LeakedCr) + ' cr';
-      document.getElementById('lane-l1-usd').textContent = fmtUsd(d.l1LeakedCr * RATE.USD_PER_CREDIT, 2);
+
+    if (d.isWatchdog) {
+      document.getElementById('lane-l1-bar').style.width = '12%';
+      document.getElementById('lane-l1-state').textContent = isEn
+        ? 'Skipped (Flow omitted checkBudget() -> Watchdog catches)'
+        : 'Omitido (Flow olvidó checkBudget() -> Watchdog lo detecta)';
+      document.getElementById('lane-l1-leaked').textContent = isEn ? 'Unwrapped' : 'Sin Wrapper';
+      document.getElementById('lane-l1-usd').textContent = isEn ? 'Watchdog fallback' : 'Respaldo Watchdog';
+
+      document.getElementById('lane-l2-bar').style.width = isObserve ? '72%' : '100%';
+      document.getElementById('lane-l2-state').textContent = isObserve
+        ? (isEn ? 'WATCHDOG ALERT @ 15m (Observe-Only — Bot Active)' : 'ALERTA WATCHDOG @ 15m (Observe-Only — Bot Activo)')
+        : (isEn ? 'WATCHDOG AUTO-TRIP @ 15m 1.8s (BOT INACTIVE)' : 'CORTE AUTO WATCHDOG @ 15m 1.8s (BOT INACTIVO)');
+      document.getElementById('lane-l2-leaked').textContent = fmtInt(d.l2LeakedCr) + ' cr';
+      document.getElementById('lane-l2-usd').textContent = fmtUsd(d.l2LeakedCr * RATE.USD_PER_CREDIT, 0);
     } else {
-      document.getElementById('lane-l1-state').textContent = isEn ? 'N/A (Native bot unwrapped -> Layer 2)' : 'N/A (Bot nativo sin wrapper -> Capa 2)';
-      document.getElementById('lane-l1-leaked').textContent = isEn ? 'Fallback L2' : 'Respaldo C2';
-      document.getElementById('lane-l1-usd').textContent = isEn ? 'USD 0.00 extra' : 'USD 0.00 adicional';
+      if (d.l1Applicable) {
+        document.getElementById('lane-l1-bar').style.width = isObserve ? '58%' : '100%';
+        document.getElementById('lane-l1-state').textContent = isObserve
+          ? (isEn ? 'OBSERVED @ ' + d.l1Ms + ' ms (Alert Only — Bot Active)' : 'OBSERVADO @ ' + d.l1Ms + ' ms (Solo Alerta — Bot Activo)')
+          : ((isEn ? 'BLOCKED INLINE in ' : 'BLOQUEADO INLINE en ') + d.l1Ms + ' ms');
+        document.getElementById('lane-l1-leaked').textContent = fmtInt(d.l1LeakedCr) + ' cr';
+        document.getElementById('lane-l1-usd').textContent = fmtUsd(d.l1LeakedCr * RATE.USD_PER_CREDIT, 2);
+      } else {
+        document.getElementById('lane-l1-bar').style.width = '18%';
+        document.getElementById('lane-l1-state').textContent = isEn ? 'N/A (Native bot unwrapped -> Layer 2)' : 'N/A (Bot nativo sin wrapper -> Capa 2)';
+        document.getElementById('lane-l1-leaked').textContent = isEn ? 'Fallback L2' : 'Respaldo C2';
+        document.getElementById('lane-l1-usd').textContent = isEn ? 'USD 0.00 extra' : 'USD 0.00 adicional';
+      }
+      document.getElementById('lane-l2-bar').style.width = isObserve ? '65%' : '100%';
+      document.getElementById('lane-l2-state').textContent = isObserve
+        ? (isEn ? 'ALERT ONLY @ ' + (d.l2Ms / 1000).toFixed(2) + ' s (Observe-Only)' : 'SOLO ALERTA @ ' + (d.l2Ms / 1000).toFixed(2) + ' s (Observe-Only)')
+        : ((isEn ? 'BOT INACTIVE in ' : 'BOT INACTIVO en ') + (d.l2Ms / 1000).toFixed(2) + ' s');
+      document.getElementById('lane-l2-leaked').textContent = fmtInt(d.l2LeakedCr) + ' cr';
+      document.getElementById('lane-l2-usd').textContent = fmtUsd(d.l2LeakedCr * RATE.USD_PER_CREDIT, 2);
     }
-    document.getElementById('lane-l2-state').textContent = (isEn ? 'BOT INACTIVE in ' : 'BOT INACTIVO en ') + (d.l2Ms / 1000).toFixed(2) + ' s';
+
     document.getElementById('lane-stdm-state').textContent = isEn ? 'Trace visible @ 5m (NO STOP)' : 'Traza visible a 5m (SIN FRENO)';
     document.getElementById('lane-dw-state').textContent = (isEn ? 'Passive Email @ ' : 'Correo Pasivo a ') + hrs + 'h (' + (isEn ? 'NO STOP' : 'SIN FRENO') + ')';
     document.getElementById('lane-l3-state').textContent = isEn ? 'Reconciled (0 extra cr)' : 'Conciliado (0 cr extra)';
@@ -1195,15 +1403,41 @@
     const rawPct = d.dwLeakedCr > 0 ? (1 - bestMwCr / d.dwLeakedCr) * 100 : 99.9;
     const pct = (bestMwCr > 0 ? Math.min(99.99, rawPct) : rawPct).toFixed(2);
     const banner = document.getElementById('lab-summary-banner');
-    banner.className = 'callout callout-success';
-    banner.innerHTML = isEn
-      ? '<strong>Cutoff Verified:</strong> MeterWard stopped ' + pct + '% of the spike (' + fmtUsd(preventedUsd, 0) + ' saved vs Digital Wallet ' + hrs + 'h delay) using <strong>0 extra Flex Credits</strong>.'
-      : '<strong>Freno Verificado:</strong> MeterWard detuvo el ' + pct + '% del pico (' + fmtUsd(preventedUsd, 0) + ' ahorrados frente al retraso de ' + hrs + 'h de Digital Wallet) usando <strong>0 Flex Credits adicionales</strong>.';
+
+    if (d.isWatchdog) {
+      if (isObserve) {
+        banner.className = 'callout callout-amber';
+        banner.innerHTML = isEn
+          ? '<strong>Zero-Touch 15m Watchdog Alerted (Observe-Only):</strong> Even though the Flow omitted Layer 1 <code>checkBudget()</code>, <code>FinOpsAnomalyWatchdogScheduler</code> caught the anomaly at T+15m and sent a native Salesforce Bell + Admin Email (0 HTTP callouts) while leaving the bot Active. Switch to <strong>Armed</strong> to auto-save ' + fmtUsd(preventedUsd, 0) + '!'
+          : '<strong>Alerta Watchdog Zero-Touch 15m (Observe-Only):</strong> Aunque el Flow omitió Capa 1 <code>checkBudget()</code>, <code>FinOpsAnomalyWatchdogScheduler</code> detectó la anomalía en T+15m y envió Campana Salesforce + Correo Admin (0 callouts HTTP) dejando el bot Activo. ¡Cambia a <strong>Armado</strong> para ahorrar automáticamente ' + fmtUsd(preventedUsd, 0) + '!';
+      } else {
+        banner.className = 'callout callout-success';
+        banner.innerHTML = isEn
+          ? '<strong>Zero-Touch 15m Watchdog Auto-Trip Verified:</strong> Even with Layer 1 <code>checkBudget()</code> forgotten, <code>FinOpsAnomalyWatchdogScheduler</code> automatically tripped Layer 2 at T+15m 1.8s — stopping ' + pct + '% of the ' + hrs + 'h leak (' + fmtUsd(preventedUsd, 0) + ' saved) + dispatched native Bell &amp; Admin Email (0 HTTP callouts).'
+          : '<strong>Corte Automático Watchdog 15m Verificado:</strong> Incluso habiendo olvidado Capa 1 <code>checkBudget()</code>, <code>FinOpsAnomalyWatchdogScheduler</code> disparó Capa 2 automáticamente en T+15m 1.8s — frenando el ' + pct + '% de la fuga de ' + hrs + 'h (' + fmtUsd(preventedUsd, 0) + ' ahorrados) + envió Campana y Correo Admin (0 callouts HTTP).';
+      }
+    } else if (isObserve) {
+      banner.className = 'callout callout-amber';
+      banner.innerHTML = isEn
+        ? '<strong>Observe-Only Mode Verified (Safe Rollout):</strong> Threshold breach logged &amp; native Salesforce Bell + Admin Email dispatched (0 HTTP callouts), with zero disruption to active bots. Switch to <strong>Armed</strong> to enforce hard caps and save ' + fmtUsd(preventedUsd, 0) + '.'
+        : '<strong>Modo Observe-Only Verificado (Despliegue Seguro):</strong> Incumplimiento registrado y Campana Salesforce + Correo Admin enviados (0 callouts HTTP), sin detener bots activos. Cambia a <strong>Armado</strong> para aplicar topes duros y ahorrar ' + fmtUsd(preventedUsd, 0) + '.';
+    } else {
+      banner.className = 'callout callout-success';
+      banner.innerHTML = isEn
+        ? '<strong>Cutoff Verified:</strong> MeterWard stopped ' + pct + '% of the spike (' + fmtUsd(preventedUsd, 0) + ' saved vs Digital Wallet ' + hrs + 'h delay) using <strong>0 extra Flex Credits</strong> + dispatched native Bell &amp; Admin Email.'
+        : '<strong>Freno Verificado:</strong> MeterWard detuvo el ' + pct + '% del pico (' + fmtUsd(preventedUsd, 0) + ' ahorrados frente al retraso de ' + hrs + 'h de Digital Wallet) usando <strong>0 Flex Credits adicionales</strong> + envió Campana y Correo Admin.';
+    }
+
+    if (popToast) {
+      triggerLabAlertToast(d);
+    }
   }
 
   function injectLabSpike() {
     resetLab();
     const cfg = LAB_SCENARIOS[lab.scenario];
+    const mode = lab.mode;
+    const isObserve = mode === 'observe';
     const rate = Number(document.getElementById('lab-rate').value);
     const crPerAction = getLabActionCredits();
     const crPerSec = rate * crPerAction;
@@ -1217,7 +1451,122 @@
     const logEl = document.getElementById('lab-trace-log');
     logEl.innerHTML = '';
 
-    const steps = [
+    const completedPayload = {
+      isWatchdog: Boolean(cfg.isWatchdog),
+      mode: mode,
+      l1Applicable: cfg.l1Applicable,
+      l1Ms: cfg.l1Ms,
+      l2Ms: cfg.l2Ms,
+      dwSec: cfg.dwSec,
+      l1LeakedCr: l1LeakedCr,
+      l2LeakedCr: l2LeakedCr,
+      dwLeakedCr: dwLeakedCr
+    };
+
+    const steps = cfg.isWatchdog ? [
+      {
+        delay: 50,
+        fn: function () {
+          const isEn = state.lang === 'en';
+          document.getElementById('lab-clock').textContent = 'T+0 ms';
+          appendLabTrace('crit', isEn
+            ? '[T+0 ms] UNWRAPPED AGENT BURST: ' + rate + ' actions/sec x ' + crPerAction + ' cr = ' + fmtInt(crPerSec) + ' cr/sec (' + fmtUsd(crPerSec * RATE.USD_PER_CREDIT, 2) + '/sec) — Flow omitted Layer 1 checkBudget()!'
+            : '[T+0 ms] PICO EN AGENTE SIN WRAPPER: ' + rate + ' acciones/seg × ' + crPerAction + ' cr = ' + fmtInt(crPerSec) + ' cr/seg (' + fmtUsd(crPerSec * RATE.USD_PER_CREDIT, 2) + '/seg) — ¡El Flow olvidó Capa 1 checkBudget()!');
+          document.getElementById('lane-dw-state').textContent = isEn ? 'Blind (pipeline lag)...' : 'Ciego (retraso pipeline)...';
+          document.getElementById('lane-stdm-state').textContent = isEn ? 'Waiting 5m refresh...' : 'Esperando refresco 5m...';
+        }
+      },
+      {
+        delay: 420,
+        fn: function () {
+          const isEn = state.lang === 'en';
+          document.getElementById('lab-clock').textContent = 'T+45 ms';
+          document.getElementById('lane-l1-bar').style.width = '12%';
+          document.getElementById('lane-l1-state').textContent = isEn
+            ? 'Skipped (Flow omitted checkBudget() -> Watchdog catches)'
+            : 'Omitido (Flow olvidó checkBudget() -> Watchdog lo detecta)';
+          document.getElementById('lane-l1-leaked').textContent = isEn ? 'Unwrapped' : 'Sin Wrapper';
+          document.getElementById('lane-l1-usd').textContent = isEn ? 'Watchdog fallback' : 'Respaldo Watchdog';
+          appendLabTrace('warn', isEn
+            ? '[T+45 ms] LAYER 1 BYPASSED: Developer forgot MeterWard_Budget_Check_Subflow / checkBudget() in Flow Builder -> Zero-Touch 15m Watchdog safety net stands guard.'
+            : '[T+45 ms] CAPA 1 OMITIDA: El desarrollador olvidó MeterWard_Budget_Check_Subflow / checkBudget() en Flow Builder -> la red de seguridad Watchdog Zero-Touch 15m permanece vigilante.');
+        }
+      },
+      {
+        delay: 1000,
+        fn: function () {
+          const isEn = state.lang === 'en';
+          document.getElementById('lab-clock').textContent = 'T+5 min';
+          document.getElementById('lane-stdm-bar').style.width = '78%';
+          document.getElementById('lane-stdm-state').textContent = isEn ? 'Trace visible @ 5m (NO STOP)' : 'Traza visible a 5m (SIN FRENO)';
+          document.getElementById('lane-stdm-leaked').textContent = fmtInt(stdmLeakedCr) + ' cr';
+          document.getElementById('lane-stdm-usd').textContent = fmtUsd(stdmLeakedCr * RATE.USD_PER_CREDIT, 0);
+          appendLabTrace('warn', isEn
+            ? '[T+5 min] Native STDM refreshed (' + fmtInt(stdmLeakedCr) + ' cr burned) — telemetry only, zero circuit breaker.'
+            : '[T+5 min] STDM nativo actualizado (' + fmtInt(stdmLeakedCr) + ' cr quemados) — solo telemetría, cero circuit breaker.');
+        }
+      },
+      {
+        delay: 1700,
+        fn: function () {
+          const isEn = state.lang === 'en';
+          document.getElementById('lab-clock').textContent = isObserve ? 'T+15 min' : 'T+15m 1.8s';
+          document.getElementById('pipe-node-2').classList.add('active');
+          document.getElementById('pipe-node-5').classList.add('active');
+          document.getElementById('lane-l2-leaked').textContent = fmtInt(l2LeakedCr) + ' cr';
+          document.getElementById('lane-l2-usd').textContent = fmtUsd(l2LeakedCr * RATE.USD_PER_CREDIT, 0);
+
+          if (isObserve) {
+            document.getElementById('lane-l2-bar').style.width = '72%';
+            document.getElementById('lane-l2-state').textContent = isEn
+              ? 'WATCHDOG ALERT @ 15m (Observe-Only — Bot Active)'
+              : 'ALERTA WATCHDOG @ 15m (Observe-Only — Bot Activo)';
+            appendLabTrace('warn', isEn
+              ? '[T+15 min] WATCHDOG SCAN: FinOpsAnomalyWatchdogScheduler detected unwrapped agent spike (' + fmtInt(l2LeakedCr) + ' cr). Mode=OBSERVE_ONLY -> Bot left Active.'
+              : '[T+15 min] ESCANEO WATCHDOG: FinOpsAnomalyWatchdogScheduler detectó pico en agente sin wrapper (' + fmtInt(l2LeakedCr) + ' cr). Modo=OBSERVE_ONLY -> Bot sigue Activo.');
+            appendLabTrace('info', isEn
+              ? '[T+15m 0.2s] FinOpsAlertDispatcher -> Messaging.CustomNotification (Bell) + Admin Email dispatched (0 HTTP callouts, BYO-DAST exempt).'
+              : '[T+15m 0.2s] FinOpsAlertDispatcher -> Messaging.CustomNotification (Campana) + Correo Admin enviados (0 callouts HTTP, exento BYO-DAST).');
+          } else {
+            document.getElementById('pipe-node-3').classList.add('active');
+            document.getElementById('pipe-node-4').classList.add('active');
+            document.getElementById('lane-l2-bar').style.width = '100%';
+            document.getElementById('lane-l2-state').textContent = isEn
+              ? 'WATCHDOG AUTO-TRIP @ 15m 1.8s (BOT INACTIVE)'
+              : 'CORTE AUTO WATCHDOG @ 15m 1.8s (BOT INACTIVO)';
+            appendLabTrace('ok', isEn
+              ? '[T+15 min] WATCHDOG SCAN: FinOpsAnomalyWatchdogScheduler caught unwrapped agent burn (' + fmtInt(l2LeakedCr) + ' cr) -> published FinOps_Circuit_Trip__e!'
+              : '[T+15 min] ESCANEO WATCHDOG: FinOpsAnomalyWatchdogScheduler detectó fuga sin wrapper (' + fmtInt(l2LeakedCr) + ' cr) -> ¡publicó FinOps_Circuit_Trip__e!');
+            appendLabTrace('ok', isEn
+              ? '[T+15m 1.8s] LAYER 2 AUTO-TRIP: AgentKillSwitchQueueable -> BotVersionActivationStatus.InActive + FinOpsAlertDispatcher (Bell + Email, 0 HTTP callouts).'
+              : '[T+15m 1.8s] CORTE AUTO CAPA 2: AgentKillSwitchQueueable -> BotVersionActivationStatus.InActive + FinOpsAlertDispatcher (Campana + Correo, 0 callouts HTTP).');
+          }
+          triggerLabAlertToast(completedPayload);
+        }
+      },
+      {
+        delay: 2550,
+        fn: function () {
+          const isEn = state.lang === 'en';
+          const hrs = Math.round(cfg.dwSec / 3600);
+          document.getElementById('lane-dw-bar').style.width = '100%';
+          document.getElementById('lane-dw-leaked').textContent = fmtInt(dwLeakedCr) + ' cr';
+          document.getElementById('lane-dw-usd').textContent = fmtUsd(dwLeakedCr * RATE.USD_PER_CREDIT, 0);
+          document.getElementById('lane-l3-bar').style.width = '100%';
+          document.getElementById('lane-l3-usd').textContent = 'USD 0.00';
+
+          appendLabTrace('crit', isEn
+            ? '[T+' + hrs + 'h] Native Digital Wallet passive email arrived AFTER ' + fmtInt(dwLeakedCr) + ' cr (' + fmtUsd(dwLeakedCr * RATE.USD_PER_CREDIT, 0) + ') leaked without a hard stop.'
+            : '[T+' + hrs + 'h] El correo pasivo de Digital Wallet llegó DESPUÉS de fugar ' + fmtInt(dwLeakedCr) + ' cr (' + fmtUsd(dwLeakedCr * RATE.USD_PER_CREDIT, 0) + ') sin tope duro.');
+          appendLabTrace('ok', isEn
+            ? '[T+24h] LAYER 3 FORENSIC: DigitalWalletTelemetryService reconciled TenantEnrichedUsageEvent__dll + wrote FinOps_Audit_Log__c (0 extra credits).'
+            : '[T+24h] CAPA 3 FORENSE: DigitalWalletTelemetryService concilió TenantEnrichedUsageEvent__dll y registró FinOps_Audit_Log__c (0 créditos extra).');
+
+          lab.completedData = completedPayload;
+          renderLabCompletedState(lab.completedData, false);
+        }
+      }
+    ] : [
       {
         delay: 50,
         fn: function () {
@@ -1237,13 +1586,19 @@
           document.getElementById('pipe-node-1').classList.add('active');
           if (cfg.l1Applicable) {
             document.getElementById('lab-clock').textContent = 'T+' + cfg.l1Ms + ' ms';
-            document.getElementById('lane-l1-bar').style.width = '100%';
-            document.getElementById('lane-l1-state').textContent = (isEn ? 'BLOCKED INLINE in ' : 'BLOQUEADO INLINE en ') + cfg.l1Ms + ' ms';
+            document.getElementById('lane-l1-bar').style.width = isObserve ? '58%' : '100%';
+            document.getElementById('lane-l1-state').textContent = isObserve
+              ? (isEn ? 'OBSERVED @ ' + cfg.l1Ms + ' ms (Alert Only — Bot Active)' : 'OBSERVADO @ ' + cfg.l1Ms + ' ms (Solo Alerta — Bot Activo)')
+              : ((isEn ? 'BLOCKED INLINE in ' : 'BLOQUEADO INLINE en ') + cfg.l1Ms + ' ms');
             document.getElementById('lane-l1-leaked').textContent = fmtInt(l1LeakedCr) + ' cr';
             document.getElementById('lane-l1-usd').textContent = fmtUsd(l1LeakedCr * RATE.USD_PER_CREDIT, 2);
-            appendLabTrace('ok', isEn
-              ? '[T+' + cfg.l1Ms + ' ms] LAYER 1 TRIP: FinOpsGuardrailService.checkBudget() -> Cache.Org.get(local.FinOpsGuard) = OVER_CAP. Action short-circuited! 0 extra Flex Credits.'
-              : '[T+' + cfg.l1Ms + ' ms] CORTE CAPA 1: FinOpsGuardrailService.checkBudget() -> Cache.Org.get(local.FinOpsGuard) = OVER_CAP. ¡Acción cortocircuitada! 0 Flex Credits extra.');
+            appendLabTrace(isObserve ? 'warn' : 'ok', isObserve
+              ? (isEn
+                ? '[T+' + cfg.l1Ms + ' ms] LAYER 1 OBSERVE-ONLY: MeterWard_Budget_Check_Subflow detected OVER_CAP -> allowed execution & queued native alert.'
+                : '[T+' + cfg.l1Ms + ' ms] CAPA 1 OBSERVE-ONLY: MeterWard_Budget_Check_Subflow detectó OVER_CAP -> permitió ejecución y encoló alerta nativa.')
+              : (isEn
+                ? '[T+' + cfg.l1Ms + ' ms] LAYER 1 TRIP: FinOpsGuardrailService.checkBudget() -> Cache.Org.get(local.FinOpsGuard) = OVER_CAP. Action short-circuited! 0 extra Flex Credits.'
+                : '[T+' + cfg.l1Ms + ' ms] CORTE CAPA 1: FinOpsGuardrailService.checkBudget() -> Cache.Org.get(local.FinOpsGuard) = OVER_CAP. ¡Acción cortocircuitada! 0 Flex Credits extra.'));
           } else {
             document.getElementById('lab-clock').textContent = 'T+48 ms';
             document.getElementById('lane-l1-bar').style.width = '18%';
@@ -1267,25 +1622,35 @@
           document.getElementById('pipe-node-3').classList.add('active');
           document.getElementById('lab-clock').textContent = 'T+320 ms';
           document.getElementById('lane-l2-bar').style.width = '48%';
-          document.getElementById('lane-l2-state').textContent = isEn ? 'Queueable enqueued...' : 'Queueable encolado...';
+          document.getElementById('lane-l2-state').textContent = isObserve
+            ? (isEn ? 'Dispatching native alert...' : 'Enviando alerta nativa...')
+            : (isEn ? 'Queueable enqueued...' : 'Queueable encolado...');
           appendLabTrace('info', isEn
-            ? '[T+320 ms] FinOps_Circuit_Trip__e -> FinOpsCircuitTripTrigger enqueued AgentKillSwitchQueueable (no MIXED_DML_OPERATION).'
-            : '[T+320 ms] FinOps_Circuit_Trip__e -> FinOpsCircuitTripTrigger encoló AgentKillSwitchQueueable (sin MIXED_DML_OPERATION).');
+            ? '[T+320 ms] FinOps_Circuit_Trip__e -> FinOpsCircuitTripTrigger ' + (isObserve ? 'invoked FinOpsAlertDispatcher (Observe-Only).' : 'enqueued AgentKillSwitchQueueable (no MIXED_DML_OPERATION).')
+            : '[T+320 ms] FinOps_Circuit_Trip__e -> FinOpsCircuitTripTrigger ' + (isObserve ? 'invocó FinOpsAlertDispatcher (Observe-Only).' : 'encoló AgentKillSwitchQueueable (sin MIXED_DML_OPERATION).'));
         }
       },
       {
         delay: 1450,
         fn: function () {
           const isEn = state.lang === 'en';
-          document.getElementById('pipe-node-4').classList.add('active');
+          if (!isObserve) document.getElementById('pipe-node-4').classList.add('active');
+          document.getElementById('pipe-node-5').classList.add('active');
           document.getElementById('lab-clock').textContent = 'T+' + (cfg.l2Ms / 1000).toFixed(2) + ' s';
-          document.getElementById('lane-l2-bar').style.width = '100%';
-          document.getElementById('lane-l2-state').textContent = (isEn ? 'BOT INACTIVE in ' : 'BOT INACTIVO en ') + (cfg.l2Ms / 1000).toFixed(2) + ' s';
+          document.getElementById('lane-l2-bar').style.width = isObserve ? '65%' : '100%';
+          document.getElementById('lane-l2-state').textContent = isObserve
+            ? (isEn ? 'ALERT ONLY @ ' + (cfg.l2Ms / 1000).toFixed(2) + ' s (Observe-Only)' : 'SOLO ALERTA @ ' + (cfg.l2Ms / 1000).toFixed(2) + ' s (Observe-Only)')
+            : ((isEn ? 'BOT INACTIVE in ' : 'BOT INACTIVO en ') + (cfg.l2Ms / 1000).toFixed(2) + ' s');
           document.getElementById('lane-l2-leaked').textContent = fmtInt(l2LeakedCr) + ' cr';
           document.getElementById('lane-l2-usd').textContent = fmtUsd(l2LeakedCr * RATE.USD_PER_CREDIT, 2);
-          appendLabTrace('ok', isEn
-            ? '[T+' + cfg.l2Ms + ' ms] LAYER 2 KILL-SWITCH: ConnectApi.BotVersionActivation.updateVersionStatus(botVersionId, InActive, null) -> SUCCESS (Manage Bots verified).'
-            : '[T+' + cfg.l2Ms + ' ms] KILL-SWITCH CAPA 2: ConnectApi.BotVersionActivation.updateVersionStatus(botVersionId, InActive, null) -> ÉXITO (permiso Manage Bots verificado).');
+          appendLabTrace(isObserve ? 'warn' : 'ok', isObserve
+            ? (isEn
+              ? '[T+' + cfg.l2Ms + ' ms] OBSERVE-ONLY ALERT: Messaging.CustomNotification (Bell) + Admin Email dispatched (0 HTTP callouts, BYO-DAST exempt). Bot left Active.'
+              : '[T+' + cfg.l2Ms + ' ms] ALERTA OBSERVE-ONLY: Messaging.CustomNotification (Campana) + Correo Admin enviados (0 callouts HTTP, exento BYO-DAST). Bot sigue Activo.')
+            : (isEn
+              ? '[T+' + cfg.l2Ms + ' ms] LAYER 2 KILL-SWITCH: BotVersionActivation = InActive + FinOpsAlertDispatcher (Bell + Admin Email, 0 HTTP callouts).'
+              : '[T+' + cfg.l2Ms + ' ms] KILL-SWITCH CAPA 2: BotVersionActivation = InActive + FinOpsAlertDispatcher (Campana + Correo Admin, 0 callouts HTTP).'));
+          triggerLabAlertToast(completedPayload);
         }
       },
       {
@@ -1322,16 +1687,8 @@
             ? '[T+24h] LAYER 3 FORENSIC: DigitalWalletTelemetryService reconciled TenantEnrichedUsageEvent__dll + wrote FinOps_Audit_Log__c (WITH USER_MODE, 0 extra credits).'
             : '[T+24h] CAPA 3 FORENSE: DigitalWalletTelemetryService concilió TenantEnrichedUsageEvent__dll y registró FinOps_Audit_Log__c (WITH USER_MODE, 0 créditos extra).');
 
-          lab.completedData = {
-            l1Applicable: cfg.l1Applicable,
-            l1Ms: cfg.l1Ms,
-            l2Ms: cfg.l2Ms,
-            dwSec: cfg.dwSec,
-            l1LeakedCr: l1LeakedCr,
-            l2LeakedCr: l2LeakedCr,
-            dwLeakedCr: dwLeakedCr
-          };
-          renderLabCompletedState(lab.completedData);
+          lab.completedData = completedPayload;
+          renderLabCompletedState(lab.completedData, false);
         }
       }
     ];
@@ -1361,7 +1718,7 @@
         '- <triggerType>RecordAfterSave</triggerType>',
         '- <filterFormula>TRUE</filterFormula> <!-- Fires on EVERY Lead edit! 10x Trap -->',
         '+ <filterFormula>ISNEW() || ISCHANGED({!$Record.Company})</filterFormula>',
-        '+ <subflows><flowName>fgd__FinOps_Guardrail_Check</flowName></subflows>',
+        '+ <subflows><flowName>MeterWard_Budget_Check_Subflow</flowName></subflows>',
         '@@ LeadTriggerHandler.cls @@',
         '- Invocable.Action.createCustomAction(\'generatePromptResponse\', \'Lead_Enrich\').invoke();',
         '+ FinOpsGuardrailService.GuardrailRequest gReq = new FinOpsGuardrailService.GuardrailRequest();',
@@ -2084,10 +2441,42 @@
     {
       capEn: 'Real-Time Hard Spend Cap / Circuit-Breaker',
       capEs: 'Tope Duro de Gasto / Circuit-Breaker en Vivo',
-      mwEn: 'YES (<50ms inline + ~1-3s bot stop)', mwEs: 'SÍ (<50ms inline + ~1-3s bot stop)',
+      mwEn: 'YES (<50ms inline + ~1-3s bot stop)', mwEs: 'SÍ (<50ms en línea + ~1-3s parada de bot)',
       dwEn: 'NO (Alerts only, bills overages in arrears)', dwEs: 'NO (Solo alertas, factura overages en mora)',
       msEn: 'External LLM only (not native Flex Credits)', msEs: 'Solo LLM externo (no Flex Credits nativos)',
       diyEn: 'Fragile (row locks + mixed DML failures)', diyEs: 'Frágil (bloqueos + errores Mixed DML)'
+    },
+    {
+      capEn: 'Prebuilt Drag-and-Drop Subflow (MeterWard_Budget_Check_Subflow)',
+      capEs: 'Subflow Arrastrar y Soltar (MeterWard_Budget_Check_Subflow)',
+      mwEn: 'YES (Zero Apex code, drag-and-drop in Flow Builder)', mwEs: 'SÍ (Cero código Apex, arrastrar y soltar en Flow Builder)',
+      dwEn: 'NO', dwEs: 'NO',
+      msEn: 'NO (External API proxy required)', msEs: 'NO (Requiere proxy API externo)',
+      diyEn: 'Must hand-code & maintain per Flow', diyEs: 'Requiere programar y mantener cada Flow'
+    },
+    {
+      capEn: 'Zero-Touch 15-Min Watchdog (FinOpsAnomalyWatchdogScheduler)',
+      capEs: 'Watchdog Zero-Touch 15 Min (FinOpsAnomalyWatchdogScheduler)',
+      mwEn: 'YES (Catches unwrapped agents every 15m -> auto-trip or alert)', mwEs: 'SÍ (Detecta agentes sin wrapper c/15m -> corte o alerta)',
+      dwEn: 'NO (2h–24h lag, passive only)', dwEs: 'NO (Retraso 2h–24h, solo pasivo)',
+      msEn: 'NO (Blind to native unwrapped Flows)', msEs: 'NO (Ciego a Flows nativos sin wrapper)',
+      diyEn: 'Manual scheduled Apex + governor risk', diyEs: 'Apex programado manual + riesgo de límites'
+    },
+    {
+      capEn: 'Native Bell & Email Alerts (Messaging.CustomNotification)',
+      capEs: 'Alertas Nativas Campana y Correo (Messaging.CustomNotification)',
+      mwEn: 'YES (Instant Bell + Admin Email, 0 HTTP callouts, BYO-DAST exempt)', mwEs: 'SÍ (Campana + Correo Admin al instante, 0 callouts HTTP, exento BYO-DAST)',
+      dwEn: 'Delayed passive email only (2h–24h)', dwEs: 'Solo correo pasivo diferido (2h–24h)',
+      msEn: 'External webhooks / Slack (InfoSec review)', msEs: 'Webhooks externos / Slack (revisión InfoSec)',
+      diyEn: 'Email limits & silent failure risk', diyEs: 'Límites de correo y fallos silenciosos'
+    },
+    {
+      capEn: 'Automatic Post-Install Setup (FinOpsPostInstallHandler)',
+      capEs: 'Configuración Automática Post-Instalación (FinOpsPostInstallHandler)',
+      mwEn: 'YES (3-min auto-seed in safe Observe-Only mode)', mwEs: 'SÍ (Auto-configuración en 3 min en modo seguro Observe-Only)',
+      dwEn: 'N/A (Passive only)', dwEs: 'N/A (Solo pasivo)',
+      msEn: '6–12 weeks + certified MuleSoft architects', msEs: '6–12 semanas + arquitectos MuleSoft certificados',
+      diyEn: '4–8 weeks engineering + release breakage', diyEs: '4–8 semanas de ingeniería + fallos por actualización'
     },
     {
       capEn: 'Sandbox Credit Visibility (16 cr/action)',
@@ -2144,14 +2533,6 @@
       dwEn: 'N/A', dwEs: 'N/A',
       msEn: 'External log retention fees', msEs: 'Costos externos de retención de logs',
       diyEn: 'Frequently hits Org Storage limits', diyEs: 'Suele llenar límites de Data Storage'
-    },
-    {
-      capEn: 'Time to Value & Onboarding',
-      capEs: 'Tiempo de Implementación',
-      mwEn: '15 minutes (Observe-Only safe default)', mwEs: '15 minutos (modo seguro Observe-Only)',
-      dwEn: 'Immediate (Passive only)', dwEs: 'Inmediato (Solo pasivo)',
-      msEn: '6–12 weeks + certified MuleSoft architects', msEs: '6–12 semanas + arquitectos MuleSoft',
-      diyEn: '4–8 weeks engineering + ongoing breakage', diyEs: '4–8 semanas ingeniería + roturas por release'
     },
     {
       capEn: 'Annual Commercial Cost',
@@ -2239,7 +2620,7 @@
       '  <div>',
       '    <div class="mono" style="font-size:11px;color:#0159A3;font-weight:700;">' + (isEn ? 'METERWARD FINOPS GUARD • EXECUTIVE CFO &amp; INFOSEC APPROVAL MEMO' : 'METERWARD FINOPS GUARD • MEMO EJECUTIVO DE APROBACIÓN CFO E INFOSEC') + '</div>',
       '    <h2 style="margin:4px 0 2px;font-size:20px;">' + (isEn ? 'Business Case: Independent Agentforce &amp; Data 360 FinOps Firewall' : 'Caso de Negocio: Firewall FinOps Independiente para Agentforce y Data 360') + '</h2>',
-      '    <div style="font-size:12px;color:#475569;">' + (isEn ? '100% On-Platform Salesforce 2GP • Zero-Egress • 0 Extra Flex Credits • 15-Minute Safe Observe-Only Rollout' : '100% Nativo en Salesforce 2GP • Zero-Egress • 0 Flex Credits Extra • Despliegue Seguro Observe-Only en 15 Minutos') + '</div>',
+      '    <div style="font-size:12px;color:#475569;">' + (isEn ? '100% On-Platform Salesforce 2GP v2.5.0 • Zero-Egress • 0 Extra Flex Credits • 3-Minute Zero-Touch Setup (Prebuilt Subflow + 15m Watchdog)' : '100% Nativo en Salesforce 2GP v2.5.0 • Zero-Egress • 0 Flex Credits Extra • Configuración Zero-Touch en 3 Minutos (Subflow Preconstruido + Watchdog 15m)') + '</div>',
       '  </div>',
       '  <div class="mono paper-header-meta">',
       '    <div><strong>' + (isEn ? 'Date:' : 'Fecha:') + '</strong> ' + today + '</div>',
@@ -2261,8 +2642,8 @@
       '</tbody></table>',
       '<h4>2. ' + (isEn ? 'InfoSec &amp; Procurement Fast-Track Attestation' : 'Certificación Rápida de InfoSec y Compras') + '</h4>',
       '<p style="font-size:12px;line-height:1.6;color:#334155;">' + (isEn
-        ? 'MeterWard deploys 100% natively inside Salesforce as a 2GP Managed Package with <strong>zero external HTTP callouts</strong>, zero Remote Site Settings, zero Named Credentials, and zero third-party data storage. All data remains governed by existing Salesforce Shield, SOC 2, ISO 27001, Private OWD, and FLS policies. Initial deployment runs strictly in safe <strong>Observe-Only</strong> mode with automatic nightly Recycle-Bin-free Data Storage retention.'
-        : 'MeterWard se despliega 100% nativamente dentro de Salesforce como Paquete Administrado 2GP con <strong>cero callouts HTTP externos</strong>, cero Remote Site Settings, cero Named Credentials y cero almacenamiento de terceros. Toda la información permanece gobernada por Salesforce Shield, SOC 2, ISO 27001, OWD Privado y FLS. Inicia en modo seguro <strong>Observe-Only</strong> con purga automática nocturna de Data Storage.') + '</p>'
+        ? 'MeterWard v2.5.0 deploys 100% natively inside Salesforce as a 2GP Managed Package with <strong>zero external HTTP callouts</strong>, zero Remote Site Settings, zero Named Credentials, and zero third-party data storage (BYO-DAST exempt). Automatic 3-minute setup via <code>FinOpsPostInstallHandler</code> seeds safe <strong>Observe-Only</strong> budgets, drag-and-drop <code>MeterWard_Budget_Check_Subflow</code>, 15-minute zero-touch <code>FinOpsAnomalyWatchdogScheduler</code>, and native Bell + Admin Email alerts via <code>Messaging.CustomNotification</code>.'
+        : 'MeterWard v2.5.0 se despliega 100% nativamente dentro de Salesforce como Paquete Administrado 2GP con <strong>cero callouts HTTP externos</strong>, cero Remote Site Settings, cero Named Credentials y cero almacenamiento de terceros (exento BYO-DAST). La configuración automática en 3 minutos vía <code>FinOpsPostInstallHandler</code> inicializa presupuestos seguros en modo <strong>Observe-Only</strong>, el subflow arrastrar-y-soltar <code>MeterWard_Budget_Check_Subflow</code>, el watchdog zero-touch de 15 minutos <code>FinOpsAnomalyWatchdogScheduler</code> y alertas nativas de Campana + Correo Admin vía <code>Messaging.CustomNotification</code>.') + '</p>'
     ].join('');
   }
 
@@ -2286,10 +2667,10 @@
     },
     {
       tab: 'lab',
-      titleEn: '2. Honest 3-Layer Circuit-Breaker (<50ms -> ~1-3s -> Daily)',
-      titleEs: '2. Circuit-Breaker Honesto de 3 Capas (<50ms -> ~1-3s -> Diario)',
-      descEn: 'Injecting a live 85 actions/sec spike: compare <50ms Layer 1 and ~1.8s Layer 2 against Digital Wallet hours-long lag.',
-      descEs: 'Inyectando pico de 85 acciones/seg: compara Capa 1 (<50ms) y Capa 2 (~1.8s) contra horas de retraso en Digital Wallet.',
+      titleEn: '2. Honest 3-Layer Circuit-Breaker + 15m Zero-Touch Watchdog',
+      titleEs: '2. Circuit-Breaker 3 Capas + Watchdog Zero-Touch 15m',
+      descEn: 'Injecting a live 85 actions/sec spike: test <50ms Layer 1, ~1.8s Layer 2, 15m Watchdog for unwrapped agents & native Bell/Email alerts.',
+      descEs: 'Inyectando pico de 85 acciones/seg: prueba Capa 1 (<50ms), Capa 2 (~1.8s), Watchdog 15m para agentes sin wrapper y alertas nativas Campana/Correo.',
       action: function () { injectLabSpike(); }
     },
     {
@@ -2417,8 +2798,8 @@
     const isEn = state.lang === 'en';
     out.classList.remove('hidden');
     out.textContent = isEn
-      ? '[MeterWard 60s Credit Leak Scanner v2.4.0 — MIT Zero-Egress Mode]\n> Running offline metadata & consumption risk audit (--demo)...\n'
-      : '[Escáner de Fugas MeterWard 60s v2.4.0 — Modo MIT Zero-Egress]\n> Ejecutando auditoría offline de metadatos y riesgo de consumo (--demo)...\n';
+      ? '[MeterWard 60s Credit Leak Scanner v2.5.0 — MIT Zero-Egress Mode]\n> Running offline metadata & consumption risk audit (--demo)...\n'
+      : '[Escáner de Fugas MeterWard 60s v2.5.0 — Modo MIT Zero-Egress]\n> Ejecutando auditoría offline de metadatos y riesgo de consumo (--demo)...\n';
 
     const lines = isEn ? [
       '> [0.4s] Scanning BotVersion & GenAiPlannerBundle... 4 Active Agents found (3 UNWRAPPED!)',
@@ -2428,7 +2809,8 @@
       '------------------------------------------------------------------------',
       'FINOPS RISK SCORE: 84 / 100 (HIGH BILL-SHOCK EXPOSURE)',
       'ESTIMATED UNGUARDED MONTHLY EXPOSURE: USD 6,850 / month (1,370,000 Flex Credits)',
-      'ZERO-EGRESS AUDIT: 0 outbound requests | 0 DML | 100% local execution',
+      'v2.5.0 FAST REMEDIATION: Drag MeterWard_Budget_Check_Subflow + enable 15m Zero-Touch Watchdog + Native Bell/Email Alerts',
+      'ZERO-EGRESS AUDIT: 0 outbound requests | 0 DML | BYO-DAST exempt | 100% local execution',
       'Report saved: ./credit-leak-audit-report.html (Ready for CFO & InfoSec)'
     ] : [
       '> [0.4s] Escaneando BotVersion y GenAiPlannerBundle... 4 Agentes Activos (¡3 SIN WRAPPER!)',
@@ -2438,7 +2820,8 @@
       '------------------------------------------------------------------------',
       'PUNTAJE DE RIESGO FINOPS: 84 / 100 (ALTA EXPOSICIÓN A BILL-SHOCK)',
       'EXPOSICIÓN MENSUAL ESTIMADA SIN PROTECCIÓN: USD 6,850 / mes (1,370,000 Flex Credits)',
-      'AUDITORÍA ZERO-EGRESS: 0 solicitudes salientes | 0 DML | ejecución 100% local',
+      'REMEDIACIÓN RÁPIDA v2.5.0: Arrastra MeterWard_Budget_Check_Subflow + activa Watchdog 15m + Alertas Nativas Campana/Correo',
+      'AUDITORÍA ZERO-EGRESS: 0 solicitudes salientes | 0 DML | exento BYO-DAST | ejecución 100% local',
       'Reporte guardado: ./credit-leak-audit-report.html (Listo para CFO e InfoSec)'
     ];
 
@@ -2474,9 +2857,12 @@
     syncSimReadouts();
     renderSimUI();
     if (lab.completedData) {
-      renderLabCompletedState(lab.completedData);
+      renderLabCompletedState(lab.completedData, false);
     } else if (lab.timers.length === 0) {
       resetLab();
+    }
+    if (sfAlertToastState) {
+      renderSfAlertToast();
     }
     renderCicdAnalysis();
     renderCfoTable();
@@ -2619,8 +3005,26 @@
     document.getElementById('lab-rate').addEventListener('input', function (e) {
       document.getElementById('lab-rate-val').textContent = e.target.value + ' /s';
     });
+    document.querySelectorAll('[data-lab-mode]').forEach(function (btn) {
+      btn.addEventListener('click', function () { setLabMode(btn.dataset.labMode); });
+    });
     document.getElementById('lab-btn-inject').addEventListener('click', injectLabSpike);
     document.getElementById('lab-btn-reset').addEventListener('click', resetLab);
+
+    // SLDS 2 Native Salesforce Alert Toast interactions
+    const sfToastClose = document.getElementById('sf-toast-close');
+    if (sfToastClose) sfToastClose.addEventListener('click', hideSfAlertToast);
+    const sfToastEl = document.getElementById('sf-alert-toast');
+    if (sfToastEl) {
+      sfToastEl.addEventListener('mouseenter', function () {
+        sfAlertToastPaused = true;
+        clearTimeout(sfAlertToastTimer);
+      });
+      sfToastEl.addEventListener('mouseleave', function () {
+        sfAlertToastPaused = false;
+        if (sfAlertToastState) scheduleSfAlertAutoHide();
+      });
+    }
 
     // Tab 3: CI/CD Credit-Diff
     document.querySelectorAll('[data-pr]').forEach(function (btn) {

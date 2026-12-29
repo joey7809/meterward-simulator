@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0176D3">
-  <meta name="description" content="MeterWard FinOps Guard v2.4.0 — Independent Agentforce &amp; Data 360 FinOps Firewall, Pre-Deploy CI/CD Gate &amp; Billing Auditor. 100% On-Platform Salesforce 2GP, Zero-Egress.">
+  <meta name="description" content="MeterWard FinOps Guard v2.5.0 — Independent Agentforce &amp; Data 360 FinOps Firewall, Prebuilt Flow Subflow, 15-Min Zero-Touch Watchdog, Native Bell/Email Alerts &amp; Billing Auditor. 100% On-Platform Salesforce 2GP, Zero-Egress.">
   <link rel="canonical" href="https://joey7809.github.io/meterward-simulator/">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='2' y1='2' x2='34' y2='34' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%230176D3'/%3E%3Cstop offset='1' stop-color='%234F46E5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2' y='2' width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M18 7L10 10.5V17.5C10 22.8 13.4 27.6 18 29C22.6 27.6 26 22.8 26 17.5V10.5L18 7Z' stroke='%23FFFFFF' stroke-width='2' fill='rgba(255,255,255,0.12)'/%3E%3Cpath d='M14.5 18.2L17 20.7L22 15.2' stroke='%2334D399' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
   <meta property="og:site_name" content="MeterWard FinOps Guard">
@@ -62,7 +62,7 @@
         <div class="brand-copy">
           <div class="brand-title-row">
             <h1 class="brand-title">MeterWard FinOps Guard</h1>
-            <span class="version-chip">v2.4.0 &bull; SLDS 2 &bull; 2GP API v65</span>
+            <span class="version-chip">v2.5.0 &bull; SLDS 2 &bull; 2GP API v65</span>
           </div>
           <p class="brand-subtitle" data-i18n="brandSubtitle">Independent Agentforce &amp; Data 360 FinOps Firewall, Pre-Deploy CI/CD Gate &amp; Billing Auditor</p>
         </div>
@@ -143,7 +143,7 @@
   <!-- Executive Value Proof Strip -->
   <div class="value-strip no-print" role="region" aria-label="MeterWard Key Value Differentiators">
     <div class="container value-strip-inner">
-      <div class="value-pill"><strong class="mono text-success">15 min</strong> <span data-i18n="valPill1">Setup &bull; No MuleSoft Needed</span></div>
+      <div class="value-pill"><strong class="mono text-success" data-i18n="valPill1Num">3 min</strong> <span data-i18n="valPill1">Setup &bull; Prebuilt Subflow &bull; No MuleSoft</span></div>
       <div class="value-pill"><strong class="mono text-brand">&lt;50 ms</strong> <span data-i18n="valPill2">Hard Cap &bull; 0 Extra Flex Credits</span></div>
       <div class="value-pill"><strong class="mono text-amber">16 cr</strong> <span data-i18n="valPill3">Blind Sandbox Leak Visibility</span></div>
       <div class="value-pill"><strong class="mono text-success" data-i18n="valPill4Num">&lt;30 days</strong> <span data-i18n="valPill4">Typical CFO Payback Period</span></div>
@@ -370,11 +370,12 @@
       <div class="panel-header">
         <div>
           <h2 class="panel-title" data-i18n="labHeading">3-Layer Circuit-Breaker Latency Lab (Honest Architecture)</h2>
-          <p class="panel-desc" data-i18n="labSubheading">No fake "&lt;1s universal kill-switch" claims. Inject a real traffic burst and compare verified Salesforce latencies: Digital Wallet (hours) vs STDM (minutes) vs MeterWard Layers 1, 2 &amp; 3 (0 extra Flex Credits).</p>
+          <p class="panel-desc" data-i18n="labSubheading">No fake "&lt;1s universal kill-switch" claims. Inject a real traffic burst and compare verified Salesforce latencies: Digital Wallet (hours) vs STDM (minutes) vs MeterWard Layers 1, 2, 15-Min Zero-Touch Watchdog &amp; Native Bell/Email Alerts (0 extra Flex Credits).</p>
         </div>
         <div class="preset-group" role="group" aria-label="Spike Scenarios">
           <button type="button" class="chip-btn active" aria-pressed="true" data-lab-scenario="custom" data-i18n="labScenCustom">Custom Flow / Invocable Storm</button>
           <button type="button" class="chip-btn" aria-pressed="false" data-lab-scenario="native" data-i18n="labScenNative">Unwrapped Native Bot Loop</button>
+          <button type="button" class="chip-btn" aria-pressed="false" data-lab-scenario="watchdog" data-i18n="labScenWatchdog">Unwrapped Agent (Zero-Touch 15m Watchdog)</button>
           <button type="button" class="chip-btn" aria-pressed="false" data-lab-scenario="cascade" data-i18n="labScenCascade">Bulk Data Loader + 10x Cascade</button>
         </div>
       </div>
@@ -397,6 +398,14 @@
               <option value="voice" data-i18n="optVoice">Agentforce Voice (30 cr = USD 0.15)</option>
               <option value="trap10x" data-i18n="optTrap">10x Flow/Trigger Trap (20 cr escalated)</option>
             </select>
+          </div>
+
+          <div class="control-item compact lab-mode-control">
+            <span class="control-label" data-i18n="labPolicyMode">Enforcement Mode</span>
+            <div class="segmented-control lab-mode-seg" role="group" aria-label="Enforcement Mode">
+              <button type="button" id="lab-mode-armed" class="seg-btn active" aria-pressed="true" data-lab-mode="armed" data-i18n="labModeArmed">Armed (Auto-Trip)</button>
+              <button type="button" id="lab-mode-observe" class="seg-btn" aria-pressed="false" data-lab-mode="observe" data-i18n="labModeObserve">Observe-Only (Alert)</button>
+            </div>
           </div>
         </div>
 
@@ -466,7 +475,7 @@
                 <strong data-i18n="laneL1Title">MeterWard Layer 1 — SDK / Subflow Guardrail Wrapper</strong>
                 <span class="badge badge-success mono" data-i18n="laneL1Badge">&lt;50 ms &bull; 0 extra cr</span>
               </div>
-              <p class="lane-tech" data-i18n="laneL1Desc">FinOpsGuardrailService.checkBudget() &bull; 3MB Provider Free Platform Cache (local.FinOpsGuard) + Custom Setting fallback</p>
+              <p class="lane-tech" data-i18n="laneL1Desc">MeterWard_Budget_Check_Subflow / FinOpsGuardrailService.checkBudget() &bull; 3MB Provider Free Platform Cache (local.FinOpsGuard)</p>
             </div>
             <div class="lane-meter">
               <div class="lane-bar-track"><div id="lane-l1-bar" class="lane-bar-fill success" style="width: 0%;"></div></div>
@@ -484,7 +493,7 @@
                 <strong data-i18n="laneL2Title">MeterWard Layer 2 — Autonomous Bot Kill-Switch</strong>
                 <span class="badge badge-brand mono" data-i18n="laneL2Badge">~1–3 s &bull; 0 extra cr</span>
               </div>
-              <p class="lane-tech" data-i18n="laneL2Desc">FinOps_Circuit_Trip__e &rarr; AgentKillSwitchQueueable &rarr; ConnectApi.BotVersionActivation (InActive)</p>
+              <p class="lane-tech" data-i18n="laneL2Desc">FinOpsAnomalyWatchdogScheduler (15m Zero-Touch) &rarr; FinOps_Circuit_Trip__e &rarr; AgentKillSwitchQueueable &rarr; BotVersionActivation (InActive)</p>
             </div>
             <div class="lane-meter">
               <div class="lane-bar-track"><div id="lane-l2-bar" class="lane-bar-fill brand" style="width: 0%;"></div></div>
@@ -551,15 +560,15 @@
             <div id="pipe-node-5" class="pipe-node">
               <span class="pipe-num">5</span>
               <div>
-                <strong data-i18n="pipeNode5Title">FinOps_Audit_Log__c + Layer 3</strong>
-                <small class="mono">WITH USER_MODE &bull; TenantEnrichedUsageEvent__dll</small>
+                <strong data-i18n="pipeNode5Title">FinOpsAlertDispatcher + Audit Log + Layer 3</strong>
+                <small class="mono">Messaging.CustomNotification &bull; FinOps_Audit_Log__c &bull; 0 HTTP Callouts</small>
               </div>
             </div>
           </div>
 
           <div class="honesty-box">
             <strong data-i18n="honestyTitle">Technical Honesty Note (Zero-Hype vs MuleSoft USD 2,000+/mo):</strong>
-            <p data-i18n="honestyBody">&lt;50ms inline cutoff applies to Flows/Apex wrapped with our SDK Guardrail. Unwrapped native bots trip asynchronously in ~1–3s via BotVersionActivation (and ~1–5m via billing telemetry). Unlike MuleSoft Agent Fabric (USD 2,000+/mo, external LLM Omni Gateway only), MeterWard runs 100% inside Salesforce covering native Flex Credits at 0 extra credits.</p>
+            <p data-i18n="honestyBody">&lt;50ms inline cutoff applies to Flows/Apex wrapped via MeterWard_Budget_Check_Subflow or our SDK Guardrail. Even if a developer forgets Layer 1 on an agent, FinOpsAnomalyWatchdogScheduler catches unwrapped anomalies every 15 minutes, auto-tripping Layer 2 in Armed mode (or alerting via native Bell + Admin Email in Observe-Only mode) — 0 HTTP callouts, BYO-DAST exempt.</p>
           </div>
         </div>
 
@@ -969,6 +978,54 @@
 
           <div id="roi-executive-verdict" class="callout callout-success"></div>
 
+          <!-- v2.5.0 Zero-Touch Architecture Highlights -->
+          <div class="card">
+            <div class="section-head-row">
+              <div>
+                <h3 class="card-title" data-i18n="archTitle">v2.5.0 Zero-Touch Salesforce 2GP Architecture Highlights</h3>
+                <p class="card-sub" data-i18n="archSub">Built for 3-minute admin activation, zero Apex boilerplate, and 100% AppExchange BYO-DAST exemption (0 HTTP callouts).</p>
+              </div>
+              <span class="badge badge-brand mono">v2.5.0 &bull; ZERO-EGRESS</span>
+            </div>
+            <div class="arch-highlights-grid">
+              <article class="arch-card arch-emerald">
+                <div class="arch-card-head">
+                  <strong data-i18n="arch1Title">Prebuilt Drag-and-Drop Subflow</strong>
+                  <span class="badge badge-success mono">0 APEX</span>
+                </div>
+                <code class="arch-symbol mono">MeterWard_Budget_Check_Subflow</code>
+                <p data-i18n="arch1Desc">Drop directly into any Flow Builder canvas for instant &lt;50ms Layer 1 budget protection — no custom Apex wrappers required.</p>
+              </article>
+
+              <article class="arch-card arch-brand">
+                <div class="arch-card-head">
+                  <strong data-i18n="arch2Title">Automatic Post-Install Setup</strong>
+                  <span class="badge badge-brand mono">3 MIN</span>
+                </div>
+                <code class="arch-symbol mono">FinOpsPostInstallHandler</code>
+                <p data-i18n="arch2Desc">Auto-seeds safe Observe-Only budgets, Platform Cache partition, retention schedule, and Lightning tab right upon package install.</p>
+              </article>
+
+              <article class="arch-card arch-indigo">
+                <div class="arch-card-head">
+                  <strong data-i18n="arch3Title">Native Bell &amp; Email Alerts (Zero-Egress)</strong>
+                  <span class="badge badge-indigo mono">0 CALLOUTS</span>
+                </div>
+                <code class="arch-symbol mono">Messaging.CustomNotification</code>
+                <p data-i18n="arch3Desc">Instant Salesforce Lightning Bell notification + Admin Email via FinOpsAlertDispatcher with 0 HTTP callouts (BYO-DAST exempt).</p>
+              </article>
+
+              <article class="arch-card arch-amber">
+                <div class="arch-card-head">
+                  <strong data-i18n="arch4Title">Zero-Touch 15-Min Watchdog</strong>
+                  <span class="badge badge-amber mono">15 MIN</span>
+                </div>
+                <code class="arch-symbol mono">FinOpsAnomalyWatchdogScheduler</code>
+                <p data-i18n="arch4Desc">Catches even unwrapped agents whose Flow forgot checkBudget(), auto-tripping Layer 2 in Armed mode or alerting in Observe-Only.</p>
+              </article>
+            </div>
+          </div>
+
           <!-- Competitive Comparison Matrix -->
           <div class="card">
             <div class="section-head-row">
@@ -1110,6 +1167,25 @@ if (Schema.getGlobalDescribe().containsKey('BotVersion')) {
       <div id="dispute-report-content" class="dispute-paper"></div>
     </div>
   </div>
+
+  <!-- SLDS 2 Live Native Salesforce Alert Toast (Bell + Admin Email, Zero-Egress) -->
+  <aside id="sf-alert-toast" class="sf-alert-toast hidden no-print" role="status" aria-live="polite" aria-label="Native Salesforce Alert Notification">
+    <div class="sf-toast-icon" aria-hidden="true">
+      <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+        <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+      </svg>
+    </div>
+    <div class="sf-toast-body">
+      <div class="sf-toast-head">
+        <strong id="sf-toast-title" class="sf-toast-title">Native Salesforce Alert Dispatched</strong>
+        <span id="sf-toast-badge" class="badge badge-brand mono">ARMED</span>
+      </div>
+      <p id="sf-toast-message" class="sf-toast-msg"></p>
+      <small id="sf-toast-meta" class="sf-toast-meta mono"></small>
+    </div>
+    <button type="button" id="sf-toast-close" class="sf-toast-close" aria-label="Dismiss Salesforce alert">&times;</button>
+  </aside>
 
   <!-- Toast feedback -->
   <div id="toast-banner" class="toast hidden no-print" role="status" aria-live="polite"></div>

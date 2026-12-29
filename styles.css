@@ -348,6 +348,14 @@ input[type="range"]:focus-visible {
 
 .tab-nav::-webkit-scrollbar { display: none; }
 
+.tab-pill {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 999px;
+}
+
 .roi-pill {
   background: var(--signal-emerald-bg);
   color: var(--signal-emerald);
@@ -415,6 +423,64 @@ input[type="range"]:focus-visible {
 
 .highlight-brand {
   border-color: rgba(27, 150, 255, 0.35);
+}
+
+/* v2.5.0 Architecture Highlights Grid (Tab 5) */
+.arch-highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.arch-card {
+  padding: 13px 15px;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-left: 3.5px solid var(--brand-blue);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.arch-card.arch-emerald { border-left-color: var(--signal-emerald); }
+.arch-card.arch-brand { border-left-color: var(--brand-blue); }
+.arch-card.arch-indigo { border-left-color: var(--brand-indigo); }
+.arch-card.arch-amber { border-left-color: var(--signal-amber); }
+
+.arch-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.arch-card-head strong {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.arch-symbol {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--brand-blue);
+  background: var(--signal-brand-bg);
+  padding: 2px 8px;
+  border-radius: 6px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.arch-card p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.5;
 }
 
 .tab-btn {
@@ -631,6 +697,11 @@ input[type="range"]:focus-visible {
   margin-bottom: 14px;
 }
 
+.section-head-row > div:first-child {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
 /* Status Pills & Badges */
 .status-pill, .badge {
   display: inline-flex;
@@ -716,10 +787,26 @@ input[type="range"]:focus-visible {
   row-gap: 4px;
 }
 
-.control-item label {
+.control-item label,
+.control-label {
   font-size: 12.5px;
   font-weight: 600;
   color: var(--text-secondary);
+}
+
+.lab-mode-control {
+  min-width: 220px;
+}
+
+.lab-mode-seg {
+  width: 100%;
+}
+
+.lab-mode-seg .seg-btn {
+  flex: 1;
+  text-align: center;
+  white-space: nowrap;
+  padding: 6px 10px;
 }
 
 .value-tag {
@@ -1147,6 +1234,11 @@ input[type="range"]::-webkit-slider-thumb:hover {
 .callout-success {
   background: var(--signal-emerald-bg);
   border-color: rgba(16, 185, 129, 0.32);
+}
+
+.callout-amber {
+  background: var(--signal-amber-bg);
+  border-color: rgba(245, 158, 11, 0.35);
 }
 
 .lanes-list {
@@ -1966,11 +2058,159 @@ input[type="range"]::-webkit-slider-thumb:hover {
   color: #0F172A;
 }
 
+/* SLDS 2 Live Native Salesforce Alert Toast (Bell + Admin Email, Zero-Egress) */
+.sf-alert-toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: min(450px, calc(100vw - 28px));
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 15px;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  border: 1px solid rgba(56, 165, 255, 0.42);
+  border-left: 4px solid var(--brand-blue);
+  box-shadow: var(--shadow-modal);
+  z-index: 180;
+  animation: sfToastSlideIn 0.22s ease-out;
+}
+
+.sf-alert-toast.mode-armed {
+  border-left-color: var(--signal-crimson);
+}
+
+.sf-alert-toast.mode-observe {
+  border-left-color: var(--signal-amber);
+}
+
+.sf-alert-toast.mode-safe {
+  border-left-color: var(--signal-emerald);
+}
+
+[data-theme="light"] .sf-alert-toast {
+  background: #FFFFFF;
+  color: #181818;
+  border: 1px solid #C9C9C9;
+  border-left: 4px solid var(--brand-blue);
+  box-shadow: 0 12px 32px rgba(24, 24, 24, 0.16);
+}
+
+[data-theme="light"] .sf-alert-toast.mode-armed {
+  border-left-color: #BA0517;
+}
+
+[data-theme="light"] .sf-alert-toast.mode-observe {
+  border-left-color: #9A4D00;
+}
+
+[data-theme="light"] .sf-alert-toast.mode-safe {
+  border-left-color: #1E6B3A;
+}
+
+@keyframes sfToastSlideIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.sf-toast-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--signal-brand-bg);
+  color: var(--brand-blue);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.sf-alert-toast.mode-armed .sf-toast-icon {
+  background: var(--signal-crimson-bg);
+  color: var(--signal-crimson);
+}
+
+.sf-alert-toast.mode-observe .sf-toast-icon {
+  background: var(--signal-amber-bg);
+  color: var(--signal-amber);
+}
+
+.sf-alert-toast.mode-safe .sf-toast-icon {
+  background: var(--signal-emerald-bg);
+  color: var(--signal-emerald);
+}
+
+.sf-toast-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.sf-toast-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sf-toast-title {
+  font-size: 13px;
+  font-weight: 750;
+  color: var(--text-primary);
+}
+
+.sf-toast-msg {
+  margin: 0;
+  font-size: 12.2px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.sf-toast-meta {
+  font-size: 11px;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.sf-toast-close {
+  border: 1px solid var(--border-strong);
+  background: var(--bg-inset);
+  color: var(--text-primary);
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sf-toast-close:hover {
+  border-color: var(--brand-blue);
+  background: var(--bg-hover);
+}
+
+.sf-toast-close:focus-visible {
+  outline: 2px solid var(--brand-blue);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--focus-ring);
+}
+
 /* Toast Notification */
 .toast {
   position: fixed;
   bottom: 20px;
-  right: 20px;
+  left: 20px;
   background: var(--bg-elevated);
   color: var(--text-primary);
   border: 1px solid var(--signal-emerald);
@@ -2005,11 +2245,25 @@ input[type="range"]::-webkit-slider-thumb:hover {
   .playback-telemetry { min-width: 0; width: 100%; justify-content: flex-start; }
   .progress-track { flex: 1; min-width: 100px; }
   .chart-tooltip { position: static; margin-top: 8px; min-width: 0; }
-  .compare-grid, .kpi-pair, .pr-kpi-grid, .cfo-kpi-strip, .opt-controls-grid, .contract-grid, .paper-summary-grid {
+  .compare-grid, .kpi-pair, .pr-kpi-grid, .cfo-kpi-strip, .opt-controls-grid, .contract-grid, .paper-summary-grid, .arch-highlights-grid {
     grid-template-columns: minmax(0, 1fr);
   }
   .lane-row {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .lab-mode-control {
+    min-width: 0;
+    width: 100%;
+  }
+  .lab-mode-seg {
+    flex-wrap: wrap;
+  }
+  .sf-alert-toast {
+    top: auto;
+    bottom: 14px;
+    left: 14px;
+    right: 14px;
+    width: auto;
   }
   .panel-title { font-size: 18px; }
   .rate-pill { display: none; }
