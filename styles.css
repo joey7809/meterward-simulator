@@ -42,34 +42,34 @@
 }
 
 [data-theme="light"] {
-  /* Salesforce SLDS 2 / Cosmos Light Palette */
-  --bg-canvas: #F3F5F9;
+  /* Official Salesforce SLDS 2 / Cosmos Light Tokens (1:1 Lightning Experience Parity) */
+  --bg-canvas: #F3F3F3;
   --bg-surface: #FFFFFF;
-  --bg-elevated: #F8FAFC;
-  --bg-inset: #EEF2F7;
-  --bg-hover: #E6EEF8;
+  --bg-elevated: #FAFBFD;
+  --bg-inset: #F3F3F3;
+  --bg-hover: #EAF5FE;
 
-  --border-subtle: rgba(15, 23, 42, 0.10);
-  --border-strong: rgba(15, 23, 42, 0.20);
+  --border-subtle: #E5E5E5;
+  --border-strong: #C9C9C9;
 
-  --text-primary: #0F172A;
-  --text-secondary: #334155;
-  --text-muted: #64748B;
+  --text-primary: #181818;
+  --text-secondary: #444444;
+  --text-muted: #5C5C5C;
 
   --brand-blue: #0176D3;
-  --brand-blue-strong: #0159A3;
-  --brand-indigo: #4F46E5;
-  --signal-emerald: #059669;
-  --signal-emerald-bg: rgba(5, 150, 105, 0.10);
-  --signal-amber: #D97706;
-  --signal-amber-bg: rgba(217, 119, 6, 0.11);
-  --signal-crimson: #E11D48;
-  --signal-crimson-bg: rgba(225, 29, 72, 0.10);
+  --brand-blue-strong: #014486;
+  --brand-indigo: #5867E8;
+  --signal-emerald: #2E844A;
+  --signal-emerald-bg: rgba(46, 132, 74, 0.10);
+  --signal-amber: #DD7A01;
+  --signal-amber-bg: rgba(221, 122, 1, 0.11);
+  --signal-crimson: #BA0517;
+  --signal-crimson-bg: rgba(186, 5, 23, 0.09);
   --signal-brand-bg: rgba(1, 118, 211, 0.10);
-  --signal-indigo-bg: rgba(79, 70, 229, 0.10);
+  --signal-indigo-bg: rgba(88, 103, 232, 0.10);
 
-  --shadow-card: 0 4px 18px rgba(15, 23, 42, 0.06);
-  --shadow-modal: 0 24px 60px rgba(15, 23, 42, 0.24);
+  --shadow-card: 0 2px 6px rgba(24, 24, 24, 0.06);
+  --shadow-modal: 0 18px 48px rgba(24, 24, 24, 0.22);
 }
 
 /* Base Reset */
@@ -178,11 +178,46 @@ html, body {
    ============================================================================ */
 .app-header {
   background: var(--bg-surface);
+  border-top: 3px solid #0176D3;
   border-bottom: 1px solid var(--border-subtle);
   position: sticky;
   top: 0;
   z-index: 40;
   backdrop-filter: blur(12px);
+}
+
+/* Authentic Salesforce Lightning App Launcher 9-Dot Waffle */
+.sf-waffle {
+  display: grid;
+  grid-template-columns: repeat(3, 5px);
+  gap: 3px;
+  padding: 6px;
+  border-radius: 8px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+}
+
+.sf-waffle span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  display: block;
+}
+
+[data-theme="light"] .trust-bar {
+  background: #FFFFFF;
+  border-bottom: 1px solid #E5E5E5;
+}
+
+[data-theme="light"] .tour-bar {
+  background: #EAF5FE;
+  border-bottom: 1px solid #0176D3;
+}
+
+[data-theme="light"] .value-strip {
+  background: #FFFFFF;
 }
 
 .header-inner {

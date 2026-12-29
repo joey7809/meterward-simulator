@@ -524,7 +524,7 @@
      ========================================================================== */
   const state = {
     lang: 'en',
-    theme: 'dark',
+    theme: 'light',
     activeTab: 'sim'
   };
 
@@ -2413,17 +2413,19 @@
   }
 
   function init() {
-    // URL parameter support: ?lang=en or ?lang=es
+    // URL parameter support: ?lang=en|es and ?theme=light|dark (default: SLDS 2 Cosmos Light)
     try {
       const params = new URLSearchParams(window.location.search);
       const qLang = params.get('lang');
       if (qLang === 'en' || qLang === 'es') state.lang = qLang;
+      const qTheme = params.get('theme');
+      if (qTheme === 'dark' || qTheme === 'light') state.theme = qTheme;
     } catch (_err) {
       // Ignore query parse issues in offline file:// mode
     }
 
     bindEvents();
-    applyTheme('dark');
+    applyTheme(state.theme);
     applySimPreset('cxi', 26);
     applyPrPreset('pr418');
     renderCfoTable();
