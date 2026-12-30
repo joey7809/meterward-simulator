@@ -29,9 +29,9 @@
      CANONICAL SYNTHETIC DEMO SNAPSHOT (1:1 PARITY WITH samples/shared-demo-snapshot.json)
      ========================================================================== */
   const CANONICAL_CLI_LINKS = Object.freeze({
-    scriptUrl: 'https://github.com/joey7809/meterward-sfdx-2gp/blob/4a0835fcaf0b0d1e497858c1def2f83a3d2af263/scripts/sf-credit-leak-scanner.mjs',
-    licenseUrl: 'https://github.com/joey7809/meterward-sfdx-2gp/blob/4a0835fcaf0b0d1e497858c1def2f83a3d2af263/LICENSE-MIT-CLI.txt',
-    snapshotUrl: 'https://github.com/joey7809/meterward-sfdx-2gp/blob/4a0835fcaf0b0d1e497858c1def2f83a3d2af263/samples/shared-demo-snapshot.json'
+    scriptUrl: 'https://github.com/joey7809/meterward-sfdx-2gp/blob/c9aee57e70e8a9e673c8869d007731da6d47357e/scripts/sf-credit-leak-scanner.mjs',
+    licenseUrl: 'https://github.com/joey7809/meterward-sfdx-2gp/blob/c9aee57e70e8a9e673c8869d007731da6d47357e/LICENSE-MIT-CLI.txt',
+    snapshotUrl: 'https://github.com/joey7809/meterward-sfdx-2gp/blob/c9aee57e70e8a9e673c8869d007731da6d47357e/samples/shared-demo-snapshot.json'
   });
 
   const CANONICAL_DEMO_SNAPSHOT = Object.freeze({
@@ -3490,7 +3490,7 @@
   }
 
   function downloadCanonicalSampleJson() {
-    const jsonText = JSON.stringify(CANONICAL_DEMO_SNAPSHOT, null, 2);
+    const jsonText = `${JSON.stringify(CANONICAL_DEMO_SNAPSHOT, null, 2)}\n`;
     downloadBlob('shared-demo-snapshot.json', jsonText, 'application/json;charset=utf-8;');
     showToast(state.lang === 'en'
       ? 'Downloaded canonical shared-demo-snapshot.json (SYNTHETIC_DEMO_ILLUSTRATIVE).'
