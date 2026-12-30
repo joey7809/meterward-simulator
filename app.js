@@ -29,9 +29,9 @@
      CANONICAL SYNTHETIC DEMO SNAPSHOT (1:1 PARITY WITH samples/shared-demo-snapshot.json)
      ========================================================================== */
   const CANONICAL_CLI_LINKS = Object.freeze({
-    scriptUrl: 'https://github.com/joey7809/meterward-sfdx-2gp/blob/10a1b768e7b12250b282bbedcd6a8c975a509fed/scripts/sf-credit-leak-scanner.mjs',
-    licenseUrl: 'https://github.com/joey7809/meterward-sfdx-2gp/blob/10a1b768e7b12250b282bbedcd6a8c975a509fed/LICENSE-MIT-CLI.txt',
-    snapshotUrl: 'https://github.com/joey7809/meterward-sfdx-2gp/blob/10a1b768e7b12250b282bbedcd6a8c975a509fed/samples/shared-demo-snapshot.json'
+    scriptUrl: 'https://github.com/joey7809/meterward-sfdx-2gp/blob/89c8450fa6d9327af9690c3f5dbb6759000cbf44/scripts/sf-credit-leak-scanner.mjs',
+    licenseUrl: 'https://github.com/joey7809/meterward-sfdx-2gp/blob/89c8450fa6d9327af9690c3f5dbb6759000cbf44/LICENSE-MIT-CLI.txt',
+    snapshotUrl: 'https://github.com/joey7809/meterward-sfdx-2gp/blob/89c8450fa6d9327af9690c3f5dbb6759000cbf44/samples/shared-demo-snapshot.json'
   });
 
   const CANONICAL_DEMO_SNAPSHOT = Object.freeze({
