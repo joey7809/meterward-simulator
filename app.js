@@ -29,107 +29,360 @@
      CANONICAL SYNTHETIC DEMO SNAPSHOT (1:1 PARITY WITH samples/shared-demo-snapshot.json)
      ========================================================================== */
   const CANONICAL_CLI_LINKS = Object.freeze({
-    scriptUrl: 'https://github.com/joey7809/meterward-sfdx-2gp/blob/323e85f32243925b78b136da8dd13121787e1f17/scripts/sf-credit-leak-scanner.mjs',
-    licenseUrl: 'https://github.com/joey7809/meterward-sfdx-2gp/blob/323e85f32243925b78b136da8dd13121787e1f17/LICENSE-MIT-CLI.txt',
-    snapshotUrl: 'https://github.com/joey7809/meterward-sfdx-2gp/blob/323e85f32243925b78b136da8dd13121787e1f17/samples/shared-demo-snapshot.json'
+    scriptUrl: 'https://github.com/joey7809/meterward-sfdx-2gp/blob/4a0835fcaf0b0d1e497858c1def2f83a3d2af263/scripts/sf-credit-leak-scanner.mjs',
+    licenseUrl: 'https://github.com/joey7809/meterward-sfdx-2gp/blob/4a0835fcaf0b0d1e497858c1def2f83a3d2af263/LICENSE-MIT-CLI.txt',
+    snapshotUrl: 'https://github.com/joey7809/meterward-sfdx-2gp/blob/4a0835fcaf0b0d1e497858c1def2f83a3d2af263/samples/shared-demo-snapshot.json'
   });
 
   const CANONICAL_DEMO_SNAPSHOT = Object.freeze({
-    schemaVersion: '2.5.1',
-    datasetId: 'meterward-synthetic-demo-v2.5.1',
-    toolVersion: '2.5.1',
-    dataClassification: 'SYNTHETIC_DEMO_ILLUSTRATIVE',
-    evidenceBasis: 'SYNTHETIC_DEMO_ILLUSTRATIVE',
-    rateCardStatus: 'ILLUSTRATIVE_LIST_PRICING_UNVERIFIED',
-    estimateDisclaimer: 'ILLUSTRATIVE_LIST_PRICE_ESTIMATE — Not Actual Org Spend',
-    disclaimer: 'SYNTHETIC_DEMO_ILLUSTRATIVE: Deterministic synthetic mid-market diagnostic sample modeled at published Salesforce list rates (USD 500 per 100,000 Flex Credits = USD 0.005/credit). Not live customer org telemetry, not audited billing data, and not contracted net pricing.',
-    rateCard: {
-      packSizeCredits: 100000,
-      packPriceUsd: 500,
-      usdPerCredit: 0.005,
-      standardActionCredits: 20,
-      voiceActionCredits: 30,
-      sandboxActionCredits: 16,
-      registeredExternalSimpleActionCredits: 2,
-      effectiveDate: '2026-11-30',
-      rateCardStatus: 'ILLUSTRATIVE_LIST_PRICING_UNVERIFIED'
+    "schemaVersion": "2.5.1",
+    "datasetId": "meterward-synthetic-demo-v2.5.1",
+    "toolVersion": "2.5.1",
+    "dataClassification": "SYNTHETIC_DEMO_ILLUSTRATIVE",
+    "evidenceBasis": "SYNTHETIC_DEMO_ILLUSTRATIVE",
+    "rateCardStatus": "ILLUSTRATIVE_LIST_PRICING_UNVERIFIED",
+    "estimateDisclaimer": "ILLUSTRATIVE_LIST_PRICE_ESTIMATE — Not Actual Org Spend",
+    "disclaimer": "SYNTHETIC_DEMO_ILLUSTRATIVE: Deterministic synthetic mid-market diagnostic sample modeled at published Salesforce list rates (USD 500 per 100,000 Flex Credits = USD 0.005/credit). Not live customer org telemetry, not audited billing data, and not contracted net pricing.",
+    "rateCard": {
+      "packSizeCredits": 100000,
+      "packPriceUsd": 500,
+      "usdPerCredit": 0.005,
+      "standardActionCredits": 20,
+      "voiceActionCredits": 30,
+      "sandboxActionCredits": 16,
+      "registeredExternalSimpleActionCredits": 2,
+      "effectiveDate": "2026-11-30",
+      "rateCardStatus": "ILLUSTRATIVE_LIST_PRICING_UNVERIFIED",
+      "notes": "Standard Agentforce actions meter at 20 Flex Credits (prod) / 16 (sandbox) list; applicable voice actions at 30 (prod) / 24 (sandbox) or per-minute depending on plan; 2-credit baseline applies to eligible simple/registered external agent metering scenarios rather than all Agentforce Flows; Data 360 uses tiered consumption. Supply --rate-card <json> with contracted rates."
     },
-    inventory: {
-      sourceType: 'Synthetic Mid-Market Demo Snapshot (--demo, SYNTHETIC_DEMO_ILLUSTRATIVE)',
-      targetLabel: 'Acme Cloud Logistics Inc. (SYNTHETIC_DEMO_ILLUSTRATIVE — 480-Seat Sample + Full Sandbox)',
-      orgName: 'Acme Cloud Logistics (Synthetic Demo Sample)',
-      isSandbox: true,
-      filesScanned: 1284,
-      parseableSfFiles: 1284,
-      resourceCoverage: { protected: 0, unprotected: 10, unverified: 0, exemptFramework: 0, testClasses: 0 }
+    "inventory": {
+      "sourceType": "Synthetic Mid-Market Demo Snapshot (--demo, SYNTHETIC_DEMO_ILLUSTRATIVE)",
+      "targetLabel": "Acme Cloud Logistics Inc. (SYNTHETIC_DEMO_ILLUSTRATIVE — 480-Seat Sample + Full Sandbox)",
+      "orgName": "Acme Cloud Logistics (Synthetic Demo Sample)",
+      "isSandbox": true,
+      "filesScanned": 1284,
+      "parseableSfFiles": 1284,
+      "malformedXmlFiles": [],
+      "unreadableFiles": [],
+      "accessDenied": false,
+      "activeBots": [
+        {
+          "name": "Tier1_Support_Deflection_Agent (v4)",
+          "file": "bots/Tier1_Support_Deflection_Agent/v4.botVersion-meta.xml",
+          "coverageStatus": "UNPROTECTED",
+          "guarded": false,
+          "evidence": "No FinOpsGuardrailService invocation detected in bot definition or bound actions."
+        },
+        {
+          "name": "SDR_Inbound_Qualifier_Agent (v2)",
+          "file": "genAiPlannerBundles/SDR_Inbound_Qualifier_Agent",
+          "coverageStatus": "UNPROTECTED",
+          "guarded": false,
+          "evidence": "No FinOpsGuardrailService invocation detected in planner bundle."
+        },
+        {
+          "name": "Order_Status_Voice_Concierge (v3)",
+          "file": "bots/Order_Status_Voice_Concierge/v3.botVersion-meta.xml",
+          "coverageStatus": "UNPROTECTED",
+          "guarded": false,
+          "evidence": "No FinOpsGuardrailService invocation detected in voice agent workflow."
+        }
+      ],
+      "unwrappedBots": [
+        {
+          "name": "Tier1_Support_Deflection_Agent (v4)",
+          "file": "bots/Tier1_Support_Deflection_Agent/v4.botVersion-meta.xml",
+          "coverageStatus": "UNPROTECTED",
+          "guarded": false
+        },
+        {
+          "name": "SDR_Inbound_Qualifier_Agent (v2)",
+          "file": "genAiPlannerBundles/SDR_Inbound_Qualifier_Agent",
+          "coverageStatus": "UNPROTECTED",
+          "guarded": false
+        },
+        {
+          "name": "Order_Status_Voice_Concierge (v3)",
+          "file": "bots/Order_Status_Voice_Concierge/v3.botVersion-meta.xml",
+          "coverageStatus": "UNPROTECTED",
+          "guarded": false
+        }
+      ],
+      "protectedBots": [],
+      "unverifiedBots": [],
+      "genAiFunctions": [
+        {
+          "name": "Lookup_Shipment_And_Draft_Reply",
+          "file": "genAiFunctions/Lookup_Shipment_And_Draft_Reply.genAiFunction-meta.xml",
+          "coverageStatus": "UNPROTECTED",
+          "guarded": false
+        },
+        {
+          "name": "Auto_Enrich_Lead_With_Prompt",
+          "file": "genAiFunctions/Auto_Enrich_Lead_With_Prompt.genAiFunction-meta.xml",
+          "coverageStatus": "UNPROTECTED",
+          "guarded": false
+        },
+        {
+          "name": "Create_Case_And_Escalate",
+          "file": "genAiFunctions/Create_Case_And_Escalate.genAiFunction-meta.xml",
+          "coverageStatus": "UNPROTECTED",
+          "guarded": false
+        }
+      ],
+      "hasGuardrailWrapper": false,
+      "guardrailArtifacts": [],
+      "resourceCoverage": {
+        "protected": 0,
+        "unprotected": 10,
+        "unverified": 0,
+        "exemptFramework": 0,
+        "testClasses": 0
+      },
+      "trapFlows": [
+        {
+          "name": "Case_AfterSave_Agent_Summary_And_Tag",
+          "file": "flows/Case_AfterSave_Agent_Summary_And_Tag.flow-meta.xml",
+          "coverageStatus": "UNPROTECTED",
+          "reasons": [
+            "Unfiltered DML-to-AI Fan-Out Risk (Missing Entry Filter / ISCHANGED Guard): RecordAfterSave Flow invokes generatePromptResponse on Case edits without entry criteria or budget check",
+            "Updates Case.AI_Summary__c which can re-trigger downstream Messaging automation"
+          ]
+        },
+        {
+          "name": "Lead_Bulk_Enrichment_Loop_Flow",
+          "file": "flows/Lead_Bulk_Enrichment_Loop_Flow.flow-meta.xml",
+          "coverageStatus": "UNPROTECTED",
+          "reasons": [
+            "Flow <loops> invokes Agentforce/Prompt action per record inside bulk batches (unbounded fan-out burn risk)"
+          ]
+        }
+      ],
+      "trapTriggers": [
+        {
+          "name": "CaseAfterUpdateTrigger",
+          "file": "triggers/CaseAfterUpdateTrigger.trigger",
+          "coverageStatus": "UNPROTECTED",
+          "reasons": [
+            "After-update trigger on Case lacks static recursion guard and enqueues PromptSummarizerQueueable on DML"
+          ]
+        }
+      ],
+      "trapApex": [
+        {
+          "name": "PromptSummarizerQueueable",
+          "file": "classes/PromptSummarizerQueueable.cls",
+          "coverageStatus": "UNPROTECTED",
+          "reasons": [
+            "Chained Queueable invokes ConnectApi.EinsteinLLM without per-resource budget guardrail or max-depth cap"
+          ]
+        }
+      ],
+      "consumptionAlerts": [],
+      "digitalWalletFlows": [],
+      "aggressiveDataStreams": [
+        {
+          "name": "CRM_CaseHistory_FullSync",
+          "file": "dataStreams/CRM_CaseHistory_FullSync.dataStream-meta.xml",
+          "schedule": "EVERY_15_MINUTES",
+          "mode": "FULL_REFRESH"
+        }
+      ],
+      "aggressiveCalculatedInsights": [
+        {
+          "name": "CXI_Account_360_Propensity_Score",
+          "file": "mktCalcInsightObjectDefs/CXI_Account_360_Propensity_Score.mktCalcInsightObjectDef-meta.xml",
+          "schedule": "HOURLY (24x7 including weekends — verify downstream activation demand)"
+        }
+      ],
+      "dataSpaces": [
+        "default"
+      ],
+      "usageEventMapped": false,
+      "notes": [
+        "SYNTHETIC_DEMO_ILLUSTRATIVE dataset: all counts and USD projections are modeled examples, NOT actual org telemetry or invoiced spend.",
+        "Modeled using illustrative public Salesforce list pricing (USD 500 / 100,000 Flex Credits = USD 0.005/credit). Prepaid unused credits, enterprise discounts, or flat-rate entitlements change marginal cash impact.",
+        "Simulated Sandbox QA suite models 14,500 Agentforce actions/month at 16 Flex Credits each (USD 0.08/action list) against shared tenant entitlement."
+      ]
     },
-    analysis: {
-      status: 'SYNTHETIC_DEMO_ILLUSTRATIVE',
-      evidenceBasis: 'SYNTHETIC_DEMO_ILLUSTRATIVE',
-      rateCardStatus: 'ILLUSTRATIVE_LIST_PRICING_UNVERIFIED',
-      estimateDisclaimer: 'ILLUSTRATIVE_LIST_PRICE_ESTIMATE — Not Actual Org Spend',
-      riskScore: 92,
-      riskTier: 'CRITICAL',
-      estimatedMonthlyCredits: 1611000,
-      estimatedMonthlyLeakUsd: 8055,
-      estimatedAnnualizedWasteUsd: 96660,
-      runawayIncidentP95Usd: 32416,
-      benchmarkPercentile: null,
-      counts: { critical: 3, high: 3, medium: 0, info: 0, pass: 0, notEvaluated: 0 },
-      findings: [
+    "analysis": {
+      "status": "SYNTHETIC_DEMO_ILLUSTRATIVE",
+      "evidenceBasis": "SYNTHETIC_DEMO_ILLUSTRATIVE",
+      "rateCardStatus": "ILLUSTRATIVE_LIST_PRICING_UNVERIFIED",
+      "estimateDisclaimer": "ILLUSTRATIVE_LIST_PRICE_ESTIMATE — Not Actual Org Spend",
+      "riskScore": 92,
+      "riskTier": "CRITICAL",
+      "riskColor": "#dc2626",
+      "estimatedMonthlyCredits": 1611000,
+      "estimatedMonthlyLeakUsd": 8055,
+      "estimatedAnnualizedWasteUsd": 96660,
+      "runawayIncidentP95Usd": 32416,
+      "benchmarkPercentile": null,
+      "totalMonthlyCredits": 1611000,
+      "totalMonthlyUsd": 8055,
+      "totalAnnualUsd": 96660,
+      "totalP95Usd": 32416,
+      "scoreBreakdown": [
         {
-          id: 'FIN-001',
-          severity: 'P0 CRITICAL',
-          category: 'Active Agents Without Per-Resource Guardrail',
-          title: '3 active Agentforce BotVersion / GenAiPlannerBundle(s) running with UNPROTECTED guardrail status (0 protected / 3 unprotected)',
-          estimatedMonthlyCredits: 144000,
-          estimatedMonthlyLeakUsd: 720,
-          p95SpikeUsd: 2736
+          "label": "Unwrapped Active Agents (Per-Resource)",
+          "points": 23,
+          "max": 25
         },
         {
-          id: 'FIN-002',
-          severity: 'P0 CRITICAL',
-          category: 'Unfiltered DML-to-AI Fan-Out Risk',
-          title: '4 Flow / Apex Trigger / Async automation(s) flagged for Unfiltered DML-to-AI Fan-Out Risk (Missing Entry Filter / ISCHANGED Guard)',
-          estimatedMonthlyCredits: 580000,
-          estimatedMonthlyLeakUsd: 2900,
-          p95SpikeUsd: 13050
+          "label": "Unfiltered DML-to-AI Fan-Out Risk",
+          "points": 22,
+          "max": 25
         },
         {
-          id: 'FIN-003',
-          severity: 'P0 CRITICAL',
-          category: 'Digital Wallet Alert Coverage',
-          title: 'Zero TenantConsumptionAlert or Digital Wallet threshold Flows detected in org telemetry',
-          estimatedMonthlyCredits: 160000,
-          estimatedMonthlyLeakUsd: 800,
-          p95SpikeUsd: 4000
+          "label": "Digital Wallet Alert Coverage",
+          "points": 20,
+          "max": 20
         },
         {
-          id: 'FIN-004',
-          severity: 'P1 HIGH',
-          category: 'Data 360 Idle & High-Frequency Schedules',
-          title: '2 Data Stream(s) / Calculated Insight(s) running aggressive Full-Refresh or hourly schedules',
-          estimatedMonthlyCredits: 420000,
-          estimatedMonthlyLeakUsd: 2100,
-          p95SpikeUsd: 7350
+          "label": "Data 360 Stream/CXI Efficiency",
+          "points": 12,
+          "max": 15
         },
         {
-          id: 'FIN-005',
-          severity: 'P1 HIGH',
-          category: 'Forensic Billing & Telemetry Gap',
-          title: 'TenantEnrichedUsageEvent__dll is NOT mapped to a Data Space in org telemetry',
-          estimatedMonthlyCredits: 75000,
-          estimatedMonthlyLeakUsd: 375,
-          p95SpikeUsd: 1800
+          "label": "Usage DLO Data Space Mapping",
+          "points": 10,
+          "max": 10
         },
         {
-          id: 'FIN-006',
-          severity: 'P1 HIGH',
-          category: 'Sandbox Shared-Pool Exposure',
-          title: 'Sandbox Agentforce execution consumes 16 Flex Credits (USD 0.08 list)/action against shared tenant entitlement',
-          estimatedMonthlyCredits: 232000,
-          estimatedMonthlyLeakUsd: 1160,
-          p95SpikeUsd: 3480
+          "label": "Sandbox Shared-Pool Exposure",
+          "points": 5,
+          "max": 5
+        }
+      ],
+      "counts": {
+        "critical": 3,
+        "high": 3,
+        "medium": 0,
+        "info": 0,
+        "pass": 0,
+        "notEvaluated": 0
+      },
+      "findings": [
+        {
+          "id": "FIN-001",
+          "severity": "P0 CRITICAL",
+          "status": "DETECTED",
+          "category": "Active Agents Without Per-Resource Guardrail",
+          "title": "3 active Agentforce BotVersion / GenAiPlannerBundle(s) running with UNPROTECTED guardrail status (0 protected / 3 unprotected)",
+          "components": [
+            "Tier1_Support_Deflection_Agent (v4) [UNPROTECTED]",
+            "SDR_Inbound_Qualifier_Agent (v2) [UNPROTECTED]",
+            "Order_Status_Voice_Concierge (v3) [UNPROTECTED]"
+          ],
+          "evidence": "Per-resource inspection found zero FinOpsGuardrailService.checkBudget invocations bound to these 3 agents. Native Digital Wallet provides monitoring and alerts but avoids automatic service interruption at 100% consumption.",
+          "estimateBasis": "ILLUSTRATIVE_LIST_PRICE_ESTIMATE — Not Actual Org Spend",
+          "estimatedMonthlyCredits": 144000,
+          "estimatedMonthlyLeakUsd": 720,
+          "p95SpikeUsd": 2736,
+          "monthlyCredits": 144000,
+          "monthlyUsd": 720,
+          "p95Usd": 2736,
+          "remediation": "Instrument each Agentforce custom Action/Subflow individually with a pre-flight budget check in Observe-Only mode first, then validate durable caps and authorized kill-switch policies in Sandbox."
+        },
+        {
+          "id": "FIN-002",
+          "severity": "P0 CRITICAL",
+          "status": "DETECTED",
+          "category": "Unfiltered DML-to-AI Fan-Out Risk",
+          "title": "4 Flow / Apex Trigger / Async automation(s) flagged for Unfiltered DML-to-AI Fan-Out Risk (Missing Entry Filter / ISCHANGED Guard)",
+          "components": [
+            "Case_AfterSave_Agent_Summary_And_Tag [Flow | UNPROTECTED] — Unfiltered DML-to-AI Fan-Out Risk (Missing Entry Filter / ISCHANGED Guard)",
+            "Lead_Bulk_Enrichment_Loop_Flow [Flow | UNPROTECTED] — Flow <loops> invokes Agentforce/Prompt action per record inside bulk batches",
+            "CaseAfterUpdateTrigger [Trigger | UNPROTECTED] — After-update trigger lacks static recursion guard and enqueues AI work",
+            "PromptSummarizerQueueable [Apex | UNPROTECTED] — Chained Queueable invokes ConnectApi.EinsteinLLM without budget guardrail or depth cap"
+          ],
+          "evidence": "Record-triggered Flows without entry filters or ISCHANGED guards, Flow <loops> calling Prompt/AI actions, unguarded after-update Apex Triggers, and self-chaining Queueables can amplify standard 20-credit Agentforce actions across bulk updates. High invocation frequency indicates fan-out exposure; verify actual wasted spend in TenantEnrichedUsageEvent__dll.",
+          "estimateBasis": "ILLUSTRATIVE_LIST_PRICE_ESTIMATE — Not Actual Org Spend",
+          "estimatedMonthlyCredits": 580000,
+          "estimatedMonthlyLeakUsd": 2900,
+          "p95SpikeUsd": 13050,
+          "monthlyCredits": 580000,
+          "monthlyUsd": 2900,
+          "p95Usd": 13050,
+          "remediation": "Eliminate Action Calls inside Flow <loops>, add strict entry criteria / ISCHANGED guards and static Apex recursion guards (Set<Id>), bulkify prompt inputs, and run pre-deploy CI/CD credit-diff checks on every PR."
+        },
+        {
+          "id": "FIN-003",
+          "severity": "P0 CRITICAL",
+          "status": "DETECTED",
+          "category": "Digital Wallet Alert Coverage",
+          "title": "Zero TenantConsumptionAlert or Digital Wallet threshold Flows detected in org telemetry",
+          "components": [
+            "TenantConsumptionAlert (0 configured)",
+            "Digital Wallet Consumption Threshold Flows (0 active)"
+          ],
+          "evidence": "Salesforce Digital Wallet consumption alerts require explicit activation. Native alerts notify administrators without halting execution and reflect Digital Wallet pipeline refresh latency.",
+          "estimateBasis": "ILLUSTRATIVE_LIST_PRICE_ESTIMATE — Not Actual Org Spend",
+          "estimatedMonthlyCredits": 160000,
+          "estimatedMonthlyLeakUsd": 800,
+          "p95SpikeUsd": 4000,
+          "monthlyCredits": 160000,
+          "monthlyUsd": 800,
+          "p95Usd": 4000,
+          "remediation": "Enable native 50%/75%/90% Digital Wallet threshold alerts and verify an active Default Workflow User today (USD 0 native config), then pair with verified per-agent budget policies."
+        },
+        {
+          "id": "FIN-004",
+          "severity": "P1 HIGH",
+          "status": "DETECTED",
+          "category": "Data 360 Idle & High-Frequency Schedules",
+          "title": "2 Data Stream(s) / Calculated Insight(s) running aggressive Full-Refresh or hourly schedules",
+          "components": [
+            "CRM_CaseHistory_FullSync [DataStream: EVERY_15_MINUTES / FULL_REFRESH]",
+            "CXI_Account_360_Propensity_Score [CXI: HOURLY (24x7 including weekends — verify downstream activation demand)]"
+          ],
+          "evidence": "High-frequency FULL_REFRESH Data Streams and 24x7 hourly Calculated Insights (CXIs) can consume tiered Data 360 credits continuously even when downstream activations are idle. Verify actual metered units against your contract tiers.",
+          "estimateBasis": "ILLUSTRATIVE_LIST_PRICE_ESTIMATE — Not Actual Org Spend",
+          "estimatedMonthlyCredits": 420000,
+          "estimatedMonthlyLeakUsd": 2100,
+          "p95SpikeUsd": 7350,
+          "monthlyCredits": 420000,
+          "monthlyUsd": 2100,
+          "p95Usd": 7350,
+          "remediation": "Switch eligible Data Streams from FULL_REFRESH to Incremental/Upsert, adjust non-real-time CXIs to business-hours or daily schedules, and retire unconsumed CXIs."
+        },
+        {
+          "id": "FIN-005",
+          "severity": "P1 HIGH",
+          "status": "DETECTED",
+          "category": "Forensic Billing & Telemetry Gap",
+          "title": "TenantEnrichedUsageEvent__dll is NOT mapped to a Data Space in org telemetry",
+          "components": [
+            "Data Lake Object: TenantEnrichedUsageEvent__dll (Unmapped)"
+          ],
+          "evidence": "Without mapping TenantEnrichedUsageEvent__dll into a Data Space, FinOps/Admin teams cannot run granular attribution queries by resource/environment or reconcile usage exports against invoices.",
+          "estimateBasis": "ILLUSTRATIVE_LIST_PRICE_ESTIMATE — Not Actual Org Spend",
+          "estimatedMonthlyCredits": 75000,
+          "estimatedMonthlyLeakUsd": 375,
+          "p95SpikeUsd": 1800,
+          "monthlyCredits": 75000,
+          "monthlyUsd": 375,
+          "p95Usd": 1800,
+          "remediation": "In Data 360 Setup -> Data Spaces -> default (or FinOps Data Space) -> Add Data -> map Data Lake Object TenantEnrichedUsageEvent__dll (USD 0 native configuration)."
+        },
+        {
+          "id": "FIN-006",
+          "severity": "P1 HIGH",
+          "status": "DETECTED",
+          "category": "Sandbox Shared-Pool Exposure",
+          "title": "Sandbox Agentforce execution consumes 16 Flex Credits (USD 0.08 list)/action against shared tenant entitlement",
+          "components": [
+            "Sandbox Org Fleet (Digital Wallet cards/actions availability differs inside Sandboxes)"
+          ],
+          "evidence": "Under Flex Credits usage-based plans, sandbox and scratch org Agentforce actions draw from shared tenant entitlements at 16 Flex Credits/action (list), while in-sandbox Digital Wallet card/action availability differs from production. Verify contract terms and production Digital Wallet rollup.",
+          "estimateBasis": "ILLUSTRATIVE_LIST_PRICE_ESTIMATE — Not Actual Org Spend",
+          "estimatedMonthlyCredits": 232000,
+          "estimatedMonthlyLeakUsd": 1160,
+          "p95SpikeUsd": 3480,
+          "monthlyCredits": 232000,
+          "monthlyUsd": 1160,
+          "p95Usd": 3480,
+          "remediation": "Enforce conservative sandbox budget policies, mock LLM/Prompt calls in automated QA suites, and run pre-deploy credit diffs before promoting Flows/Agents."
         }
       ]
     }
